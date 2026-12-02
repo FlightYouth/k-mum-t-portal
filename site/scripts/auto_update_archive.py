@@ -63,7 +63,7 @@ Google 검색을 사용해 최근 3개월 이내에 발표된 신뢰할 수 있�
 
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(
             tools=[types.Tool(google_search=types.GoogleSearch())],
