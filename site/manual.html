@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-MUM-T 지식 포털 발표용 소개서 &amp; 매뉴얼</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --indigo: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --ink3: #64748B;
+      --border: #E2E8F0;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --subcard: #F8FAFC;
+    }
+    body.dark-mode {
+      --ink: #F1F5F9;
+      --ink2: #CBD5E1;
+      --ink3: #94A3B8;
+      --border: #334155;
+      --bg: #0B1120;
+      --card: #111827;
+      --subcard: #1E293B;
+      --indigo: #818CF8;
+      --indigo-soft: #1E1B4B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #1E293B;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .brand-badge {
+      background: #4F46E5;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #F8FAFC;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: #334155; }
+    .btn.primary { background: #4F46E5; border-color: #6366F1; color: #fff; }
+    .btn.primary:hover { background: #4338CA; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 28px 32px;
+    }
+    .deck-wrap {
+      width: 100%;
+      max-width: 1360px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide {
+      display: none;
+      padding: 46px 56px;
+      min-height: 660px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .slide.active { display: flex; }
+    .slide.cover {
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 58%, #312E81 100%);
+      color: #fff;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #C7D2FE;
+      margin-bottom: 8px;
+    }
+    body.dark-mode .kicker { border-color: #4338CA; }
+    .cover .kicker {
+      background: rgba(255,255,255,0.14);
+      color: #C7D2FE;
+      border-color: rgba(255,255,255,0.25);
+    }
+    h1 { margin: 0 0 14px 0; font-size: 44px; line-height: 1.24; }
+    h2 { margin: 0 0 10px 0; font-size: 32px; color: var(--ink); line-height: 1.28; }
+    .lead { font-size: 18px; line-height: 1.72; color: var(--ink2); margin: 0; }
+    .cover .lead { color: #CBD5E1; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 900px) {
+      .slide { padding: 24px 20px; min-height: auto; }
+      .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cover .card {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.18);
+      color: #F8FAFC;
+    }
+    .card h3 { margin: 0; font-size: 18px; color: var(--indigo); }
+    .cover .card h3 { color: #A5B4FC; }
+    .card p, .card li { font-size: 15.5px; line-height: 1.68; color: var(--ink2); margin: 0; }
+    .cover .card p { color: #E2E8F0; }
+    .card ul { margin: 4px 0 0 0; padding-left: 18px; }
+    .kpi-big {
+      font-size: 26px; font-weight: 900; color: var(--indigo); font-family: monospace; line-height: 1.1;
+    }
+    .cover .kpi-big { color: #FFFFFF; }
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--indigo-soft);
+      border: 1px solid #C7D2FE;
+      border-radius: 12px;
+      padding: 10px 15px;
+    }
+    body.dark-mode .demo-bar { border-color: #4338CA; }
+    .demo-bar span { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .demo-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .demo-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #4F46E5;
+      color: #fff;
+      font-size: 12.2px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid #6366F1;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .demo-btn:hover { background: #3730A3; transform: translateY(-1px); }
+    .deck-footer {
+      border-top: 1px solid var(--border);
+      background: var(--subcard);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dots { display: flex; gap: 6px; flex-wrap: wrap; }
+    .dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink2);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dot.active { background: #4F46E5; color: #fff; border-color: #4F46E5; }
+    @media print {
+      header, .deck-footer { display: none !important; }
+      .slide { display: flex !important; page-break-after: always; border-bottom: 1px solid #ccc; }
+      .deck-wrap { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">K</span>
+      <span>K-MUM-T 지식 포털 · 과제 발표용 소개서 &amp; 시연 가이드</span>
+    </div>
+    <div class="hdr-actions">
+      <button type="button" class="btn" id="manualThemeBtn">🌙 다크</button>
+      <button type="button" class="btn" onclick="window.print()">인쇄 / PDF</button>
+      <a href="./index.html" class="btn primary">포털 본체 열기 →</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="deck-wrap">
+      <!-- Slide 1: Cover -->
+      <section class="slide cover active" data-slide="1">
+        <div>
+          <span class="kicker">SLIDE 1 / 8 · PORTAL WALKTHROUGH</span>
+          <h1>K-MUM-T 지식 포털 가이드<br/>클릭으로 찾아내는 유·무인 복합체계 인사이트</h1>
+          <p class="lead">흩어져 있는 304건의 국방·해외 공개자료를 한곳에 모아, 누구나 쉽게 탐색하고 바로 원문 근거까지 확인할 수 있도록 만든 포털입니다. 사이트를 따라가며 어떤 인사이트를 얻을 수 있는지 함께 살펴보겠습니다.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card"><div class="kpi-big">304건</div><h3>검증 아카이브</h3><p>정부·국회·ADD·해외 원문 링크 1:1 연결</p></div>
+          <div class="card"><div class="kpi-big">28종</div><h3>주요기종 비교실</h3><p>실물 사진·6대 임무 정렬·1:1 즉시 비교</p></div>
+          <div class="card"><div class="kpi-big">12개국</div><h3>글로벌·러우전</h3><p>세계지도 핀 팝업 및 우크라 5대 전선 지도</p></div>
+          <div class="card"><div class="kpi-big">22노드</div><h3>온톨로지 관계망</h3><p>그래프 클릭 시 연관 문헌 카드 자동 열거</p></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; color:#94A3B8;">
+          <span>키보드 ← / → 로 넘기며 각 페이지 하단 버튼으로 실제 화면을 바로 열 수 있습니다.</span>
+          <a href="./index.html#home" class="demo-btn">포털 홈 화면 보기 ↗</a>
+        </div>
+      </section>
+
+      <!-- Slide 2: Table of Contents -->
+      <section class="slide" data-slide="2">
+        <div>
+          <span class="kicker">SLIDE 2 / 8 · TABLE OF CONTENTS</span>
+          <h2>포털을 따라가며 인사이트를 찾는 5단계 흐름</h2>
+          <p class="lead">처음 방문한 원우도 아래 5단계 순서대로 클릭해 보면, K-MUM-T의 배경부터 한국군 현황, 기술·정책, 해외 실전, 원문 검증까지 자연스럽게 연결됩니다.</p>
+        </div>
+        <div class="grid-5">
+          <div class="card">
+            <div class="kpi-big">01</div>
+            <h3>출발점 (홈)</h3>
+            <p>일반인·전문가 모드, 다크모드, 지식지도와 퀵카드 확인 팝업으로 탐색 시작</p>
+          </div>
+          <div class="card">
+            <div class="kpi-big">02</div>
+            <h3>개념 파악 (1번)</h3>
+            <p>LOI 1~5, 인간통제, 병역·비용 차트와 모자익 킬웹 시뮬레이터로 필요성 이해</p>
+          </div>
+          <div class="card">
+            <div class="kpi-big">03</div>
+            <h3>한국군·기종 (2~3번)</h3>
+            <p>육·해·공·합동 20년 로드맵과 국내외 28종 기종 1:1 비교로 현주소 확인</p>
+          </div>
+          <div class="card">
+            <div class="kpi-big">04</div>
+            <h3>기술·정책·해외 (4~6번)</h3>
+            <p>재밍 시뮬레이터, 7,727억 예산·천광 대드론, 12개국·러우전 지도 탐색</p>
+          </div>
+          <div class="card">
+            <div class="kpi-big">05</div>
+            <h3>근거 검증 (7번)</h3>
+            <p>온톨로지 관계망과 304건 아카이브, #NNN 드로어로 나만의 인사이트 확장</p>
+          </div>
+        </div>
+        <div class="demo-bar">
+          <span>💡 발표 진행 팁: 원하는 단계에서 하단 버튼을 누르면 해당 탭이 바로 열립니다.</span>
+          <div class="demo-links">
+            <a href="./index.html#home" class="demo-btn">홈 화면으로 시작 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Step 1 - Home -->
+      <section class="slide" data-slide="3">
+        <div>
+          <span class="kicker">SLIDE 3 / 8 · STEP 1 · STARTING AT HOME</span>
+          <h2>1단계. 홈 화면에서 내 눈높이에 맞춰 시작하기</h2>
+          <p class="lead">복잡한 국방 용어가 낯선 분도, 세부 규격을 찾는 연구자도 <strong>홈 화면의 세 가지 장치</strong>를 활용하면 길 잃지 않고 원하는 정보를 찾을 수 있습니다.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>① [일반인 | 전문가] 전환</h3>
+            <p>상단 모드 버튼을 누르면 사이트 전체의 설명이 <strong>쉬운 비유(일반인)</strong>와 <strong>규격·수치 중심(전문가)</strong>으로 즉시 바뀝니다.</p>
+          </div>
+          <div class="card">
+            <h3>② 지식지도 &amp; 미리보기 팝업</h3>
+            <p>홈의 방사형 지식지도나 7대 퀵카드를 누르면 바로 넘어가지 않고 <strong>확인 팝업</strong>이 먼저 떠서, 어떤 내용이 있는지 보고 이동할 수 있습니다.</p>
+          </div>
+          <div class="card">
+            <h3>③ 다크모드 &amp; 우측 아카이브</h3>
+            <p>우측 상단 <code>🌙 다크</code>로 발표장·야간 시인성을 조절하고, 오른쪽 끝 <code>◂ 아카이브 (304건)</code> 탭으로 언제든 원문을 펼쳐볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="demo-bar">
+          <span>🧭 이 화면에서 직접 확인하기</span>
+          <div class="demo-links">
+            <a href="./index.html#home" class="demo-btn">홈 화면 · 지식지도 보기 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Step 2 - Concept -->
+      <section class="slide" data-slide="4">
+        <div>
+          <span class="kicker">SLIDE 4 / 8 · STEP 2 · UNDERSTANDING WHY</span>
+          <h2>2단계. "MUM-T가 왜 필요한가?" — 차트와 시뮬레이터로 이해하기</h2>
+          <p class="lead"><strong>1. MUM-T 개념</strong> 탭에서는 추상적인 군사 개념을 자율주행차 비유, 정량 차트, 직접 눌러보는 시뮬레이터로 풀어내 핵심 배경을 빠르게 잡을 수 있습니다.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>직관적으로 잡히는 3가지 핵심</h3>
+            <ul>
+              <li><strong>병역자원 감소 &amp; 비용 비대칭:</strong> 2045년 병역자원 12.7만(-62%)과 드론 vs 미사일 190:1 비용 역전을 차트로 확인(#256, #258)</li>
+              <li><strong>LOI 1~5 &amp; 인간통제(HITL):</strong> 자율주행차 Lv.1~5 비유로 자율수준을 이해하고, 최종 발사는 인간이 승인하는 OODA 흐름 확인</li>
+              <li><strong>24개 용어사전(1-7):</strong> 모르는 약어가 나올 때 검색하면 카드 바로 아래 해설이 펼쳐집니다.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>직접 눌러보는 모자익 킬웹 시뮬레이터</h3>
+            <ul>
+              <li>기존 <strong>선형 킬체인</strong>은 중간 노드 하나만 끊겨도 전체 임무가 멈춥니다.</li>
+              <li><strong>모자익 킬웹</strong> 화면에서 피격·재밍 버튼을 눌러보면, 다른 유·무인 자산이 즉시 우회 경로를 만드는 원리를 눈으로 확인할 수 있습니다(#259).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="demo-bar">
+          <span>🧭 이 화면에서 직접 확인하기</span>
+          <div class="demo-links">
+            <a href="./index.html#concept:c2" class="demo-btn">1-2 LOI 자율등급 ↗</a>
+            <a href="./index.html#concept:c4" class="demo-btn">1-4 모자익 킬웹 시뮬레이터 ↗</a>
+            <a href="./index.html#concept:c7" class="demo-btn">1-7 용어사전 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Step 3 - K-MUM-T Roadmap & 28 Platforms -->
+      <section class="slide" data-slide="5">
+        <div>
+          <span class="kicker">SLIDE 5 / 8 · STEP 3 · KOREA ROADMAP &amp; PLATFORMS</span>
+          <h2>3단계. "우리 군은 어디까지 왔나?" — 20년 로드맵 &amp; 28종 기종 비교</h2>
+          <p class="lead"><strong>2. K-MUM-T 현주소/로드맵</strong>과 <strong>3. MUM-T 주요기종</strong>을 함께 보면 한국군의 현재 위치와 해외 선도 기종과의 차이를 한눈에 비교할 수 있습니다.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>2. 공·육·해·합동 20년 가로 로드맵</h3>
+            <ul>
+              <li>마우스 휠로 좌우 스크롤하며 <strong>2026 현재</strong> 기준선 앞의 <code>[사실]</code>과 뒤의 <code>[계획·전망]</code>을 구분해 봅니다.</li>
+              <li>공군(KF-21·LOWUS·AAP), 육군(KR1·아리온스멧·아미타이거+), 해군(해검-X·옹진함·마라도함), 합동(국방드론본부·초소형위성) 전력을 한눈에 정리했습니다.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>3. 국내외 28종 통합 카탈로그 &amp; 비교실</h3>
+            <ul>
+              <li>영역·국가·개발단계 필터와 <strong>6대 임무(1→6) 정렬</strong>로 원하는 역할의 기종만 모아볼 수 있습니다.</li>
+              <li>기종 상세보기에서 추천되는 <strong>유사등급 해외 후보기종</strong>의 <code>[바로 비교]</code>를 누르면 카드 바로 아래 1:1 비교표가 즉시 열립니다.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="demo-bar">
+          <span>🧭 이 화면에서 직접 확인하기</span>
+          <div class="demo-links">
+            <a href="./index.html#domains:air" class="demo-btn">2. 20년 좌우 로드맵 ↗</a>
+            <a href="./index.html#platforms:kr_lowus" class="demo-btn">3. LOWUS 상세·비교 ↗</a>
+            <a href="./index.html#platforms:kr_arion" class="demo-btn">3. 아리온스멧 상세 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Step 4 - Tech & Policy -->
+      <section class="slide" data-slide="6">
+        <div>
+          <span class="kicker">SLIDE 6 / 8 · STEP 4 · TECH &amp; POLICY INSIGHTS</span>
+          <h2>4단계. "기술·예산·법은 준비됐나?" — 시뮬레이터 &amp; 정책 로드맵</h2>
+          <p class="lead">기체만으로는 MUM-T가 완성되지 않습니다. <strong>4. 핵심 기술</strong>과 <strong>5. 정책·안보</strong>에서 실제 운용을 가능하게 하는 기술·예산·대드론 해법을 확인할 수 있습니다.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>4. 핵심 기술 (융합망 &amp; 재밍 시뮬레이터)</h3>
+            <ul>
+              <li>AI 자율·HMI·Ku/LEO 링크·항재밍·감항인증 5대 기술이 각 군으로 연결되는 <strong>SVG 융합망</strong>과 기술별 좌우 로드맵을 제공합니다.</li>
+              <li><strong>통신 재밍 시뮬레이터</strong>에서 정상 → 재밍(92.4% 우회 복원) → 완전단절(엣지 AI 자율복귀) 변화를 직접 체험할 수 있습니다.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>5. 정책·안보 (4대 정책 로드맵 &amp; C-UAS)</h3>
+            <ul>
+              <li>국방드론본부(2026.11), 2027 예산 7,727억(+55.5%), 병역절벽, REAIM·UN LAWS 등 <strong>정책별 개별 로드맵</strong>을 확인합니다(#294~#296).</li>
+              <li>북한 자폭드론·샛별형·USV 위협에 맞선 <strong>천광 레이저(1~2초 요격)</strong> 다층 대응 매트릭스를 비교할 수 있습니다(#234).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="demo-bar">
+          <span>🧭 이 화면에서 직접 확인하기</span>
+          <div class="demo-links">
+            <a href="./index.html#tech:sec" class="demo-btn">4. 통신 재밍 시뮬레이터 ↗</a>
+            <a href="./index.html#policy:gov" class="demo-btn">5. 정책·안보 &amp; 대드론 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Step 5 - Global 12 Nations & Ukraine War -->
+      <section class="slide" data-slide="7">
+        <div>
+          <span class="kicker">SLIDE 7 / 8 · STEP 5 · GLOBAL MAP &amp; UKRAINE WAR</span>
+          <h2>5단계. "해외와 러·우전은 어떤가?" — 세계지도 &amp; 전구 지도 탐색</h2>
+          <p class="lead"><strong>6. 해외 동향</strong>에서는 12개 주요국의 전략을 지도 위에서 직관적으로 비교하고, 현재 가장 뜨거운 <strong>러·우 전쟁의 실전 MUM-T 교훈</strong>을 지역별로 파고들 수 있습니다.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>12개국 세계지도 핀 팝업 &amp; 개별 로드맵</h3>
+            <ul>
+              <li>미국·호주·영국·프랑스·독일·일본·인도·이스라엘·우크라·튀르키예·중국·러시아 12개국을 국기 핀과 개별 카드로 세분화했습니다.</li>
+              <li>지도 핀 클릭 시 요약 팝업이 뜨고, 하단에서 각국 전용 로드맵과 <strong>한국 K-MUM-T 시사점 비교표</strong>를 바로 확인합니다.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>우크라이나·흑해 5대 전선 실전 지도</h3>
+            <ul>
+              <li>우크라이나·러시아 선택 시 열리는 전구 지도에서 흑해(Magura USV), 포크로우스크(UGV 6.6만 회·광섬유 FPV), 콘스탄티노프카(러 S-70 피격) 등 5개 전선을 클릭해 전황 변화를 확인합니다(#303, #304).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="demo-bar">
+          <span>🧭 이 화면에서 직접 확인하기</span>
+          <div class="demo-links">
+            <a href="./index.html#global:us" class="demo-btn">6. 세계지도 12개국 ↗</a>
+            <a href="./index.html#global:ua" class="demo-btn">6. 러·우전 5대 전선 지도 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Wrap-up - Ontology & Archive -->
+      <section class="slide cover" data-slide="8">
+        <div>
+          <span class="kicker">SLIDE 8 / 8 · VERIFY &amp; DISCOVER YOUR OWN INSIGHTS</span>
+          <h1>마무리: 모든 숫자의 출처를 직접 확인하고<br/>온톨로지 관계망으로 나만의 인사이트 찾기</h1>
+          <p class="lead">이 포털의 가장 큰 장점은 <strong>어느 문장이나 수치든 클릭 한 번으로 원문 근거(#NNN)를 확인할 수 있다는 점</strong>입니다. 마지막으로 304건 아카이브와 온톨로지 관계망에서 직접 주제를 골라 탐색해 보겠습니다.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3>#NNN 원클릭 근거 검증</h3><p>본문 속 번호 칩을 누르면 우측 드로어가 열려 원문 요약과 출처 링크를 바로 확인합니다.</p></div>
+          <div class="card"><h3>22개 노드 온톨로지 그래프</h3><p>관심 키워드 노드를 클릭하면 동시 언급 관계가 강조되고 하단에 연관 카드가 3~4열로 모입니다.</p></div>
+          <div class="card"><h3>CSV 내보내기 &amp; 월간 갱신</h3><p>필터링한 사료를 CSV로 저장해 연구에 활용하고, GitHub Actions로 매월 자동 검증합니다.</p></div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; padding-top:8px;">
+          <a href="./index.html#archive:" class="demo-btn" style="font-size:14.5px; padding:11px 22px;">🕸️ 7. 온톨로지 관계망 열기 ↗</a>
+          <a href="./index.html#home" class="demo-btn" style="font-size:14.5px; padding:11px 22px; background:#059669; border-color:#10B981;">🏠 포털 홈 화면으로 돌아가기 →</a>
+        </div>
+      </section>
+
+      <div class="deck-footer">
+        <button type="button" class="btn" id="prevBtn">← 이전 슬라이드</button>
+        <div class="dots" id="slideDots"></div>
+        <button type="button" class="btn primary" id="nextBtn">다음 슬라이드 →</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const dotsWrap = document.getElementById("slideDots");
+      const themeBtn = document.getElementById("manualThemeBtn");
+      let current = 0;
+
+      function applyTheme(isDark) {
+        document.body.classList.toggle("dark-mode", isDark);
+        if (themeBtn) themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+      }
+      applyTheme(false);
+      themeBtn?.addEventListener("click", () => {
+        const nextDark = !document.body.classList.contains("dark-mode");
+        applyTheme(nextDark);
+        localStorage.setItem("kmumt_theme", nextDark ? "dark" : "light");
+      });
+
+      function show(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("active", i === current));
+        Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle("active", i === current));
+      }
+
+      slides.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dot" + (i === 0 ? " active" : "");
+        b.textContent = String(i + 1);
+        b.addEventListener("click", () => show(i));
+        dotsWrap.appendChild(b);
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => show(current - 1));
+      document.getElementById("nextBtn").addEventListener("click", () => show(current + 1));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") show(current + 1);
+        if (e.key === "ArrowLeft") show(current - 1);
+      });
+    })();
+  </script>
+</body>
+</html>

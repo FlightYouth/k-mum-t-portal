@@ -1,0 +1,49 @@
+name: K-MUM-T Quarterly Auto-Update (Every 3 Months)
+
+on:
+  schedule:
+    # 매 분기(1월, 4월, 7월, 10월) 1일 UTC 00:00 (한국시간 오전 9시) 자동 실행
+    - cron: '0 0 1 1,4,7,10 *'
+  # 원할 때 GitHub Actions 탭에서 수동 실행 가능
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  quarterly-archive-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Google GenAI SDK
+        run: pip install --quiet google-genai
+
+      - name: Auto-Research New Quarterly Archive Items via Gemini API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 site/scripts/auto_update_archive.py
+
+      - name: Validate Master Archive Integrity
+        run: python3 site/scripts/validate_archive.py
+
+      - name: Rebuild Site Snapshot and Offline Bundle
+        run: python3 site/scripts/build_snapshot.py
+
+      - name: Commit and Push Updated Archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/data/master_archive.json site/data/site_snapshot.json site/data/archive_bundle.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: quarterly K-MUM-T archive auto-update"
+            git push
+          else
+            echo "No archive changes to commit."
+          fi
