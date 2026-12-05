@@ -1,8 +1,8 @@
-name: K-MUM-T Quarterly Auto-Update (Every 3 Months)
+name: K-MUM-T Daily RSS Auto-Update (100% Free)
 
 on:
   schedule:
-    # 매 분기(1월, 4월, 7월, 10월) 1일 UTC 00:00 (한국시간 오전 9시) 자동 실행
+    # 매일 UTC 00:00 (한국시간 매일 오전 9시) 자동 실행
     - cron: '0 0 * * *'
   # 원할 때 GitHub Actions 탭에서 수동 실행 가능
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 jobs:
-  quarterly-archive-update:
+  daily-archive-update:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,12 +22,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Google GenAI SDK
-        run: pip install --quiet google-genai
-
-      - name: Auto-Research New Quarterly Archive Items via Gemini API
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Auto-Research New Daily Archive Items via Free Google News RSS
         run: python3 site/scripts/auto_update_archive.py
 
       - name: Validate Master Archive Integrity
@@ -42,7 +37,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add site/data/master_archive.json site/data/site_snapshot.json site/data/archive_bundle.js
           if ! git diff --cached --quiet; then
-            git commit -m "chore: quarterly K-MUM-T archive auto-update"
+            git commit -m "chore: daily K-MUM-T RSS archive auto-update"
             git push
           else
             echo "No archive changes to commit."

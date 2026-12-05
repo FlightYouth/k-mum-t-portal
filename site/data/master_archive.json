@@ -8491,218 +8491,42 @@
   },
   {
     "id": "#305",
-    "category": "뉴스·전문매체",
-    "date": "2026-12-02",
-    "org": "데일리한국",
-    "title": "[포토뉴스] 대전대, 'AI 기반 드론·유무인복합체계' 산학연 협의체 회의 개최",
-    "summary": "2026-12-02 데일리한국에서 공개된 '[포토뉴스] 대전대, 'AI 기반 드론·유무인복합체계' 산학연 협의체 회의 개최' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ZbEY0LXBmODJ5NlFZT3ZaMVNEbVdrY3N1YlNPcmJXREdhQUVUSXl4M21HU19ldEF0NlhyanNXRGRiMHpiU01iNzlvczd1ZnhRVTVENF9NWkRzQWV4RlM4S3hVdURvLU51cHo0WWpPY9IBc0FVX3lxTE0zcUdaMEY3dTRZOEpSWFcxZHYyQS1GOURSclo3Mk9MY1NBYWItd0ItdXVxZVBzS05VUnVXMWNpQ3AwWDl6NWxoMzZfWmEtRjBicFdyMncwdTVhTFZvVlZEQ1g4SnliOFF2U0N5UGJucUFoaWM?oc=5",
+    "category": "해외",
+    "date": "2026-11-19",
+    "org": "Baykar (공식 보도자료)",
+    "title": "튀르키예 바이락타르 크즐엘마(KIZILELMA) 초도 3기 군 인도 — 세계 최초 무인전투기 실전 배치·GÖKDOĞAN 공대공 명중·M-346 MUM-T",
+    "summary": "바이카르는 총 600회 시험·훈련 비행을 마친 바이락타르 크즐엘마 초도 3기를 2026년 11월 19일 튀르키예 군에 인도하며 세계 최초 무인전투기 전력화를 발표했습니다. 앞서 2025년 11월 MURAD AESA 레이더와 GÖKDOĞAN BVR 공대공미사일로 제트 표적기를 세계 최초 명중했고, 2025년 12월 2기 자율편대비행, 2026년 5월 이탈리아 M-346 유인기와의 MUM-T 편대비행, 7월 JET-230 초음속미사일·내부무장창 투하를 완수했습니다.",
+    "url": "https://baykartech.com/en/press/dunya-havacilik-tarihinde-bir-ilk-kizilelma-envantere-girdi",
     "verified": true,
-    "topic": "국내동향",
+    "topic": "해외동향",
     "period": "2026",
     "domains": [
-      "합동"
+      "공군",
+      "해군"
     ],
     "pillars": [
       "기술개발",
-      "정책·예산"
+      "군사전략"
     ],
     "tags": [
+      "해외 CCA·동향",
+      "공중전·SEAD",
       "AI·LLM 자율"
     ],
-    "summary_easy": "데일리한국 보도: [포토뉴스] 대전대, 'AI 기반 드론·유무인복합체계' 산학연 협의체 회의 개최 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-12-02 데일리한국에서 공개된 '[포토뉴스] 대전대, 'AI 기반 드론·유무인복합체계' 산학연 협의체 회의 개최' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
+    "summary_easy": "튀르키예 바이락타르 크즐엘마 초도 3기가 2026년 11월 세계 최초로 군에 실전 인도되었으며, 공대공 미사일 명중과 유인기(M-346) 협업 비행까지 입증했습니다.",
+    "summary_easy_detail": "600회 시험비행과 ASELSAN MURAD AESA 레이더 기반 BVR 공대공 실사격, 2기 군집 자율비행, 유인 M-346 편대비행, 내부무장창 투하를 거쳐 실전 인도된 세계 최초 제트 무인전투기 공식 기록입니다.",
     "added_month": "2026-12"
   },
   {
     "id": "#306",
-    "category": "뉴스·전문매체",
-    "date": "2026-11-26",
-    "org": "아주경제",
-    "title": "[오주석의 이심戰심] 하늘과 땅 그리고 바다… 유무인 복합체계 전성시대 온다",
-    "summary": "2026-11-26 아주경제에서 공개된 '[오주석의 이심戰심] 하늘과 땅 그리고 바다… 유무인 복합체계 전성시대 온다' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqTzQ5Z3BzYUlVVlk1Z0Z3LVBDaVFvLU1VU21IY1lyR29zZjk5aF81bndfN3pjSkJ3WG5PMVlIRDVQMEs2X3dVSlNwcE9BSWhRQlpzVVNDdVdjd9IBWEFVX3lxTE5PUTJDcFdqczBHaW5BT1pCanJHX1YxRlo3OURjdkxGd0huMVVHN21hWXdtb0gwRlpEUkRHRGtJaGVMZGJqbXBQdjhXd1prWG9xREt3RXltUHM?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "MUM-T 개념",
-      "국방AI법·조직"
-    ],
-    "summary_easy": "아주경제 보도: [오주석의 이심戰심] 하늘과 땅 그리고 바다… 유무인 복합체계 전성시대 온다 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-11-26 아주경제에서 공개된 '[오주석의 이심戰심] 하늘과 땅 그리고 바다… 유무인 복합체계 전성시대 온다' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#307",
-    "category": "뉴스·전문매체",
-    "date": "2026-12-02",
-    "org": "머니투데이",
-    "title": "대전대, AI 기반 미래전 연구협력 강화",
-    "summary": "2026-12-02 머니투데이에서 공개된 '대전대, AI 기반 미래전 연구협력 강화' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9BUFJLMTl6UWVETFhwWi00STVZMXlYb21GSS05X0ZURlYxYWZqSjJYRFBwV29vMEtmTzcxNlhuNlJ6Q1RrSlJfVFBEcllUTXBTcU00TkNja3cxT1RyOWlHNG1WTzlfQTRpS1RYS2doQdIBb0FVX3lxTE9BUFJLMTl6UWVETFhwWi00STVZMXlYb21GSS05X0ZURlYxYWZqSjJYRFBwV29vMEtmTzcxNlhuNlJ6Q1RrSlJfVFBEcllUTXBTcU00TkNja3cxT1RyOWlHNG1WTzlfQTRpS1RYS2doQQ?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "AI·LLM 자율"
-    ],
-    "summary_easy": "머니투데이 보도: 대전대, AI 기반 미래전 연구협력 강화 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-12-02 머니투데이에서 공개된 '대전대, AI 기반 미래전 연구협력 강화' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#308",
-    "category": "뉴스·전문매체",
-    "date": "2026-11-12",
-    "org": "데일리시큐",
-    "title": "NSHC 윤선희 이사, ‘2026 국방혁신 AI유무인복합체계 발전 세미나’서 ‘공공·국방 AI 보안 전략’ 발표",
-    "summary": "2026-11-12 데일리시큐에서 공개된 'NSHC 윤선희 이사, ‘2026 국방혁신 AI유무인복합체계 발전 세미나’서 ‘공공·국방 AI 보안 전략’ 발표' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1MUF83YVExem15M2lybVJYcW5OZktaTVJDT2VEMTU3QlRRRDNkMVZVRFJFQTdmcXRPbXdLVnltT2tCYWN1WEZiY1F3b1NuMF9iM0dCVkc5ODhMVXNfNXNVdTFqdEk2RGF3b3JyVw?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "AI·LLM 자율"
-    ],
-    "summary_easy": "데일리시큐 보도: NSHC 윤선희 이사, ‘2026 국방혁신 AI유무인복합체계 발전 세미나’서 ‘공공·국방 AI 보안 전략’ 발표 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-11-12 데일리시큐에서 공개된 'NSHC 윤선희 이사, ‘2026 국방혁신 AI유무인복합체계 발전 세미나’서 ‘공공·국방 AI 보안 전략’ 발표' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#309",
-    "category": "뉴스·전문매체",
+    "category": "해외",
     "date": "2026-11-19",
-    "org": "세계일보",
-    "title": "유무인복합체계 검증 거점 구미에…첨단방위산업진흥센터 개소",
-    "summary": "2026-11-19 세계일보에서 공개된 '유무인복합체계 검증 거점 구미에…첨단방위산업진흥센터 개소' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4wY1hDSzhhQjlLZXdTUFFKYU9TczNuMEFoelNWOFk2bk10NEhmUjI2czVWOE5fWC14OXlHakJEZklkNzladXZQbWtZMHpjS1ZVb2lJLXk3MDLSAVRBVV95cUxNYjI4STNDM0tXVDV1aWZ1SXUtRml4YThLM3NQcnhncWk4UHhXVk1YcE1ldlhhWGlpSm52TFlOZTRrc2V6dDNJb3ZVazVkRmpSdjN4R20?oc=5",
+    "org": "Anadolu Agency · MiGFlug",
+    "title": "바이락타르 크즐엘마(키질레마) 상세 제원(14.5m·8.5톤·무장 1.5톤·마하 0.9) 및 인도네시아 12+48기 최초 수출 협약",
+    "summary": "아나돌루 통신과 MiGFlug 보도에 따르면 크즐엘마는 전장 14.5m, 날개폭 10m, 최대이륙중량 8.5톤, 내부무장창 포함 탑재량 1.5톤, 최고속도 마하 0.9, 체공 3시간 이상 제원을 갖추었으며, 2026년 5월 인도네시아와 2028년 인도 목표 12기(+48기 옵션) 최초 수출 기본협약을 체결했습니다.",
+    "url": "https://www.aa.com.tr/en/turkiye/turkish-drone-maker-baykar-delivers-1st-3-kizilelma-unmanned-fighter-jets-to-security-forces/4131189",
     "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "MUM-T 개념",
-      "국방AI법·조직"
-    ],
-    "summary_easy": "세계일보 보도: 유무인복합체계 검증 거점 구미에…첨단방위산업진흥센터 개소 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-11-19 세계일보에서 공개된 '유무인복합체계 검증 거점 구미에…첨단방위산업진흥센터 개소' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#310",
-    "category": "뉴스·전문매체",
-    "date": "2026-09-09",
-    "org": "디일렉",
-    "title": "KAI, 폴란드서 KF-21·유무인복합체계 공개",
-    "summary": "2026-09-09 디일렉에서 공개된 'KAI, 폴란드서 KF-21·유무인복합체계 공개' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5vU1I5R0c0Rm9BU2hCc2hKSmd6aFI0dDc0bzdEWnFKMWVURk9VUXR2Qk9pb1pzMWZPMGRMckhwN09IejQtLWd0MWNuZGFNbjNOeXpHUV9DU1FZdGVROUMwU0hMNV9tUQ?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "공군"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "KF-21",
-      "AI·LLM 자율"
-    ],
-    "summary_easy": "디일렉 보도: KAI, 폴란드서 KF-21·유무인복합체계 공개 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-09-09 디일렉에서 공개된 'KAI, 폴란드서 KF-21·유무인복합체계 공개' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#311",
-    "category": "뉴스·전문매체",
-    "date": "2026-10-12",
-    "org": "연합뉴스TV",
-    "title": "국내 최초 유인기·무인기 편대비행 성공…KAI, 유무인복합체계 실증",
-    "summary": "2026-10-12 연합뉴스TV에서 공개된 '국내 최초 유인기·무인기 편대비행 성공…KAI, 유무인복합체계 실증' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1TSnVfaUZIT0VwdHNZU3BXcmE4aDZoZHRjSTF6RnNWSHc1eVNIMTNzTG5HM0d2MkNwNC1ZMWxPU0tUOWdqd19oZGFIMzI1d0RMcmFSUXU1RzBFcFJEdE1pVHJDVjJRSXc?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "AI·LLM 자율"
-    ],
-    "summary_easy": "연합뉴스TV 보도: 국내 최초 유인기·무인기 편대비행 성공…KAI, 유무인복합체계 실증 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-10-12 연합뉴스TV에서 공개된 '국내 최초 유인기·무인기 편대비행 성공…KAI, 유무인복합체계 실증' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#312",
-    "category": "뉴스·전문매체",
-    "date": "2026-11-25",
-    "org": "뉴시스",
-    "title": "日오키나와에 배치하는 美 F-15EX…유무인 복합 체계 구축 주목",
-    "summary": "2026-11-25 뉴시스에서 공개된 '日오키나와에 배치하는 美 F-15EX…유무인 복합 체계 구축 주목' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1QbjA5cUY4NThhanllYkNxUUl0V3hJRGZOY2VqQnoxLTJXbXJua1JBZ0hYUVVCUGY0YVZqbG9CbVJ2UXdWT1Mta1cwYzdZa19QZGt0YU5IcmVlZ2RBVElaRtIBeEFVX3lxTFBnWjN1RFVURkF6RVZrbE1udjR3ekt2RE1YOFVYcFlyT2QwN0N4a3ZFTmx1ZHd0X0lHSEZHQWI4YnYtejhSVEhSaEk2c2QybDlJX1ZXSV9fX3FVLWVGamVaOGZHclZaNDFQQ2o3STNwZVNFMmdHUG0xRQ?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "MUM-T 개념",
-      "국방AI법·조직"
-    ],
-    "summary_easy": "뉴시스 보도: 日오키나와에 배치하는 美 F-15EX…유무인 복합 체계 구축 주목 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-11-25 뉴시스에서 공개된 '日오키나와에 배치하는 美 F-15EX…유무인 복합 체계 구축 주목' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#313",
-    "category": "뉴스·전문매체",
-    "date": "2026-06-10",
-    "org": "디펜스투데이",
-    "title": "[현장취재]LIG D&A KF-21 전투기용 국산 공대공 공대지 무장 및 해검-X 공개",
-    "summary": "2026-06-10 디펜스투데이에서 공개된 '[현장취재]LIG D&A KF-21 전투기용 국산 공대공 공대지 무장 및 해검-X 공개' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00NmdhMk9HM1otUEdqVFoybmEwUHpTTWVzTHBSanV5TnBwMTNKVVl4T2pfeUc4SG5wN2d5c09fZ1VvVmVGZ216UmJyMmdBOE42cTVHYUk1T0E5MWxnUTlkRURCSENoSU05ZUNVU3pn?oc=5",
-    "verified": true,
-    "topic": "국내동향",
+    "topic": "해외동향",
     "period": "2026",
     "domains": [
       "공군",
@@ -8713,297 +8537,11 @@
       "군사전략"
     ],
     "tags": [
-      "KF-21",
-      "무인수상정(USV)"
+      "해외 CCA·동향",
+      "공중전·SEAD"
     ],
-    "summary_easy": "디펜스투데이 보도: [현장취재]LIG D&A KF-21 전투기용 국산 공대공 공대지 무장 및 해검-X 공개 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-06-10 디펜스투데이에서 공개된 '[현장취재]LIG D&A KF-21 전투기용 국산 공대공 공대지 무장 및 해검-X 공개' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#314",
-    "category": "뉴스·전문매체",
-    "date": "2025-05-28",
-    "org": "디일렉",
-    "title": "한화 vs LIG '무인 수상정' 경쟁, MADEX서도 불붙었다",
-    "summary": "2025-05-28 디일렉에서 공개된 '한화 vs LIG '무인 수상정' 경쟁, MADEX서도 불붙었다' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1SX1Rod2lJd1dTcXN2RkNaejFZeHZCQkFiOUFqcFFFdy14TUdmbUpPUWp5aUhRbzJPM05zOU1qVFBCT0s4Y0xjbHE3RHlHcHZoVlUzSUh5SG9wY3pJcG5weHZ1VFV5Zw?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "공군",
-      "육군"
-    ],
-    "pillars": [
-      "기술개발",
-      "군사전략"
-    ],
-    "tags": [
-      "KF-21",
-      "LOWUS·무인편대기"
-    ],
-    "summary_easy": "디일렉 보도: 한화 vs LIG '무인 수상정' 경쟁, MADEX서도 불붙었다 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2025-05-28 디일렉에서 공개된 '한화 vs LIG '무인 수상정' 경쟁, MADEX서도 불붙었다' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#315",
-    "category": "뉴스·전문매체",
-    "date": "2026-12-03",
-    "org": "드론매거진 뉴스",
-    "title": "사상 첫 국방 예산 70조 돌파 ... AI·유무인복합·드론 전력화에 예산 대거 투입",
-    "summary": "2026-12-03 드론매거진 뉴스에서 공개된 '사상 첫 국방 예산 70조 돌파 ... AI·유무인복합·드론 전력화에 예산 대거 투입' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9NT3NpSVFncFNKcmpBbDN0T1pYRTBaX05rMDZTQV9pSWZ2Um1GRkI0T01uRk5Ud0hBN0FnZFFpX01aRGdyaGpyRklFVHBEZGVOa1NMQm5ROUdrU0VnSUtSUjNzZzU?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "AI·LLM 자율"
-    ],
-    "summary_easy": "드론매거진 뉴스 보도: 사상 첫 국방 예산 70조 돌파 ... AI·유무인복합·드론 전력화에 예산 대거 투입 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-12-03 드론매거진 뉴스에서 공개된 '사상 첫 국방 예산 70조 돌파 ... AI·유무인복합·드론 전력화에 예산 대거 투입' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#316",
-    "category": "뉴스·전문매체",
-    "date": "2025-04-17",
-    "org": "비즈한국",
-    "title": "‘바다 위의 드론’ 무인수상정 둘러싼 불꽃 경쟁, 방산 3사 전략은?",
-    "summary": "2025-04-17 비즈한국에서 공개된 '‘바다 위의 드론’ 무인수상정 둘러싼 불꽃 경쟁, 방산 3사 전략은?' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBKWW54QUlDakxZQ2pFRy1kSDA4ai1kUmEwNGVfaEE0NDZrZDhWQnQyeDl2S29UdTB4Nk0wLXF5OVluZ0lScGlidW1DUGI2bU94OERUUw?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "공군",
-      "육군"
-    ],
-    "pillars": [
-      "기술개발",
-      "군사전략"
-    ],
-    "tags": [
-      "무인수상정(USV)"
-    ],
-    "summary_easy": "비즈한국 보도: ‘바다 위의 드론’ 무인수상정 둘러싼 불꽃 경쟁, 방산 3사 전략은? 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2025-04-17 비즈한국에서 공개된 '‘바다 위의 드론’ 무인수상정 둘러싼 불꽃 경쟁, 방산 3사 전략은?' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#317",
-    "category": "뉴스·전문매체",
-    "date": "2025-12-24",
-    "org": "뉴스로드",
-    "title": "LIG넥스원, 전투용 무인수상정 기술 고도화 착수...한국판 '그림자 함대' 뜬다",
-    "summary": "2025-12-24 뉴스로드에서 공개된 'LIG넥스원, 전투용 무인수상정 기술 고도화 착수...한국판 '그림자 함대' 뜬다' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE04MG5tYVUteGpuUkprR21SSGZzWGJtZXNKRXNBN1BuOFdDV0lnRTVhY256OXNFT1Rtd0VtaXdCY2YzVGhCckxOcEk0WXFaSF82S1MtSXVmM0l5emxpeHZZX3FCeVUyQ3hMR2k40gFvQVVfeXFMTldtX014ZkZBYzQ2NHJUT3YxMjBreVk0cmJqNkIxVDdhdWRKNE1CMjBXRTl0U2d4WkZlMkd1dUc0cldPRVRtR1ZjR2ZkQVNUeVEyRngwbC1FV09HZTRkRUJxMXA1OUZXcE0ydkZ3N3U4?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "공군",
-      "육군"
-    ],
-    "pillars": [
-      "기술개발",
-      "군사전략"
-    ],
-    "tags": [
-      "무인수상정(USV)"
-    ],
-    "summary_easy": "뉴스로드 보도: LIG넥스원, 전투용 무인수상정 기술 고도화 착수...한국판 '그림자 함대' 뜬다 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2025-12-24 뉴스로드에서 공개된 'LIG넥스원, 전투용 무인수상정 기술 고도화 착수...한국판 '그림자 함대' 뜬다' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#318",
-    "category": "뉴스·전문매체",
-    "date": "2024-09-26",
-    "org": "한국경제",
-    "title": "해군, 무인수상정으로 해상 경계…北 공기부양정 침투 차단",
-    "summary": "2024-09-26 한국경제에서 공개된 '해군, 무인수상정으로 해상 경계…北 공기부양정 침투 차단' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB3ZjdGVkZhY0ItVm1tQXpaZ3B2WUREU2N6Nkl0VkNBQUN5TkU3cGFocHRvWXpjVHJRN0FUcGd6MndSMnp0aWRzd2RNMHhIWTlhQ1lveEJSOUh0UQ?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "해군"
-    ],
-    "pillars": [
-      "기술개발",
-      "군사전략"
-    ],
-    "tags": [
-      "무인수상정(USV)"
-    ],
-    "summary_easy": "한국경제 보도: 해군, 무인수상정으로 해상 경계…北 공기부양정 침투 차단 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2024-09-26 한국경제에서 공개된 '해군, 무인수상정으로 해상 경계…北 공기부양정 침투 차단' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#319",
-    "category": "뉴스·전문매체",
-    "date": "2025-10-12",
-    "org": "뉴데일리 경제",
-    "title": "'K2·K9·KF21'로 끝이 아니다 … K-방산, 미래 먹거리 찾는다",
-    "summary": "2025-10-12 뉴데일리 경제에서 공개된 ''K2·K9·KF21'로 끝이 아니다 … K-방산, 미래 먹거리 찾는다' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5JVTNvS21zeUdyamRxc0N6dVdnaVdodlBQdE5GS2UyWUdjek1UMVp0TDlwbXk0UF93V0VsYUcwRkxDSnV6WTh4RkRtbEppRkVaMWVNWGdRMkg5S3BDSEtOM3VQeThvSm9HMTBBbUpOQnpydm93Tlg2MThGc9IBgAFBVV95cUxNVEk3TExpWFMyRWhaRUtldU1SVFV1VklaakcxZW5iTWhMb0d3RUphaFFtVTRFOFloVVlXOENrTWpxdTZyUGp2dXVoV2JXVkgzaFItdDBzUFpGRmpLV0xDcV8zSTBRQzRjWEdwOGluM1pwYnlfOVd4LVhadEpTYnpEaw?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "육군"
-    ],
-    "pillars": [
-      "기술개발",
-      "군사전략"
-    ],
-    "tags": [
-      "KF-21",
-      "LOWUS·무인편대기"
-    ],
-    "summary_easy": "뉴데일리 경제 보도: 'K2·K9·KF21'로 끝이 아니다 … K-방산, 미래 먹거리 찾는다 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2025-10-12 뉴데일리 경제에서 공개된 ''K2·K9·KF21'로 끝이 아니다 … K-방산, 미래 먹거리 찾는다' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#320",
-    "category": "뉴스·전문매체",
-    "date": "2026-12-04",
-    "org": "비욘드포스트",
-    "title": "건양대, ‘2026년 후반기 국방 학술 세미나’ 개최…드론·AI부터 유무인복합체계까지",
-    "summary": "2026-12-04 비욘드포스트에서 공개된 '건양대, ‘2026년 후반기 국방 학술 세미나’ 개최…드론·AI부터 유무인복합체계까지' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBzelZ6U1ZEM2dUYXlOdVlCNmdlc2pHeWtCVG1rakpqdGN6NGFuSU5nWUZUOVNneGZvUXRteUd4bXFGVVBnMmV1TFduOUdRSHVRVDhQclVGUzZ5bGVhcjBRdzJIR1V4ZGdYRW9uZTZoN2JwdGVHcTE3X0dYTHU?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "AI·LLM 자율"
-    ],
-    "summary_easy": "비욘드포스트 보도: 건양대, ‘2026년 후반기 국방 학술 세미나’ 개최…드론·AI부터 유무인복합체계까지 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-12-04 비욘드포스트에서 공개된 '건양대, ‘2026년 후반기 국방 학술 세미나’ 개최…드론·AI부터 유무인복합체계까지' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#321",
-    "category": "뉴스·전문매체",
-    "date": "2026-11-19",
-    "org": "문화일보",
-    "title": "유무인 복합체계 부품 개발 시험·실증…구미에 ‘첨단방위산업진흥센터’ 개소",
-    "summary": "2026-11-19 문화일보에서 공개된 '유무인 복합체계 부품 개발 시험·실증…구미에 ‘첨단방위산업진흥센터’ 개소' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE84cnpPdDcycTlXSk1JRmRnUjJvTmZMS1Iyc1AxaXdpXzB3dlZnd1hDTzRvcmZqLWRzazY3d3pMWVcyUDQyS0p5Y3JoSXg1ekdj?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "정책·예산"
-    ],
-    "tags": [
-      "MUM-T 개념",
-      "국방AI법·조직"
-    ],
-    "summary_easy": "문화일보 보도: 유무인 복합체계 부품 개발 시험·실증…구미에 ‘첨단방위산업진흥센터’ 개소 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-11-19 문화일보에서 공개된 '유무인 복합체계 부품 개발 시험·실증…구미에 ‘첨단방위산업진흥센터’ 개소' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#322",
-    "category": "뉴스·전문매체",
-    "date": "2026-01-21",
-    "org": "디일렉",
-    "title": "LIG넥스원, UAE서 드론·무인수상정 등 자율 전투체계 공개",
-    "summary": "2026-01-21 디일렉에서 공개된 'LIG넥스원, UAE서 드론·무인수상정 등 자율 전투체계 공개' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9uZzY3cVA3NjlOVklaZ2sxYW1BUS1QeTBzUENteXhZY0RZUFY0Zjg4SVJBai1pOXp2aFpNLXZHUlp4VEE2OGg1ODdyUkYxSEdQSmRoZ3lhVExWUUZRaXByaS1xS0tFQQ?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "공군",
-      "육군"
-    ],
-    "pillars": [
-      "기술개발",
-      "군사전략"
-    ],
-    "tags": [
-      "무인수상정(USV)",
-      "AI·LLM 자율"
-    ],
-    "summary_easy": "디일렉 보도: LIG넥스원, UAE서 드론·무인수상정 등 자율 전투체계 공개 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-01-21 디일렉에서 공개된 'LIG넥스원, UAE서 드론·무인수상정 등 자율 전투체계 공개' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#323",
-    "category": "뉴스·전문매체",
-    "date": "2026-05-24",
-    "org": "에너지경제신문",
-    "title": "‘사람-AI 초연결’ 유·무인 무기체계, 미래전장 지배한다 [창간기획]",
-    "summary": "2026-05-24 에너지경제신문에서 공개된 '‘사람-AI 초연결’ 유·무인 무기체계, 미래전장 지배한다 [창간기획]' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBkdDBWVGdTZ2gxdV9LWnZQTWZTSVppTlRHQ0ZCOXBUTGNXTkw4a196LWVWeTBNWVJTVTMyZTdVcmFFTHA0WTJvQkVHUFRnYVFteHZDb3RlaHNmM2c?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "공군",
-      "육군"
-    ],
-    "pillars": [
-      "기술개발",
-      "군사전략"
-    ],
-    "tags": [
-      "AI·LLM 자율"
-    ],
-    "summary_easy": "에너지경제신문 보도: ‘사람-AI 초연결’ 유·무인 무기체계, 미래전장 지배한다 [창간기획] 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-05-24 에너지경제신문에서 공개된 '‘사람-AI 초연결’ 유·무인 무기체계, 미래전장 지배한다 [창간기획]' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "added_month": "2026-12"
-  },
-  {
-    "id": "#324",
-    "category": "뉴스·전문매체",
-    "date": "2026-07-27",
-    "org": "지디넷코리아",
-    "title": "LIG D&A, 소방관 대신 물에 띄울 '무인 구조정' 개발",
-    "summary": "2026-07-27 지디넷코리아에서 공개된 'LIG D&A, 소방관 대신 물에 띄울 '무인 구조정' 개발' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBPSDk5cV82MTd3eHZVSEJiTWpOSFJVY2tDU1d6Y2pYdk51X05Lb0NNdUlnREhQM2ZuV3Q2UmwwOG1aY2Ntd0w0TFUySEhlQlBxZ3VIeUtn?oc=5",
-    "verified": true,
-    "topic": "국내동향",
-    "period": "2026",
-    "domains": [
-      "공군",
-      "육군"
-    ],
-    "pillars": [
-      "기술개발",
-      "군사전략"
-    ],
-    "tags": [
-      "KF-21",
-      "LOWUS·무인편대기"
-    ],
-    "summary_easy": "지디넷코리아 보도: LIG D&A, 소방관 대신 물에 띄울 '무인 구조정' 개발 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_detail": "2026-07-27 지디넷코리아에서 공개된 'LIG D&A, 소방관 대신 물에 띄울 '무인 구조정' 개발' 보도 자료로, 국내외 유·무인 복합체계(MUM-T) 전력화·기술개발 및 운용 동향을 분기별 자동 수집 파이프라인을 통해 검증·등재했습니다.",
+    "summary_easy": "크즐엘마는 전장 14.5m·최대이륙중량 8.5톤·탑재량 1.5톤·마하 0.9 제원의 제트 무인전투기로 인도네시아 12기(+48기 옵션) 첫 수출 협약도 체결했습니다.",
+    "summary_easy_detail": "국산 AESA 레이더와 전자광학 표적지시기(TOYGUN)를 통합하고 단거리 활주로 및 함상 운용까지 지향하는 크즐엘마의 공식 제원과 동남아 첫 무인전투기 수출 협약 현황입니다.",
     "added_month": "2026-12"
   }
 ]

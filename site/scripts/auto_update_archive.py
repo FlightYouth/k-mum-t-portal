@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""100% Free Quarterly K-MUM-T Archive Auto-Updater via Public Google News RSS."""
+"""100% Free Quarterly K-MUM-T Archive Auto-Updater via Public Google News RSS (No API Key / Billing Required)."""
 import datetime
 import email.utils
 import html
@@ -36,13 +36,14 @@ RSS_FEEDS = [
     },
 ]
 
-MAX_NEW_ITEMS_PER_RUN = 5
+MAX_NEW_ITEMS_PER_RUN = 3
 
 
 def clean_text(text: str) -> str:
     text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
     text = re.sub(r"\s+", " ", text).strip()
-    return text.replace("모기", "유인 통제기")
+    text = text.replace("모기", "유인 통제기")
+    return text
 
 
 def infer_meta(title: str, feed: dict):
