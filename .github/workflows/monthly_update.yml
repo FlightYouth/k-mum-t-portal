@@ -1,0 +1,39 @@
+name: K-MUM-T Monthly Archive Validation & Snapshot Build
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-archive-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate Master Archive
+        run: python3 site/scripts/validate_archive.py
+
+      - name: Rebuild Site Snapshot and Offline Bundle
+        run: python3 site/scripts/build_snapshot.py
+
+      - name: Commit and Push Updated Snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/data/site_snapshot.json site/data/archive_bundle.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: monthly K-MUM-T archive snapshot update"
+            git push
+          else
+            echo "No snapshot changes to commit."
+          fi
