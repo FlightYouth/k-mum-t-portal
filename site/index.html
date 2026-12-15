@@ -4480,6 +4480,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     </nav>
 
     <div class="nav-actions">
+      <button type="button" class="manual-btn lang-toggle-btn" id="langToggleBtn" title="한국어 / English 전환" style="min-width:44px;justify-content:center;">EN</button>
       <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="다크모드 / 라이트모드 전환">🌙 다크</button>
       <a class="manual-btn" href="./manual.html" target="_blank" rel="noopener noreferrer" title="웹사이트 발표용 매뉴얼 슬라이드 열기">
         <span>매뉴얼</span>
@@ -5943,6 +5944,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
 <!-- Local file:// fallback bundle (GitHub Pages loads ./data/master_archive.json via fetch first) -->
 <script src="./data/archive_bundle.js"></script>
+<script src="./data/i18n_en.js"></script>
 <script>
 (function() {
   const HUB_SCHEMA = [
@@ -5959,6 +5961,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     snapshot: null,
     tab: "home",
     depth: "expert",
+    lang: (new URLSearchParams(location.search).get("lang") === "en" ? "en" : (localStorage.getItem("kmumt_lang") || "ko")),
     domain: "전체",
     category: "전체",
     pillar: "전체",
@@ -5977,13 +5980,20 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
   async function loadData() {
     try {
-      const [resA, resS] = await Promise.all([
+      const [resA, resS, resW] = await Promise.all([
         fetch("./data/master_archive.json"),
-        fetch("./data/site_snapshot.json")
+        fetch("./data/site_snapshot.json"),
+        fetch("./data/weekly_reports.json").catch(() => null)
       ]);
       if (resA.ok && resS.ok) {
         state.archive = await resA.json();
         state.snapshot = await resS.json();
+        if (resW && resW.ok) {
+          const wkJson = await resW.json();
+          if (Array.isArray(wkJson) && wkJson.length) WEEKLY_REPORTS = wkJson;
+        } else if (Array.isArray(window.__KMUMT_WEEKLY__) && window.__KMUMT_WEEKLY__.length) {
+          WEEKLY_REPORTS = window.__KMUMT_WEEKLY__;
+        }
         return;
       }
     } catch (e) {
@@ -5991,6 +6001,9 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     }
     state.archive = window.__KMUMT_ARCHIVE__ || [];
     state.snapshot = window.__KMUMT_SNAPSHOT__ || null;
+    if (Array.isArray(window.__KMUMT_WEEKLY__) && window.__KMUMT_WEEKLY__.length) {
+      WEEKLY_REPORTS = window.__KMUMT_WEEKLY__;
+    }
   }
 
   function catBadgeClass(cat) {
@@ -6010,299 +6023,1316 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       .replace(/"/g, "&quot;");
   }
 
+  function trText(str) {
+    if (state.lang !== "en") return str;
+    const s = String(str || "");
+    const dict = window.__KMUMT_I18N_EN__ || {};
+    if (dict[s]) return dict[s];
+    let m;
+    if ((m = s.match(/^7\. 아카이브 \((\d+)\)$/))) return `7. Archive (${m[1]})`;
+    if ((m = s.match(/^(전체|공군|육군|해군|합동) (\d+)$/))) return `${dict[m[1]] || m[1]} ${m[2]}`;
+    if ((m = s.match(/^📚 전체 검증 DB \((\d+)건\)$/))) return `📚 Verified DB (${m[1]})`;
+    if ((m = s.match(/^이번 주 작성 \((\d+)\)$/))) return `This Week (${m[1]})`;
+    if ((m = s.match(/^이번 주 보강 \(\+(\d+)\)$/))) return `Backfill (+${m[1]})`;
+    if ((m = s.match(/^(.+?) · (\d+)건$/))) return `${m[1]} · ${m[2]} items`;
+    if ((m = s.match(/^총 (\d+)건$/))) return `${m[1]} items`;
+    return s;
+  }
 
-  const WEEKLY_REPORTS = [
-    {
-      weekId: "2026-W50",
-      bannerTitle: "2026-50주차 Weekly Report",
-      periodLabel: "2026.12.03 ~ 12.09",
-      startIso: "2026-12-03",
-      endIso: "2026-12-09",
-      toc: [
-        { num: "Insight 01", title: "K-DEX 2026 국내 실물화", summary: "KAI K-루카스(800km+)·삼성 AI칩 '카일럿'·한화 우주AI/50kW 레이저·LIG L-GaN HPM·대한항공 다영역 임무플랫폼" },
-        { num: "Insight 02", title: "중국 주하이 2026 전력 확장", summary: "076형 드론항모 쓰촨함 취역 초읽기 · AVIC 유·무인 겸용 스텔스기(LDMF) 공개 · PLA AI 전영역 킬웹 경고" },
-        { num: "Insight 03", title: "미국 분산 항공전력 & HMI 과제", summary: "Shield AI X-BAT 초도비행 카운트다운(V-BAT GNC 계승) · 미 공군 1:N CCA 조종사 인지부하 경고" }
-      ],
-      themes: [
-        {
-          num: "INSIGHT 01 · 국내 K-MUM-T 실물화",
-          title: "K-DEX 2026 총집결: K-루카스·국산 AI칩·우주-대드론 통합 패키지",
-          datePill: "2026.12.07 ~ 12.09 · 7건",
-          points: [
-            "<strong>KAI 저비용 자폭 &amp; AI칩 자립</strong>: 착수 3개월 만에 비행시험을 마친 항속 800km+ <strong>K-루카스</strong> 실물과 삼성 파운드리 AI칩 <strong>카일럿(AAP-150 비행검증)</strong>을 동시 공개했습니다.",
-            "<strong>한화·대한항공 다영역 초연결</strong>: 한화는 우주 AI 데이터센터·0.15m SAR 64기·모하비 STOL·HPX-100·50kW 레이저 대드론을, 대한항공은 육·해·공 AI 다영역 임무플랫폼 및 HD현대 수출함정 무인기 협력을 제시했습니다.",
-            "<strong>지상 MUM-T·대드론·한미 통합</strong>: LIG D&amp;A L-GaN HPM·현대로템 드론재머 K2·KDI FANET 정찰-자폭 패키지, 그리고 Shield AI <strong>V-BAT·LIG D&amp;A 무장 통합 비행시험</strong>이 구체화됐습니다."
-          ],
-          links: [
-            { label: "2. K-MUM-T · 3군 로드맵 →", tab: "domains", sub: "air" },
-            { label: "3. 핵심 기술 · AI/항재밍 →", tab: "tech", sub: "ai" },
-            { label: "4. 정책·안보 · 대드론(C-UAS) →", tab: "policy", sub: "cuas" },
-            { label: "6. 주요기종 · K-루카스 →", tab: "platforms", sub: "kr_klucas" },
-            { label: "6. 주요기종 · 모하비 STOL →", tab: "platforms", sub: "kr_mojave_hpx" }
-          ],
-          cites: ["#317", "#318", "#319", "#320", "#321", "#322", "#323"],
-          photo: {
-            url: "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
-            fallback: "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
-            alt: "KAI K-루카스 K-DEX 2026 실물",
-            cap: "K-DEX 2026 최초 공개 KAI 저비용 장거리 자폭드론 'K-루카스' 실물 (#318)"
-          },
-          video: {
-            yt: "QtYaD-GUjhw",
-            cite: "#326",
-            tag: "▶ 연계 공식 영상 (#326)",
-            title: "KFN 국방뉴스 · 한국형 자폭무인기 K-LUCAS 신속 전력화 및 국방드론본부"
-          }
-        },
-        {
-          num: "INSIGHT 02 · 중국 해양·공중 전력 확장",
-          title: "중국 주하이 2026: 076형 쓰촨함 취역 초읽기 &amp; 유·무인 겸용 스텔스기(LDMF)",
-          datePill: "2026.12.04 ~ 12.07 · 3건",
-          points: [
-            "<strong>드론항모 실전 배치 임박</strong>: 중국 해군 대변인은 10월 함재 스텔스 무인기 GJ-21의 EMALS 이착륙을 마친 <strong>076형 쓰촨함</strong>이 곧 전투서열에 편입되며 푸젠함 항모전단과 합동작전을 수행할 것이라고 밝혔습니다.",
-            "<strong>유·무인 경계 해체(LDMF)</strong>: AVIC는 주하이 에어쇼 2026에서 임무 위험도에 따라 유인 조종 또는 완전 무인 모드로 전환하는 <strong>경량 이중모드 스텔스 전투기(LDMF)</strong>를 공개했습니다.",
-            "<strong>AI 전영역 킬웹 경고</strong>: 미 국방·의회 분석은 PLA가 WZ-9·우주자산·미사일을 AI로 실시간 연결하는 킬웹을 급속 고도화하고 있다고 경고했습니다."
-          ],
-          links: [
-            { label: "5. 해외 동향 · 중국 로드맵 →", tab: "global", sub: "cn" },
-            { label: "6. 주요기종 · 076형 쓰촨함 →", tab: "platforms", sub: "cn_076" },
-            { label: "6. 주요기종 · J-20S·LDMF →", tab: "platforms", sub: "cn_j20s" },
-            { label: "3. 핵심 기술 · AI 자율 →", tab: "tech", sub: "ai" }
-          ],
-          cites: ["#308", "#353", "#354"],
-          photo: {
-            url: "https://www.naval-technology.com/wp-content/uploads/sites/15/2025/11/Sichuan-lead.jpg",
-            fallback: "https://i.ytimg.com/vi/iSUNk_d9FgQ/hqdefault.jpg",
-            alt: "중국 076형 쓰촨함",
-            cap: "전자기사출기(EMALS) 탑재 중국 076형 드론 강습상륙함 쓰촨함 (#354)"
-          },
-          video: {
-            yt: "iSUNk_d9FgQ",
-            cite: "#344",
-            tag: "▶ 연계 분석 영상 (#344)",
-            title: "중국 4만 톤급 076형 쓰촨함 EMALS 드론 강습상륙함 &amp; GJ-21 분석"
-          }
-        },
-        {
-          num: "INSIGHT 03 · 미국 분산 항공전력 &amp; HMI 과제",
-          title: "Shield AI X-BAT 초도비행 카운트다운(V-BAT GNC 계승) &amp; 미 공군 1:N HMI 경고",
-          datePill: "2026.12.03 ~ 12.08 · 2건",
-          points: [
-            "<strong>X-BAT 초도 비행시험 임박 (#361)</strong>: TWZ(12/08) 보도에 따르면 Shield AI는 소형 <strong>V-BAT</strong>에서 실전 검증한 유도·항법·제어(GNC) 기술을 계승한 활주로 불요 VTOL 무인전투기 <strong>X-BAT</strong>의 캔자스 3개월 계류 비행시험(미 해군 참관)에 곧 돌입합니다.",
-            "<strong>조종사 인지부하(HMI) 공식 경고 (#307)</strong>: 미 공군 장성은 F-22·F-35 조종사가 3~8대의 CCA를 동시 통제할 때 발생하는 데이터 과부하를 핵심 병목으로 지목하며 Emerald Flag 실전 통합 검증을 강조했습니다."
-          ],
-          links: [
-            { label: "5. 해외 동향 · 미국 →", tab: "global", sub: "us" },
-            { label: "3. 핵심 기술 · 조종석 HMI →", tab: "tech", sub: "hmi" },
-            { label: "6. 주요기종 · Shield AI X-BAT →", tab: "platforms", sub: "us_xbat" },
-            { label: "6. 주요기종 · MQ-35 V-BAT →", tab: "platforms", sub: "us_vbat" }
-          ],
-          cites: ["#307", "#361"],
-          photo: {
-            url: "https://www.twz.com/wp-content/uploads/2026/12/X-BAT-PROTOTYPE.jpg?quality=85",
-            fallback: "https://i.ytimg.com/vi/H6FAZspBjBQ/hqdefault.jpg",
-            alt: "Shield AI X-BAT 시제기",
-            cap: "캔자스 초도 비행시험을 앞둔 Shield AI X-BAT VTOL 무인전투기 실물 (#361)"
-          },
-          video: {
-            yt: "H6FAZspBjBQ",
-            cite: "#358",
-            tag: "▶ 연계 실증 영상 (#358)",
-            title: "Naval News · Shield AI X-BAT 수직이착륙(VTOL) 함상 운용 &amp; 비행 일정"
-          }
-        }
-      ],
-      soWhat: [
-        {
-          warn: false,
-          title: "🎯 K-MUM-T 전략 시사점 ① · High-Low &amp; 대드론 동시 가속",
-          body: "중국 076형 취역 임박(#354)과 저가 자폭드론 확산 속에서, K-DEX에 공개된 <strong>K-루카스(#318)·L-GaN HPM(#322)·50kW 레이저(#320)</strong>를 신속획득 트랙으로 조기 전력화하는 것이 비용교환비 역전의 핵심입니다."
-        },
-        {
-          warn: true,
-          title: "⚠️ K-MUM-T 기술 시사점 ② · 1:N 조종사 HMI 선제 설계",
-          body: "미 공군의 3:1~8:1 데이터 과부하 경고(#307)는 기체 확보만으로 MUM-T가 완성되지 않음을 보여줍니다. <strong>삼성 카일럿 AI칩(#319) + 대한항공 AI 다영역 임무플랫폼(#321)</strong>을 결합한 고수준 자율 위임 UI가 관건입니다."
-        }
-      ],
-      showBackfill: true
-    },
-    {
-      weekId: "2026-W49",
-      bannerTitle: "2026-49주차 Weekly Report",
-      periodLabel: "2026.11.30 ~ 12.02",
-      startIso: "2026-11-30",
-      endIso: "2026-12-02",
-      toc: [
-        { num: "Insight 01", title: "미 공군 YFQ-42A 최초 AMRAAM 실사격", summary: "CCA 역사상 최초로 내부무장창에서 AIM-120 공대공 미사일 실사격 성공 및 F-22·YFQ-44A 편대 협업 진전 (#262, #309)" },
-        { num: "Insight 02", title: "호주 MQ-28A 최초 공대지 자율 교전", summary: "보잉 고스트 배트 GBU-39 정밀폭탄(SDB) 자율 투하 성공 및 Valiant Shield 2026 원정 전개 (#262, #310)" },
-        { num: "Insight 03", title: "국내·NATO MUM-T 정책 거버넌스", summary: "국회 문화국방포럼 국방로봇·MUM-T 토론(#229) 및 NATO 개정 AI 전략·Drone Edge 신속도입(#164)" }
-      ],
-      themes: [
-        {
-          num: "INSIGHT 01 · 미 공군 CCA 공대공 실무장 돌파",
-          title: "GA-ASI YFQ-42A Vengeance, CCA 역사상 최초 내부무장창 AMRAAM 실사격",
-          datePill: "2026.12.01 ~ 12.02 · 2건",
-          points: [
-            "<strong>내부무장창 공대공 실사격 성공</strong>: GA-ASI <strong>YFQ-42A Vengeance</strong>가 협동전투기(CCA) 역사상 최초로 내부무장창에서 AIM-120 AMRAAM 실사격에 성공하며 실전 공중전 능력을 입증했습니다 (#262, #309).",
-            "<strong>F-22·YFQ-44A 편대 통합 진전</strong>: 미 공군은 유인 5세대 전투기와 YFQ-42A·YFQ-44A 간 무장 통제·표적 공유 시험을 병행하며 Increment 1 전력화 일정을 앞당기고 있습니다 (#309)."
-          ],
-          links: [
-            { label: "5. 해외 동향 · 미국 →", tab: "global", sub: "us" },
-            { label: "6. 주요기종 · YFQ-42A →", tab: "platforms", sub: "us_yfq42" },
-            { label: "6. 주요기종 · YFQ-44A →", tab: "platforms", sub: "us_yfq44" }
-          ],
-          cites: ["#262", "#309"],
-          photo: {
-            url: "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
-            fallback: "https://i.ytimg.com/vi/zmUrEP0ET6w/hqdefault.jpg",
-            alt: "미 공군 CCA 비행 실증",
-            cap: "미 공군 CCA 무장 통합 및 유·무인 편대 협업 비행 실증 (#309)"
-          },
-          video: {
-            yt: "zmUrEP0ET6w",
-            cite: "#332",
-            tag: "▶ 연계 공식 영상 (#332)",
-            title: "GA-ASI 공식 · 미 공군 CCA YFQ-42A 초도 비행시험"
-          }
-        },
-        {
-          num: "INSIGHT 02 · 호주 MQ-28A 공대지 자율 교전",
-          title: "보잉 MQ-28A 고스트 배트, 최초 공대지 정밀폭탄(GBU-39 SDB) 자율 투하 성공",
-          datePill: "2026.12.01 ~ 12.02 · 2건",
-          points: [
-            "<strong>공대지 정밀타격 검증</strong>: 호주 공군·보잉의 <strong>MQ-28A 고스트 배트</strong>가 GBU-39 소구경 정밀폭탄(SDB) 자율 투하에 성공하며 정찰·전자전을 넘어 다목적 타격 플랫폼으로 진화했습니다 (#262, #310).",
-            "<strong>Valiant Shield 2026 원정 전개</strong>: 태평양 다국적 연합훈련에 원정 전개해 동맹 유인기와의 실시간 표적 할당·자율 교전 상호운용성을 입증했습니다 (#310)."
-          ],
-          links: [
-            { label: "5. 해외 동향 · 호주 →", tab: "global", sub: "au" },
-            { label: "6. 주요기종 · MQ-28A 고스트 배트 →", tab: "platforms", sub: "au_mq28" }
-          ],
-          cites: ["#262", "#310"],
-          photo: {
-            url: "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
-            fallback: "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
-            alt: "호주 보잉 MQ-28A 고스트 배트 SDB 투하",
-            cap: "공대지 GBU-39 SDB 정밀폭탄 자율 투하를 수행한 호주 MQ-28A 고스트 배트 (#310)"
-          },
-          video: {
-            yt: "hJWx-u_tfmU",
-            cite: "#241",
-            tag: "▶ 연계 공식 영상 (#241)",
-            title: "호주 공군 MQ-28A 고스트 배트 E-7A·F/A-18F 협업 시연"
-          }
-        },
-        {
-          num: "INSIGHT 03 · 국내·NATO 정책·거버넌스",
-          title: "국회 문화국방포럼 MUM-T 논의 &amp; NATO 개정 AI 전략·Drone Edge",
-          datePill: "2026.11.30 ~ 12.01 · 2건",
-          points: [
-            "<strong>국내 국방로봇·MUM-T 정책 공론화</strong>: 국회 유용원 의원실·문화일보 문화국방포럼에서 한국형 유·무인 복합전투체계 획득·운용·제도 개선 과제가 심층 논의됐습니다 (#229).",
-            "<strong>NATO 신속 도입 및 엣지 AI</strong>: NATO는 개정 AI 전략과 Rapid Adoption·Drone Edge 이니셔티브를 통해 동맹 차원의 무인·AI 전력 상호운용성과 신속 전력화를 가속했습니다 (#164)."
-          ],
-          links: [
-            { label: "4. 정책·안보 · 거버넌스 →", tab: "policy", sub: "gov" },
-            { label: "4. 정책·안보 · 국제규범 →", tab: "policy", sub: "norms" }
-          ],
-          cites: ["#164", "#229"],
-          photo: {
-            url: "https://i.ytimg.com/vi/AkPIKYG6Ddw/hqdefault.jpg",
-            fallback: "https://i.ytimg.com/vi/AkPIKYG6Ddw/mqdefault.jpg",
-            alt: "문화국방포럼 국방로봇과 MUM-T",
-            cap: "국회 유용원 의원실·문화일보 '국방로봇과 유무인복합전투체계(MUM-T)' 포럼 (#229)"
-          },
-          video: {
-            yt: "AkPIKYG6Ddw",
-            cite: "#229",
-            tag: "▶ 연계 포럼 전체 영상 (#229)",
-            title: "문화국방포럼 · 미래전의 총아: 국방로봇과 유무인복합전투체계(MUM-T)"
-          }
-        }
-      ],
-      soWhat: [
-        {
-          warn: false,
-          title: "🎯 K-MUM-T 시사점 · CCA 실무장 통합·내부무장창 검증 가속",
-          body: "미·호주 CCA가 공대공(AMRAAM)·공대지(SDB) 실사격 단계에 진입함에 따라, 한국형 LOWUS 역시 비행실증 직후 국산 공대공·정밀유도무장 통합 시험 로드맵을 병행해야 합니다."
-        }
-      ],
-      showBackfill: false
-    },
-    {
-      weekId: "2026-W48",
-      bannerTitle: "2026-48주차 Weekly Report",
-      periodLabel: "2026.11.24 ~ 11.28",
-      startIso: "2026-11-24",
-      endIso: "2026-11-28",
-      toc: [
-        { num: "Insight 01", title: "튀르키예 무인전투기 실전 배치 선언", summary: "Bayraktar Kızılelma 공식 작전운용 선언(#166) 및 ANKA-III 50대+ 양산·국산 TF6000 터보팬 통합(#302)" },
-        { num: "Insight 02", title: "대한민국 드론·대드론 전면 재정비", summary: "마라도함 해군 드론 전투실험·국방드론본부·천광 국산화 민군 드론산업 육성(#234)" }
-      ],
-      themes: [
-        {
-          num: "INSIGHT 01 · 튀르키예 무인전투기 실전 배치",
-          title: "Bayraktar Kızılelma 작전운용 선언 &amp; ANKA-III 50대+ 양산·TF6000 엔진 통합",
-          datePill: "2026.11.24 ~ 11.28 · 2건",
-          points: [
-            "<strong>세계 최초급 무인전투기 실전 운용</strong>: Baykar의 <strong>Bayraktar Kızılelma</strong>가 공식 작전운용(Operational) 단계에 진입하며 무인전투기 실전 배치 경쟁에서 선두를 점했습니다 (#166).",
-            "<strong>전익기 대량 양산 및 국산 엔진 자립</strong>: TAI는 스텔스 전익기 <strong>ANKA-III</strong> 50대 이상 양산 계획과 함께 국산 TEI TF6000 터보팬 엔진을 2027년 Kızılelma·ANKA-III에 통합할 계획을 공개했습니다 (#302)."
-          ],
-          links: [
-            { label: "5. 해외 동향 · 튀르키예 →", tab: "global", sub: "tr" },
-            { label: "6. 주요기종 · 크즐엘마 →", tab: "platforms", sub: "tr_kizilelma" },
-            { label: "6. 주요기종 · ANKA-III →", tab: "platforms", sub: "tr_anka3" }
-          ],
-          cites: ["#166", "#302"],
-          photo: {
-            url: "https://www.airforce-technology.com/wp-content/uploads/sites/6/2024/03/Image-2-Bayraktar-Kizilelma-.jpg",
-            fallback: "https://www.twz.com/wp-content/uploads/2023/12/28/ANKA3-first-flight-drone.jpg?quality=85&w=768",
-            alt: "튀르키예 Bayraktar Kızılelma",
-            cap: "작전운용 선언된 튀르키예 Bayraktar Kızılelma 무인전투기 (#166)"
-          },
-          video: {
-            yt: "1Bae6_UoCJs",
-            cite: "#267",
-            tag: "▶ 연계 분석 영상 (#267)",
-            title: "튀르키예 스텔스 무인전투기 Bayraktar Kızılelma 실전 인도·타격 분석"
-          }
-        },
-        {
-          num: "INSIGHT 02 · 대한민국 드론·대드론 전력 재정비",
-          title: "마라도함 해군 드론 전투실험 · 국방드론본부 · 천광 레이저 국산화",
-          datePill: "2026.11.26 · 1건",
-          points: [
-            "<strong>해군 함상 드론 전투실험 가속</strong>: 대형수송함 <strong>마라도함</strong>을 기반으로 한 해군 고정익·회전익 드론 전투실험이 본격화되며 해상 유·무인 복합작전(Navy Sea GHOST) 실증이 확대됐습니다 (#234).",
-            "<strong>민·군 드론·대드론 산업 생태계 통합</strong>: 국방드론본부 중심의 지휘체계 개편과 함께 천광 레이저 대드론 국산화 및 민·군 협력 드론 부품 자립화가 전면 추진됩니다 (#234)."
-          ],
-          links: [
-            { label: "2. K-MUM-T · 해군 로드맵 →", tab: "domains", sub: "navy" },
-            { label: "4. 정책·안보 · 거버넌스 →", tab: "policy", sub: "gov" },
-            { label: "6. 주요기종 · 마라도함 →", tab: "platforms", sub: "kr_marado" }
-          ],
-          cites: ["#234"],
-          photo: {
-            url: "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
-            fallback: "https://i.ytimg.com/vi/xjbrEI7jEAM/hqdefault.jpg",
-            alt: "마라도함 해군 드론 전투실험",
-            cap: "대한민국 정책주간지 K-공감 보도 — 마라도함 해군 드론 전투실험 및 대드론 재정비 (#234)"
-          },
-          video: {
-            yt: "xjbrEI7jEAM",
-            cite: "#231",
-            tag: "▶ 연계 공식 영상 (#231)",
-            title: "국방뉴스 · 네이비 씨 고스트 마라도함 상륙·무인작전 시연"
-          }
-        }
-      ],
-      soWhat: [
-        {
-          warn: false,
-          title: "🎯 K-MUM-T 시사점 · 국산 추진기관 자립 &amp; 함상 운용 조기 실증",
-          body: "튀르키예의 TF6000 자체 엔진 통합과 실전 배치 속도는 국산 5,500lbf급 엔진 자립 및 마라도함 기반 함상 무인기 운용 실증의 시급성을 보여줍니다."
-        }
-      ],
-      showBackfill: false
+  function getWeeklyView(rep) {
+    if (!rep) return rep;
+    if (state.lang === "en" && rep.en) {
+      return { ...rep, ...rep.en };
     }
-  ];
+    return rep;
+  }
+
+  function getItemTitle(item) {
+    if (state.lang === "en") return item.title_en || item.title || "";
+    return item.title || "";
+  }
+
+  function getItemSummary(item) {
+    if (state.lang === "en") {
+      return item.summary_easy_en || item.summary_en || item.title_en || item.title || "";
+    }
+    return item.summary_easy || item.summary || "";
+  }
+
+  function getItemDetail(item) {
+    if (state.lang === "en") {
+      return item.summary_easy_detail_en || item.summary_en || item.summary_easy_en || item.title_en || item.title || "";
+    }
+    return item.summary_easy_detail || item.summary || "";
+  }
+
+  let _applyingI18n = false;
+  function applyDomLanguage(rootEl) {
+    const root = rootEl || document.body;
+    if (!root || _applyingI18n) return;
+    _applyingI18n = true;
+    try {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        const p = n.parentElement;
+        if (!p) continue;
+        const tag = p.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "CODE" || tag === "PRE") continue;
+        if (!n.nodeValue || !n.nodeValue.trim()) continue;
+        nodes.push(n);
+      }
+      for (const node of nodes) {
+        if (node._koVal === undefined) {
+          node._koVal = node.nodeValue;
+        }
+        if (state.lang === "en") {
+          const orig = node._koVal;
+          const lead = orig.match(/^\s*/)[0];
+          const trail = orig.match(/\s*$/)[0];
+          const core = orig.trim().replace(/\s+/g, " ");
+          const translated = trText(core);
+          if (translated !== core) {
+            node.nodeValue = lead + translated + trail;
+          }
+        } else {
+          node.nodeValue = node._koVal;
+        }
+      }
+      root.querySelectorAll("input[placeholder]").forEach(inp => {
+        if (inp._koPh === undefined) inp._koPh = inp.getAttribute("placeholder") || "";
+        inp.setAttribute("placeholder", state.lang === "en" ? trText(inp._koPh) : inp._koPh);
+      });
+    } finally {
+      _applyingI18n = false;
+    }
+  }
+
+
+
+  let WEEKLY_REPORTS = [
+  {
+    "weekId": "2026-W51",
+    "bannerTitle": "2026-51주차 Weekly Report",
+    "periodLabel": "2026.12.10 ~ 12.15",
+    "startIso": "2026-12-10",
+    "endIso": "2026-12-15",
+    "curated": true,
+    "toc": [
+      {
+        "num": "Insight 01",
+        "title": "미 공군 CCA 실표적 AIM-120 최초 격발",
+        "summary": "Emerald Flag 훈련에서 F-15EX 지시로 YFQ-44A Fury가 실표적 대상 AIM-120 최초 실사격 성공 및 YFQ-42A 합동 비행 (#366, #368, #370)"
+      },
+      {
+        "num": "Insight 02",
+        "title": "KAI 카일럿(K-AILOT) 편대 & 인태 무인기 확장",
+        "summary": "K-DEX 2026 KAI AI 조종사 카일럿·실물 무인기 4종·KF-21 전자전임무기(EJ) 편대 구조 해부(#369) 및 대만 MQ-9B 2기 인수(#365)"
+      },
+      {
+        "num": "Insight 03",
+        "title": "지상 자율군수·발사차량 대규모 투자 & 다영역 C2",
+        "summary": "미 육군 Carnegie Robotics 6.06억 달러 자율군수차량·Oshkosh CAML 자율발사차량 계약(#362, #363) 및 수중·C2 훈련 확장(#364, #367)"
+      }
+    ],
+    "themes": [
+      {
+        "num": "INSIGHT 01 · 미국 CCA 실전 교전 이정표",
+        "title": "Emerald Flag 실전 돌파: F-15EX 지시 YFQ-44A 실표적 AIM-120 최초 실사격",
+        "datePill": "2026.12.11 ~ 12.15 · 3건",
+        "points": [
+          "<strong>CCA 최초 실표적 공대공 미사일 발사 (#366, #368)</strong>: 플로리다 틴들 공군기지 <strong>Emerald Flag</strong> 훈련에서 미 공군 <strong>F-15EX Eagle II</strong> 승무원이 <strong>YFQ-44A Fury</strong>에 사격 명령을 내려 실표적 대상 <strong>AIM-120 AMRAAM</strong> 최초 실사격을 성공시켰습니다.",
+          "<strong>고위 지휘부 직접 통제 검증 (#366)</strong>: 미 공군참모총장 켄 윌스바흐 대장이 직접 전투기 통제석에서 CCA 지휘·연동 절차를 검증하며 실전 배치 준비 속도를 입증했습니다.",
+          "<strong>이기종 유·무인 합동 편대 (#368, #370)</strong>: Legion Pod를 장착한 F-15EX·F-16 편대와 <strong>YFQ-42A Vengeance</strong>·YFQ-44A가 다영역 항공전력 통합 시험을 병행하며 유·무인 교전 네트워크의 실효성을 높였습니다."
+        ],
+        "links": [
+          {
+            "label": "5. 해외 동향 · 미국 →",
+            "tab": "global",
+            "sub": "us"
+          },
+          {
+            "label": "6. 주요기종 · YFQ-44A Fury →",
+            "tab": "platforms",
+            "sub": "us_yfq44a"
+          },
+          {
+            "label": "6. 주요기종 · YFQ-42A Vengeance →",
+            "tab": "platforms",
+            "sub": "us_yfq42a"
+          },
+          {
+            "label": "3. 핵심 기술 · 조종석 HMI →",
+            "tab": "tech",
+            "sub": "hmi"
+          }
+        ],
+        "cites": [
+          "#366",
+          "#368",
+          "#370"
+        ],
+        "photo": {
+          "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+          "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+          "alt": "Emerald Flag 참가 미 공군 YFQ-44A Fury",
+          "cap": "2026년 12월 틴들 공군기지 Emerald Flag 훈련에 전개된 미 공군 YFQ-44A Fury (#370)"
+        }
+      },
+      {
+        "num": "INSIGHT 02 · 국내 K-MUM-T & 인태 무인기 확장",
+        "title": "KAI '카일럿(K-AILOT)' 4종 편대·KF-21 EJ 해부 & 대만 MQ-9B 인수",
+        "datePill": "2026.12.10 · 2건",
+        "points": [
+          "<strong>KAI 카일럿(K-AILOT) &amp; KF-21 EJ 편대 구상 (#369)</strong>: K-DEX 2026에서 공개된 AI 조종사 <strong>카일럿</strong>을 중심으로 <strong>AAP-150·K-LUCAS·ALE·CMMAV</strong> 실물 무인기 4종과 <strong>KF-21 전자전임무기(EJ)</strong> 간 역할 분담 체계가 구체화됐습니다.",
+          "<strong>인도-태평양 해상 감시 무인화 (#365)</strong>: 대만이 최초의 <strong>MQ-9B SeaGuardian</strong> 무인기 2기를 정식 인수하며 서태평양 장거리 해상 ISR 및 유·무인 감시망 연계를 본격화했습니다."
+        ],
+        "links": [
+          {
+            "label": "2. K-MUM-T · 공군 로드맵 →",
+            "tab": "domains",
+            "sub": "air"
+          },
+          {
+            "label": "3. 핵심 기술 · AI 자율 →",
+            "tab": "tech",
+            "sub": "ai"
+          },
+          {
+            "label": "6. 주요기종 · KF-21 보라매 →",
+            "tab": "platforms",
+            "sub": "kr_kf21"
+          },
+          {
+            "label": "6. 주요기종 · AAP-150 →",
+            "tab": "platforms",
+            "sub": "kr_aap150"
+          }
+        ],
+        "cites": [
+          "#365",
+          "#369"
+        ],
+        "photo": {
+          "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
+          "fallback": "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
+          "alt": "K-DEX 2026 KAI 무인기 체계",
+          "cap": "K-DEX 2026 공개 KAI AI 조종사 카일럿 연동 무인기 체계 (#369)"
+        }
+      },
+      {
+        "num": "INSIGHT 03 · 지상 자율차량 투자 & 다영역 C2",
+        "title": "미 육군 자율군수·발사차량 6억 달러대 투자 & 해양·C2 통합 확장",
+        "datePill": "2026.12.11 ~ 12.14 · 4건",
+        "points": [
+          "<strong>미 육군 자율 지상플랫폼 대규모 계약 (#362, #363)</strong>: 미 육군이 Carnegie Robotics와 <strong>6억 600만 달러 규모 자율군수차량</strong> 계약을 체결하고, Oshkosh Defense를 중형 자율다목적발사대(CAML-M)용 자율차량 개발사로 선정했습니다.",
+          "<strong>수중 정밀 기동 &amp; 다영역 C2 고도화 (#364, #367)</strong>: 수중 무인체계용 정밀 보조추진기(SCHOTTEL SPJ-S) 공개와 함께 미 공군 Blue Flag 50주년 훈련에서 다영역 지휘통제(C2) 연동이 점검됐습니다."
+        ],
+        "links": [
+          {
+            "label": "2. K-MUM-T · 육군 로드맵 →",
+            "tab": "domains",
+            "sub": "army"
+          },
+          {
+            "label": "2. K-MUM-T · 해군 로드맵 →",
+            "tab": "domains",
+            "sub": "navy"
+          },
+          {
+            "label": "5. 해외 동향 · 미국 →",
+            "tab": "global",
+            "sub": "us"
+          }
+        ],
+        "cites": [
+          "#362",
+          "#363",
+          "#364",
+          "#367"
+        ],
+        "photo": {
+          "url": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+          "fallback": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+          "alt": "F-15EX·F-16과 YFQ-42A 편대 비행",
+          "cap": "Emerald Flag 훈련 중 미 공군 유인전투기 편대와 합동 비행 중인 YFQ-42A Vengeance (#370)"
+        }
+      }
+    ],
+    "soWhat": [
+      {
+        "warn": false,
+        "title": "🎯 K-MUM-T 전략 시사점 ① · 비스텔스(F-15EX) 포함 다기종 통제 호환성 확보",
+        "body": "미 공군이 스텔스기(F-22)에 이어 <strong>F-15EX(#368)</strong>에서도 YFQ-44A 실사격 통제에 성공한 것은 향후 한국 공군의 <strong>KF-21뿐 아니라 F-15K·FA-50 계열까지 유·무인 통제 호환성</strong>을 확장할 필요성을 시사합니다."
+      },
+      {
+        "warn": true,
+        "title": "⚠️ K-MUM-T 기술 시사점 ② · 무인기 단독이 아닌 '자율군수·C2·전자전' 동시 패키지화",
+        "body": "미 육군의 6억 달러대 자율군수·발사차량(#362, #363)과 KAI의 <strong>KF-21 전자전임무기(EJ)+카일럿 4종 편대(#369)</strong>가 보여주듯, 향후 경쟁력은 개별 드론 성능보다 <strong>C2·전자전·군수까지 묶은 통합 운용 패키지</strong>에서 결정됩니다."
+      }
+    ],
+    "showBackfill": true,
+    "en": {
+      "bannerTitle": "2026-W51 Weekly Report",
+      "periodLabel": "2026.12.10 ~ 12.15",
+      "toc": [
+        {
+          "num": "Insight 01",
+          "title": "USAF CCA Live-Fire AIM-120 Milestone",
+          "summary": "F-15EX directed YFQ-44A Fury to fire a live AIM-120 AMRAAM at a target drone during Emerald Flag alongside YFQ-42A (#366, #368, #370)"
+        },
+        {
+          "num": "Insight 02",
+          "title": "KAI K-AILOT 4-Drone Teaming & Indo-Pacific UAS",
+          "summary": "Breakdown of KAI's K-AILOT AI pilot, 4 physical UAVs & KF-21 EJ teaming (#369), plus Taiwan's first two MQ-9B SeaGuardians (#365)"
+        },
+        {
+          "num": "Insight 03",
+          "title": "Autonomous Ground Logistics & Multi-Domain C2",
+          "summary": "US Army $606M Carnegie Robotics & Oshkosh CAML autonomous ground contracts (#362, #363) and subsea/C2 integration (#364, #367)"
+        }
+      ],
+      "themes": [
+        {
+          "num": "INSIGHT 01 · US CCA LIVE-FIRE MILESTONE",
+          "title": "Emerald Flag Breakthrough: F-15EX Commands YFQ-44A Live AIM-120 Shot",
+          "datePill": "2026.12.11 ~ 12.15 · 3 items",
+          "points": [
+            "<strong>First Live-Target CCA Air-to-Air Shot (#366, #368)</strong>: During Exercise <strong>Emerald Flag</strong> at Tyndall AFB, a USAF <strong>F-15EX Eagle II</strong> crew directed a <strong>YFQ-44A Fury</strong> CCA to fire a live <strong>AIM-120 AMRAAM</strong> at a target drone.",
+            "<strong>Senior Leadership Control Validation (#366)</strong>: Air Force Chief of Staff Gen. Ken Wilsbach personally operated from the fighter cockpit to validate CCA tasking and weapons-release workflows.",
+            "<strong>Cross-Platform Manned-Unmanned Formation (#368, #370)</strong>: Legion Pod-equipped F-15EX and F-16 fighters flew integrated multi-domain profiles with <strong>YFQ-42A Vengeance</strong> and YFQ-44A Fury."
+          ],
+          "links": [
+            {
+              "label": "5. Global Trends · United States →",
+              "tab": "global",
+              "sub": "us"
+            },
+            {
+              "label": "6. Key Platforms · YFQ-44A Fury →",
+              "tab": "platforms",
+              "sub": "us_yfq44a"
+            },
+            {
+              "label": "6. Key Platforms · YFQ-42A Vengeance →",
+              "tab": "platforms",
+              "sub": "us_yfq42a"
+            },
+            {
+              "label": "3. Core Tech · Cockpit HMI →",
+              "tab": "tech",
+              "sub": "hmi"
+            }
+          ],
+          "cites": [
+            "#366",
+            "#368",
+            "#370"
+          ],
+          "photo": {
+            "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+            "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+            "alt": "USAF YFQ-44A Fury at Emerald Flag",
+            "cap": "USAF YFQ-44A Fury deployed at Tyndall AFB for Exercise Emerald Flag, Dec 2026 (#370)"
+          }
+        },
+        {
+          "num": "INSIGHT 02 · K-MUM-T & INDO-PACIFIC UAS",
+          "title": "KAI K-AILOT 4-UAV Package, KF-21 EJ & Taiwan MQ-9B Delivery",
+          "datePill": "2026.12.10 · 2 items",
+          "points": [
+            "<strong>KAI K-AILOT &amp; KF-21 EJ Architecture (#369)</strong>: Unveiled at K-DEX 2026, KAI's domestic AI pilot <strong>K-AILOT</strong> coordinates four physical uncrewed platforms (<strong>AAP-150, K-LUCAS, ALE, CMMAV</strong>) alongside the <strong>KF-21 Electronic Jamming (EJ)</strong> aircraft.",
+            "<strong>Indo-Pacific Maritime ISR Expansion (#365)</strong>: Taiwan formally received its first two <strong>MQ-9B SeaGuardian</strong> UAVs to strengthen long-endurance maritime surveillance and allied C2 connectivity."
+          ],
+          "links": [
+            {
+              "label": "2. K-MUM-T · Air Force Roadmap →",
+              "tab": "domains",
+              "sub": "air"
+            },
+            {
+              "label": "3. Core Tech · AI Autonomy →",
+              "tab": "tech",
+              "sub": "ai"
+            },
+            {
+              "label": "6. Key Platforms · KF-21 Boramae →",
+              "tab": "platforms",
+              "sub": "kr_kf21"
+            },
+            {
+              "label": "6. Key Platforms · AAP-150 →",
+              "tab": "platforms",
+              "sub": "kr_aap150"
+            }
+          ],
+          "cites": [
+            "#365",
+            "#369"
+          ],
+          "photo": {
+            "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
+            "fallback": "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
+            "alt": "KAI K-DEX 2026 uncrewed systems",
+            "cap": "KAI K-AILOT-linked uncrewed platforms unveiled at K-DEX 2026 (#369)"
+          }
+        },
+        {
+          "num": "INSIGHT 03 · AUTONOMOUS GROUND & MULTI-DOMAIN C2",
+          "title": "US Army $606M Autonomous Logistics & Launcher Contracts, Subsea & C2",
+          "datePill": "2026.12.11 ~ 12.14 · 4 items",
+          "points": [
+            "<strong>Major US Army Autonomous Ground Awards (#362, #363)</strong>: The US Army awarded Carnegie Robotics <strong>$606M for autonomous logistics vehicles</strong> and selected Oshkosh Defense for the CAML-Medium autonomous launcher platform.",
+            "<strong>Subsea Maneuvering &amp; Multi-Domain C2 (#364, #367)</strong>: SCHOTTEL unveiled the SPJ-S compact subsea thruster while USAF Blue Flag marked 50 years of multi-domain command-and-control exercises."
+          ],
+          "links": [
+            {
+              "label": "2. K-MUM-T · Army Roadmap →",
+              "tab": "domains",
+              "sub": "army"
+            },
+            {
+              "label": "2. K-MUM-T · Navy Roadmap →",
+              "tab": "domains",
+              "sub": "navy"
+            },
+            {
+              "label": "5. Global Trends · United States →",
+              "tab": "global",
+              "sub": "us"
+            }
+          ],
+          "cites": [
+            "#362",
+            "#363",
+            "#364",
+            "#367"
+          ],
+          "photo": {
+            "url": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+            "fallback": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+            "alt": "F-15EX, F-16 and YFQ-42A formation",
+            "cap": "USAF F-15EX, F-16, and YFQ-42A Vengeance flying in formation at Emerald Flag (#370)"
+          }
+        }
+      ],
+      "soWhat": [
+        {
+          "warn": false,
+          "title": "🎯 Strategic Takeaway ① · Multi-Platform Control Compatibility Beyond Stealth",
+          "body": "USAF's live-fire control of YFQ-44A from a non-stealth <strong>F-15EX (#368)</strong> underscores why ROKAF should ensure MUM-T command compatibility across <strong>KF-21, F-15K, and FA-50</strong> fleets."
+        },
+        {
+          "warn": true,
+          "title": "⚠️ Technical Takeaway ② · Full-Stack Packaging (C2, EW & Autonomous Logistics)",
+          "body": "Both the US Army's $606M autonomous logistics investment (#362) and KAI's <strong>KF-21 EJ + K-AILOT 4-UAV package (#369)</strong> show competitive advantage comes from integrated C2, EW, and sustainment rather than airframes alone."
+        }
+      ]
+    }
+  },
+  {
+    "weekId": "2026-W50",
+    "bannerTitle": "2026-50주차 Weekly Report",
+    "periodLabel": "2026.12.03 ~ 12.09",
+    "startIso": "2026-12-03",
+    "endIso": "2026-12-09",
+    "toc": [
+      {
+        "num": "Insight 01",
+        "title": "K-DEX 2026 국내 실물화",
+        "summary": "KAI K-루카스(800km+)·삼성 AI칩 '카일럿'·한화 우주AI/50kW 레이저·LIG L-GaN HPM·대한항공 다영역 임무플랫폼"
+      },
+      {
+        "num": "Insight 02",
+        "title": "중국 주하이 2026 전력 확장",
+        "summary": "076형 드론항모 쓰촨함 취역 초읽기 · AVIC 유·무인 겸용 스텔스기(LDMF) 공개 · PLA AI 전영역 킬웹 경고"
+      },
+      {
+        "num": "Insight 03",
+        "title": "미국 분산 항공전력 & HMI 과제",
+        "summary": "Shield AI X-BAT 초도비행 카운트다운(V-BAT GNC 계승) · 미 공군 1:N CCA 조종사 인지부하 경고"
+      }
+    ],
+    "themes": [
+      {
+        "num": "INSIGHT 01 · 국내 K-MUM-T 실물화",
+        "title": "K-DEX 2026 총집결: K-루카스·국산 AI칩·우주-대드론 통합 패키지",
+        "datePill": "2026.12.07 ~ 12.09 · 7건",
+        "points": [
+          "<strong>KAI 저비용 자폭 &amp; AI칩 자립</strong>: 착수 3개월 만에 비행시험을 마친 항속 800km+ <strong>K-루카스</strong> 실물과 삼성 파운드리 AI칩 <strong>카일럿(AAP-150 비행검증)</strong>을 동시 공개했습니다.",
+          "<strong>한화·대한항공 다영역 초연결</strong>: 한화는 우주 AI 데이터센터·0.15m SAR 64기·모하비 STOL·HPX-100·50kW 레이저 대드론을, 대한항공은 육·해·공 AI 다영역 임무플랫폼 및 HD현대 수출함정 무인기 협력을 제시했습니다.",
+          "<strong>지상 MUM-T·대드론·한미 통합</strong>: LIG D&amp;A L-GaN HPM·현대로템 드론재머 K2·KDI FANET 정찰-자폭 패키지, 그리고 Shield AI <strong>V-BAT·LIG D&amp;A 무장 통합 비행시험</strong>이 구체화됐습니다."
+        ],
+        "links": [
+          {
+            "label": "2. K-MUM-T · 3군 로드맵 →",
+            "tab": "domains",
+            "sub": "air"
+          },
+          {
+            "label": "3. 핵심 기술 · AI/항재밍 →",
+            "tab": "tech",
+            "sub": "ai"
+          },
+          {
+            "label": "4. 정책·안보 · 대드론(C-UAS) →",
+            "tab": "policy",
+            "sub": "cuas"
+          },
+          {
+            "label": "6. 주요기종 · K-루카스 →",
+            "tab": "platforms",
+            "sub": "kr_klucas"
+          },
+          {
+            "label": "6. 주요기종 · 모하비 STOL →",
+            "tab": "platforms",
+            "sub": "kr_mojave_hpx"
+          }
+        ],
+        "cites": [
+          "#317",
+          "#318",
+          "#319",
+          "#320",
+          "#321",
+          "#322",
+          "#323"
+        ],
+        "photo": {
+          "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
+          "fallback": "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
+          "alt": "KAI K-루카스 K-DEX 2026 실물",
+          "cap": "K-DEX 2026 최초 공개 KAI 저비용 장거리 자폭드론 'K-루카스' 실물 (#318)"
+        },
+        "video": {
+          "yt": "QtYaD-GUjhw",
+          "cite": "#326",
+          "tag": "▶ 연계 공식 영상 (#326)",
+          "title": "KFN 국방뉴스 · 한국형 자폭무인기 K-LUCAS 신속 전력화 및 국방드론본부"
+        }
+      },
+      {
+        "num": "INSIGHT 02 · 중국 해양·공중 전력 확장",
+        "title": "중국 주하이 2026: 076형 쓰촨함 취역 초읽기 &amp; 유·무인 겸용 스텔스기(LDMF)",
+        "datePill": "2026.12.04 ~ 12.07 · 3건",
+        "points": [
+          "<strong>드론항모 실전 배치 임박</strong>: 중국 해군 대변인은 10월 함재 스텔스 무인기 GJ-21의 EMALS 이착륙을 마친 <strong>076형 쓰촨함</strong>이 곧 전투서열에 편입되며 푸젠함 항모전단과 합동작전을 수행할 것이라고 밝혔습니다.",
+          "<strong>유·무인 경계 해체(LDMF)</strong>: AVIC는 주하이 에어쇼 2026에서 임무 위험도에 따라 유인 조종 또는 완전 무인 모드로 전환하는 <strong>경량 이중모드 스텔스 전투기(LDMF)</strong>를 공개했습니다.",
+          "<strong>AI 전영역 킬웹 경고</strong>: 미 국방·의회 분석은 PLA가 WZ-9·우주자산·미사일을 AI로 실시간 연결하는 킬웹을 급속 고도화하고 있다고 경고했습니다."
+        ],
+        "links": [
+          {
+            "label": "5. 해외 동향 · 중국 로드맵 →",
+            "tab": "global",
+            "sub": "cn"
+          },
+          {
+            "label": "6. 주요기종 · 076형 쓰촨함 →",
+            "tab": "platforms",
+            "sub": "cn_076"
+          },
+          {
+            "label": "6. 주요기종 · J-20S·LDMF →",
+            "tab": "platforms",
+            "sub": "cn_j20s"
+          },
+          {
+            "label": "3. 핵심 기술 · AI 자율 →",
+            "tab": "tech",
+            "sub": "ai"
+          }
+        ],
+        "cites": [
+          "#308",
+          "#353",
+          "#354"
+        ],
+        "photo": {
+          "url": "https://www.naval-technology.com/wp-content/uploads/sites/15/2025/11/Sichuan-lead.jpg",
+          "fallback": "https://i.ytimg.com/vi/iSUNk_d9FgQ/hqdefault.jpg",
+          "alt": "중국 076형 쓰촨함",
+          "cap": "전자기사출기(EMALS) 탑재 중국 076형 드론 강습상륙함 쓰촨함 (#354)"
+        },
+        "video": {
+          "yt": "iSUNk_d9FgQ",
+          "cite": "#344",
+          "tag": "▶ 연계 분석 영상 (#344)",
+          "title": "중국 4만 톤급 076형 쓰촨함 EMALS 드론 강습상륙함 &amp; GJ-21 분석"
+        }
+      },
+      {
+        "num": "INSIGHT 03 · 미국 분산 항공전력 &amp; HMI 과제",
+        "title": "Shield AI X-BAT 초도비행 카운트다운(V-BAT GNC 계승) &amp; 미 공군 1:N HMI 경고",
+        "datePill": "2026.12.03 ~ 12.08 · 2건",
+        "points": [
+          "<strong>X-BAT 초도 비행시험 임박 (#361)</strong>: TWZ(12/08) 보도에 따르면 Shield AI는 소형 <strong>V-BAT</strong>에서 실전 검증한 유도·항법·제어(GNC) 기술을 계승한 활주로 불요 VTOL 무인전투기 <strong>X-BAT</strong>의 캔자스 3개월 계류 비행시험(미 해군 참관)에 곧 돌입합니다.",
+          "<strong>조종사 인지부하(HMI) 공식 경고 (#307)</strong>: 미 공군 장성은 F-22·F-35 조종사가 3~8대의 CCA를 동시 통제할 때 발생하는 데이터 과부하를 핵심 병목으로 지목하며 Emerald Flag 실전 통합 검증을 강조했습니다."
+        ],
+        "links": [
+          {
+            "label": "5. 해외 동향 · 미국 →",
+            "tab": "global",
+            "sub": "us"
+          },
+          {
+            "label": "3. 핵심 기술 · 조종석 HMI →",
+            "tab": "tech",
+            "sub": "hmi"
+          },
+          {
+            "label": "6. 주요기종 · Shield AI X-BAT →",
+            "tab": "platforms",
+            "sub": "us_xbat"
+          },
+          {
+            "label": "6. 주요기종 · MQ-35 V-BAT →",
+            "tab": "platforms",
+            "sub": "us_vbat"
+          }
+        ],
+        "cites": [
+          "#307",
+          "#361"
+        ],
+        "photo": {
+          "url": "https://www.twz.com/wp-content/uploads/2026/12/X-BAT-PROTOTYPE.jpg?quality=85",
+          "fallback": "https://i.ytimg.com/vi/H6FAZspBjBQ/hqdefault.jpg",
+          "alt": "Shield AI X-BAT 시제기",
+          "cap": "캔자스 초도 비행시험을 앞둔 Shield AI X-BAT VTOL 무인전투기 실물 (#361)"
+        },
+        "video": {
+          "yt": "H6FAZspBjBQ",
+          "cite": "#358",
+          "tag": "▶ 연계 실증 영상 (#358)",
+          "title": "Naval News · Shield AI X-BAT 수직이착륙(VTOL) 함상 운용 &amp; 비행 일정"
+        }
+      }
+    ],
+    "soWhat": [
+      {
+        "warn": false,
+        "title": "🎯 K-MUM-T 전략 시사점 ① · High-Low &amp; 대드론 동시 가속",
+        "body": "중국 076형 취역 임박(#354)과 저가 자폭드론 확산 속에서, K-DEX에 공개된 <strong>K-루카스(#318)·L-GaN HPM(#322)·50kW 레이저(#320)</strong>를 신속획득 트랙으로 조기 전력화하는 것이 비용교환비 역전의 핵심입니다."
+      },
+      {
+        "warn": true,
+        "title": "⚠️ K-MUM-T 기술 시사점 ② · 1:N 조종사 HMI 선제 설계",
+        "body": "미 공군의 3:1~8:1 데이터 과부하 경고(#307)는 기체 확보만으로 MUM-T가 완성되지 않음을 보여줍니다. <strong>삼성 카일럿 AI칩(#319) + 대한항공 AI 다영역 임무플랫폼(#321)</strong>을 결합한 고수준 자율 위임 UI가 관건입니다."
+      }
+    ],
+    "showBackfill": true,
+    "curated": true,
+    "en": {
+      "bannerTitle": "2026-W50 Weekly Report",
+      "periodLabel": "2026.12.03 ~ 12.09",
+      "toc": [
+        {
+          "num": "Insight 01",
+          "title": "K-DEX 2026 domestic commercialization",
+          "summary": "KAI K-LUCAS (800km+)·Samsung AI chip ‘K-AILOT’·Hanwha Space AI/50kW laser·LIG L-GaN HPM·Korean Air multi-domain mission platform"
+        },
+        {
+          "num": "Insight 02",
+          "title": "China Zhuhai 2026 Power Expansion",
+          "summary": "Countdown to commissioning of Type 076 drone aircraft carrier Sichuan · AVIC Manned-Unmanned Stealth Fighter (LDMF) unveiled · PLA AI full-domain kill web warning"
+        },
+        {
+          "num": "Insight 03",
+          "title": "U.S. Distributed Air Power & HMI Challenges",
+          "summary": "Shield AI"
+        }
+      ],
+      "themes": [
+        {
+          "num": "INSIGHT 01 · Domestic K-MUM-T actualization",
+          "title": "K-DEX 2026 Gathering: K-LUCAS, Domestic AI Chip, Space-Counter-UAS Integrated Package",
+          "datePill": "2026.12.07 ~ 12.09 · 7 items",
+          "points": [
+            "KAI low-cost self-destruction & AI chip self-reliance: Simultaneously unveiled the 800km+ range K-LUCAS, which completed flight testing 3 months after launch, and the Samsung foundry AI chip K-AILOT (AAP-150 flight verification).",
+            "Hanwha·Korean Air multi-domain hyper-connectivity: Hanwha proposed a space AI data center, 64 0.15m SAR units, Mojave STOL, HPX-100, and 50kW laser Counter-UAS, and Korean Air proposed cooperation on the land, sea, and air AI multi-domain mission platform and HD Hyundai export ship drone.",
+            "Ground MUM-T·Counter-UAS·ROK-US integration: LIG D&A L-GaN HPM·Hyundai Rotem drone jammer K2·KDI FANET reconnaissance-suicide package, and Shield AI V-BAT·LIG D&A weapon integrated flight test have been materialized."
+          ],
+          "links": [
+            {
+              "label": "2. K-MUM-T · Tri-Domain Roadmap →",
+              "tab": "domains",
+              "sub": "air"
+            },
+            {
+              "label": "3. Core Tech · AI / Anti-Jamming →",
+              "tab": "tech",
+              "sub": "ai"
+            },
+            {
+              "label": "4. Policy & Security · C-UAS →",
+              "tab": "policy",
+              "sub": "cuas"
+            },
+            {
+              "label": "6. Key Platforms · K-LUCAS →",
+              "tab": "platforms",
+              "sub": "kr_klucas"
+            },
+            {
+              "label": "6. Key Platforms · Mojave STOL →",
+              "tab": "platforms",
+              "sub": "kr_mojave_hpx"
+            }
+          ],
+          "cites": [
+            "#317",
+            "#318",
+            "#319",
+            "#320",
+            "#321",
+            "#322",
+            "#323"
+          ],
+          "photo": {
+            "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
+            "fallback": "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
+            "alt": "KAI K-LUCAS K-DEX 2026 actual product",
+            "cap": "K-DEX 2026 First unveiled KAI low-cost long-distance Loitering Munition 'K-LUCAS' in real form (#318)"
+          },
+          "video": {
+            "yt": "QtYaD-GUjhw",
+            "cite": "#326",
+            "tag": "▶ Related Official Video (#326)",
+            "title": "KFN Defense News · Korean Loitering Munition K-LUCAS rapid deployment and Defense Drone Command"
+          }
+        },
+        {
+          "num": "INSIGHT 02 · China’s maritime and air power expansion",
+          "title": "Zhuhai, China 2026: Countdown to commissioning of Type 076 Sichuan & Manned-Unmanned Stealth Fighter (LDMF)",
+          "datePill": "2026.12.04 ~ 12.07 · 3 items",
+          "points": [
+            "Drone carrier actual deployment imminent: A spokesperson for China's ROKN said that the Type 076 Sichuan, which completed the EMALS takeoff and landing of the ship-borne stealth unmanned aerial vehicle GJ-21 in October, will soon be incorporated into the combat ranks and will conduct joint operations with the Fujian aircraft carrier battle group.",
+            "Manned-Unmanned Perimeter Deconstruction (LDMF): AVIC unveiled at the Zhuhai Air Show 2026 a lightweight dual-mode stealth fighter (LDMF) that switches between manned and fully unmanned modes depending on mission risk.",
+            "AI kill web warning in all areas: Analysis by the U.S. Defense and Congress warned that the PLA is rapidly upgrading the kill web that connects WZ-9, space assets, and missiles in real time with AI."
+          ],
+          "links": [
+            {
+              "label": "5. Global Trends · China Roadmap →",
+              "tab": "global",
+              "sub": "cn"
+            },
+            {
+              "label": "6. Key Platforms · Type 076 Sichuan →",
+              "tab": "platforms",
+              "sub": "cn_076"
+            },
+            {
+              "label": "6. Key Platforms · J-20S / LDMF →",
+              "tab": "platforms",
+              "sub": "cn_j20s"
+            },
+            {
+              "label": "3. Core Tech · AI Autonomy →",
+              "tab": "tech",
+              "sub": "ai"
+            }
+          ],
+          "cites": [
+            "#308",
+            "#353",
+            "#354"
+          ],
+          "photo": {
+            "url": "https://www.naval-technology.com/wp-content/uploads/sites/15/2025/11/Sichuan-lead.jpg",
+            "fallback": "https://i.ytimg.com/vi/iSUNk_d9FgQ/hqdefault.jpg",
+            "alt": "Chinese Type 076 Sichuan",
+            "cap": "Chinese Type 076 drone amphibious assault ship Sichuan (#354) equipped with EMALS"
+          },
+          "video": {
+            "yt": "iSUNk_d9FgQ",
+            "cite": "#344",
+            "tag": "▶ Related Analysis Video (#344)",
+            "title": "Analysis of China's 40,000-ton Type 076 Sichuan EMALS drone amphibious assault ship & GJ-21"
+          }
+        },
+        {
+          "num": "INSIGHT 03 · U.S. distributed air power & HMI tasks",
+          "title": "Shield AI X-BAT Initial Flight Countdown (V-BAT GNC Succession) & US ROKAF 1:N HMI Warning",
+          "datePill": "2026.12.03 ~ 12.08 · 2 items",
+          "points": [
+            "X-BAT Initial Flight Test Imminent (#361): According to a report by TWZ (12/08), Shield AI will soon begin a three-month mooring flight test (observing U.S. ROKN) in Kansas for X-BAT, a runway-free VTOL Uncrewed Combat Aerial Vehicle (UCAV) that inherited the guidance, navigation, and control (GNC) technology proven in the small V-BAT.",
+            "Pilot Cognitive Load (HMI) Official Warning (#307): The U.S. ROKAF general pointed out the data overload that occurs when F-22 and F-35 pilots simultaneously control 3 to 8 CCAs as a key bottleneck and emphasized integrated verification of Emerald Flag in practice."
+          ],
+          "links": [
+            {
+              "label": "5. Global Trends · United States →",
+              "tab": "global",
+              "sub": "us"
+            },
+            {
+              "label": "3. Core Tech · Cockpit HMI →",
+              "tab": "tech",
+              "sub": "hmi"
+            },
+            {
+              "label": "6. Key Platforms · Shield AI X-BAT →",
+              "tab": "platforms",
+              "sub": "us_xbat"
+            },
+            {
+              "label": "6. Key Platforms · MQ-35 V-BAT →",
+              "tab": "platforms",
+              "sub": "us_vbat"
+            }
+          ],
+          "cites": [
+            "#307",
+            "#361"
+          ],
+          "photo": {
+            "url": "https://www.twz.com/wp-content/uploads/2026/12/X-BAT-PROTOTYPE.jpg?quality=85",
+            "fallback": "https://i.ytimg.com/vi/H6FAZspBjBQ/hqdefault.jpg",
+            "alt": "Shield AI X-BAT prototype",
+            "cap": "Actual Shield AI"
+          },
+          "video": {
+            "yt": "H6FAZspBjBQ",
+            "cite": "#358",
+            "tag": "▶ Related Demo Video (#358)",
+            "title": "Naval News · Shield AI X-BAT Vertical Takeoff and Landing (VTOL) Shipboard Operations & Flight Schedule"
+          }
+        }
+      ],
+      "soWhat": [
+        {
+          "warn": false,
+          "title": "🎯 K-MUM-T Strategy Implications ① · High-Low & Counter-UAS Simultaneous Acceleration",
+          "body": "With the imminent commissioning of China's Type 076 (#354) and the spread of low-cost Loitering Munition, early deployment of K-LUCAS (#318), L-GaN HPM (#322), and 50kW laser (#320) released on K-DEX through a rapid acquisition track is the key to reversing the cost exchange ratio."
+        },
+        {
+          "warn": true,
+          "title": "⚠️ K-MUM-T technology implications ② · 1:N pilot HMI preemptive design",
+          "body": "US ROKAF's 3:1 to 8:1 data overload warning (#307) shows that MUM-T is not complete just by securing the airframe. The key is a high-level autonomous delegation UI that combines Samsung K-AILOT AI chip (#319) + Korean Air AI multi-domain mission platform (#321)."
+        }
+      ]
+    }
+  },
+  {
+    "weekId": "2026-W49",
+    "bannerTitle": "2026-49주차 Weekly Report",
+    "periodLabel": "2026.11.30 ~ 12.02",
+    "startIso": "2026-11-30",
+    "endIso": "2026-12-02",
+    "toc": [
+      {
+        "num": "Insight 01",
+        "title": "미 공군 YFQ-42A 최초 AMRAAM 실사격",
+        "summary": "CCA 역사상 최초로 내부무장창에서 AIM-120 공대공 미사일 실사격 성공 및 F-22·YFQ-44A 편대 협업 진전 (#262, #309)"
+      },
+      {
+        "num": "Insight 02",
+        "title": "호주 MQ-28A 최초 공대지 자율 교전",
+        "summary": "보잉 고스트 배트 GBU-39 정밀폭탄(SDB) 자율 투하 성공 및 Valiant Shield 2026 원정 전개 (#262, #310)"
+      },
+      {
+        "num": "Insight 03",
+        "title": "국내·NATO MUM-T 정책 거버넌스",
+        "summary": "국회 문화국방포럼 국방로봇·MUM-T 토론(#229) 및 NATO 개정 AI 전략·Drone Edge 신속도입(#164)"
+      }
+    ],
+    "themes": [
+      {
+        "num": "INSIGHT 01 · 미 공군 CCA 공대공 실무장 돌파",
+        "title": "GA-ASI YFQ-42A Vengeance, CCA 역사상 최초 내부무장창 AMRAAM 실사격",
+        "datePill": "2026.12.01 ~ 12.02 · 2건",
+        "points": [
+          "<strong>내부무장창 공대공 실사격 성공</strong>: GA-ASI <strong>YFQ-42A Vengeance</strong>가 협동전투기(CCA) 역사상 최초로 내부무장창에서 AIM-120 AMRAAM 실사격에 성공하며 실전 공중전 능력을 입증했습니다 (#262, #309).",
+          "<strong>F-22·YFQ-44A 편대 통합 진전</strong>: 미 공군은 유인 5세대 전투기와 YFQ-42A·YFQ-44A 간 무장 통제·표적 공유 시험을 병행하며 Increment 1 전력화 일정을 앞당기고 있습니다 (#309)."
+        ],
+        "links": [
+          {
+            "label": "5. 해외 동향 · 미국 →",
+            "tab": "global",
+            "sub": "us"
+          },
+          {
+            "label": "6. 주요기종 · YFQ-42A →",
+            "tab": "platforms",
+            "sub": "us_yfq42"
+          },
+          {
+            "label": "6. 주요기종 · YFQ-44A →",
+            "tab": "platforms",
+            "sub": "us_yfq44"
+          }
+        ],
+        "cites": [
+          "#262",
+          "#309"
+        ],
+        "photo": {
+          "url": "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
+          "fallback": "https://i.ytimg.com/vi/zmUrEP0ET6w/hqdefault.jpg",
+          "alt": "미 공군 CCA 비행 실증",
+          "cap": "미 공군 CCA 무장 통합 및 유·무인 편대 협업 비행 실증 (#309)"
+        },
+        "video": {
+          "yt": "zmUrEP0ET6w",
+          "cite": "#332",
+          "tag": "▶ 연계 공식 영상 (#332)",
+          "title": "GA-ASI 공식 · 미 공군 CCA YFQ-42A 초도 비행시험"
+        }
+      },
+      {
+        "num": "INSIGHT 02 · 호주 MQ-28A 공대지 자율 교전",
+        "title": "보잉 MQ-28A 고스트 배트, 최초 공대지 정밀폭탄(GBU-39 SDB) 자율 투하 성공",
+        "datePill": "2026.12.01 ~ 12.02 · 2건",
+        "points": [
+          "<strong>공대지 정밀타격 검증</strong>: 호주 공군·보잉의 <strong>MQ-28A 고스트 배트</strong>가 GBU-39 소구경 정밀폭탄(SDB) 자율 투하에 성공하며 정찰·전자전을 넘어 다목적 타격 플랫폼으로 진화했습니다 (#262, #310).",
+          "<strong>Valiant Shield 2026 원정 전개</strong>: 태평양 다국적 연합훈련에 원정 전개해 동맹 유인기와의 실시간 표적 할당·자율 교전 상호운용성을 입증했습니다 (#310)."
+        ],
+        "links": [
+          {
+            "label": "5. 해외 동향 · 호주 →",
+            "tab": "global",
+            "sub": "au"
+          },
+          {
+            "label": "6. 주요기종 · MQ-28A 고스트 배트 →",
+            "tab": "platforms",
+            "sub": "au_mq28"
+          }
+        ],
+        "cites": [
+          "#262",
+          "#310"
+        ],
+        "photo": {
+          "url": "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
+          "fallback": "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
+          "alt": "호주 보잉 MQ-28A 고스트 배트 SDB 투하",
+          "cap": "공대지 GBU-39 SDB 정밀폭탄 자율 투하를 수행한 호주 MQ-28A 고스트 배트 (#310)"
+        },
+        "video": {
+          "yt": "hJWx-u_tfmU",
+          "cite": "#241",
+          "tag": "▶ 연계 공식 영상 (#241)",
+          "title": "호주 공군 MQ-28A 고스트 배트 E-7A·F/A-18F 협업 시연"
+        }
+      },
+      {
+        "num": "INSIGHT 03 · 국내·NATO 정책·거버넌스",
+        "title": "국회 문화국방포럼 MUM-T 논의 &amp; NATO 개정 AI 전략·Drone Edge",
+        "datePill": "2026.11.30 ~ 12.01 · 2건",
+        "points": [
+          "<strong>국내 국방로봇·MUM-T 정책 공론화</strong>: 국회 유용원 의원실·문화일보 문화국방포럼에서 한국형 유·무인 복합전투체계 획득·운용·제도 개선 과제가 심층 논의됐습니다 (#229).",
+          "<strong>NATO 신속 도입 및 엣지 AI</strong>: NATO는 개정 AI 전략과 Rapid Adoption·Drone Edge 이니셔티브를 통해 동맹 차원의 무인·AI 전력 상호운용성과 신속 전력화를 가속했습니다 (#164)."
+        ],
+        "links": [
+          {
+            "label": "4. 정책·안보 · 거버넌스 →",
+            "tab": "policy",
+            "sub": "gov"
+          },
+          {
+            "label": "4. 정책·안보 · 국제규범 →",
+            "tab": "policy",
+            "sub": "norms"
+          }
+        ],
+        "cites": [
+          "#164",
+          "#229"
+        ],
+        "photo": {
+          "url": "https://i.ytimg.com/vi/AkPIKYG6Ddw/hqdefault.jpg",
+          "fallback": "https://i.ytimg.com/vi/AkPIKYG6Ddw/mqdefault.jpg",
+          "alt": "문화국방포럼 국방로봇과 MUM-T",
+          "cap": "국회 유용원 의원실·문화일보 '국방로봇과 유무인복합전투체계(MUM-T)' 포럼 (#229)"
+        },
+        "video": {
+          "yt": "AkPIKYG6Ddw",
+          "cite": "#229",
+          "tag": "▶ 연계 포럼 전체 영상 (#229)",
+          "title": "문화국방포럼 · 미래전의 총아: 국방로봇과 유무인복합전투체계(MUM-T)"
+        }
+      }
+    ],
+    "soWhat": [
+      {
+        "warn": false,
+        "title": "🎯 K-MUM-T 시사점 · CCA 실무장 통합·내부무장창 검증 가속",
+        "body": "미·호주 CCA가 공대공(AMRAAM)·공대지(SDB) 실사격 단계에 진입함에 따라, 한국형 LOWUS 역시 비행실증 직후 국산 공대공·정밀유도무장 통합 시험 로드맵을 병행해야 합니다."
+      }
+    ],
+    "showBackfill": false,
+    "curated": true,
+    "en": {
+      "bannerTitle": "2026-W49 Weekly Report",
+      "periodLabel": "2026.11.30 ~ 12.02",
+      "toc": [
+        {
+          "num": "Insight 01",
+          "title": "First AMRAAM live-fire of US ROKAF YFQ-42A",
+          "summary": "Successful live firing of AIM-120 air-to-air missiles from the internal weapons depot for the first time in CCA history and progress in cooperation between F-22·YFQ-44A squadrons (#262, #309)"
+        },
+        {
+          "num": "Insight 02",
+          "title": "Australia's MQ-28A's first autonomous air-to-ground engagement",
+          "summary": "Successful autonomous delivery of Boeing Ghost Bat GBU-39 precision bomb (SDB) and deployment of Valiant Shield 2026 expedition (#262, #310)"
+        },
+        {
+          "num": "Insight 03",
+          "title": "Domestic/NATO MUM-T policy governance",
+          "summary": "National Assembly Culture and Defense Forum discussion on defense robots and MUM-T (#229) and NATO revised AI strategy and rapid introduction of Drone Edge (#164)"
+        }
+      ],
+      "themes": [
+        {
+          "num": "INSIGHT 01 · U.S. ROKAF CCA air-to-air practical field breakthrough",
+          "title": "GA-ASI YFQ-42A Vengeance, first internal weapons bay AMRAAM live fire in CCA history",
+          "datePill": "2026.12.01 ~ 12.02 · 2 items",
+          "points": [
+            "Successful air-to-air live fire from the internal weapons depot: GA-ASI YFQ-42A Vengeance successfully conducted live fire of AIM-120 AMRAAM from the internal weapons depot for the first time in the history of Cooperative Combat Aircraft (CCA), proving its actual air combat capabilities (#262, #309).",
+            "Progress in F-22·YFQ-44A squadron integration: The U.S. ROKAF is accelerating the Increment 1 deployment schedule by conducting weapons control and target sharing tests between manned 5th generation fighters and the YFQ-42A and YFQ-44A (#309)."
+          ],
+          "links": [
+            {
+              "label": "5. Global Trends · United States →",
+              "tab": "global",
+              "sub": "us"
+            },
+            {
+              "label": "6. Main models · YFQ-42A →",
+              "tab": "platforms",
+              "sub": "us_yfq42"
+            },
+            {
+              "label": "6. Main model · YFQ-44A →",
+              "tab": "platforms",
+              "sub": "us_yfq44"
+            }
+          ],
+          "cites": [
+            "#262",
+            "#309"
+          ],
+          "photo": {
+            "url": "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
+            "fallback": "https://i.ytimg.com/vi/zmUrEP0ET6w/hqdefault.jpg",
+            "alt": "US ROKAF CCA flight demonstration",
+            "cap": "Demonstration of U.S. ROKAF CCA weapons integration and Manned-Unmanned formation collaboration flight (#309)"
+          },
+          "video": {
+            "yt": "zmUrEP0ET6w",
+            "cite": "#332",
+            "tag": "▶ Related Official Video (#332)",
+            "title": "GA-ASI Official · US ROKAF CCA YFQ-42A Initial Flight Test"
+          }
+        },
+        {
+          "num": "INSIGHT 02 · Australian MQ-28A air-to-ground autonomous engagement",
+          "title": "Boeing MQ-28A Ghost Bat successfully autonomously drops the first air-to-ground precision bomb (GBU-39 SDB)",
+          "datePill": "2026.12.01 ~ 12.02 · 2 items",
+          "points": [
+            "Verification of air-to-ground precision strike: Australia's ROKAF and Boeing's MQ-28A Ghost Bat succeeded in autonomously dropping the GBU-39 small-diameter precision bomb (SDB), evolving into a multi-purpose strike platform beyond reconnaissance and electronic warfare (#262, #310).",
+            "Valiant Shield 2026 Expeditionary Deployment: Expeditionary deployment to the Pacific multinational joint exercise demonstrated real-time target allocation and autonomous engagement interoperability with allied manned aircraft (#310)."
+          ],
+          "links": [
+            {
+              "label": "5. Global Trends · Australia →",
+              "tab": "global",
+              "sub": "au"
+            },
+            {
+              "label": "6. Main models · MQ-28A Ghost Bat →",
+              "tab": "platforms",
+              "sub": "au_mq28"
+            }
+          ],
+          "cites": [
+            "#262",
+            "#310"
+          ],
+          "photo": {
+            "url": "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
+            "fallback": "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
+            "alt": "Australian Boeing MQ-28A Ghost Bat SDB drop",
+            "cap": "Australian MQ-28A Ghost Bat performing autonomous air-to-ground GBU-39 SDB precision bomb delivery (#310)"
+          },
+          "video": {
+            "yt": "hJWx-u_tfmU",
+            "cite": "#241",
+            "tag": "▶ Related Official Video (#241)",
+            "title": "Australian ROKAF MQ-28A Ghost Bat E-7A·F/A-18F collaboration demonstration"
+          }
+        },
+        {
+          "num": "INSIGHT 03 · Domestic/NATO policy/governance",
+          "title": "National Assembly Culture and Defense Forum MUM-T discussion & NATO revised AI strategy·Drone Edge",
+          "datePill": "2026.11.30 ~ 12.01 · 2 items",
+          "points": [
+            "Domestic defense robot and MUM-T policy public discussion: The tasks of acquiring, operating, and improving the Korean Manned-Unmanned complex combat system and system were discussed in depth at the Office of Representative Yoo Yong-won of the National Assembly and the Culture and Defense Forum of the Munhwa Ilbo (#229).",
+            "NATO Rapid Adoption and Edge AI: NATO has accelerated alliance-wide unmanned and AI force interoperability and rapid deployment through its revised AI Strategy and Rapid Adoption·Drone Edge initiative (#164)."
+          ],
+          "links": [
+            {
+              "label": "4. Policy, security, governance →",
+              "tab": "policy",
+              "sub": "gov"
+            },
+            {
+              "label": "4. Policy, security, international norms →",
+              "tab": "policy",
+              "sub": "norms"
+            }
+          ],
+          "cites": [
+            "#164",
+            "#229"
+          ],
+          "photo": {
+            "url": "https://i.ytimg.com/vi/AkPIKYG6Ddw/hqdefault.jpg",
+            "fallback": "https://i.ytimg.com/vi/AkPIKYG6Ddw/mqdefault.jpg",
+            "alt": "Cultural Defense Forum Defense Robots and MUM-T",
+            "cap": "Office of Representative Yoo Yong-won of the National Assembly and Munhwa Ilbo ‘Defense Robots and Manned-Unmanned Complex Combat System (MUM-T)’ Forum (#229)"
+          },
+          "video": {
+            "yt": "AkPIKYG6Ddw",
+            "cite": "#229",
+            "tag": "▶ 연계 포럼 전체 영상 (#229)",
+            "title": "Cultural Defense Forum · The favorite of future warfare: Defense robots and Manned-Unmanned Complex Combat System (MUM-T)"
+          }
+        }
+      ],
+      "soWhat": [
+        {
+          "warn": false,
+          "title": "🎯 K-MUM-T Implications · CCA working-level integration and acceleration of internal weapon warehouse verification",
+          "body": "As the U.S. and Australian CCAs enter the air-to-air (AMRAAM) and air-to-ground (SDB) live-fire stage, the Korean model LOWUS must also implement a roadmap for integrated testing of domestic air-to-air and precision-guided weapons immediately after flight demonstration."
+        }
+      ]
+    }
+  },
+  {
+    "weekId": "2026-W48",
+    "bannerTitle": "2026-48주차 Weekly Report",
+    "periodLabel": "2026.11.24 ~ 11.28",
+    "startIso": "2026-11-24",
+    "endIso": "2026-11-28",
+    "toc": [
+      {
+        "num": "Insight 01",
+        "title": "튀르키예 무인전투기 실전 배치 선언",
+        "summary": "Bayraktar Kızılelma 공식 작전운용 선언(#166) 및 ANKA-III 50대+ 양산·국산 TF6000 터보팬 통합(#302)"
+      },
+      {
+        "num": "Insight 02",
+        "title": "대한민국 드론·대드론 전면 재정비",
+        "summary": "마라도함 해군 드론 전투실험·국방드론본부·천광 국산화 민군 드론산업 육성(#234)"
+      }
+    ],
+    "themes": [
+      {
+        "num": "INSIGHT 01 · 튀르키예 무인전투기 실전 배치",
+        "title": "Bayraktar Kızılelma 작전운용 선언 &amp; ANKA-III 50대+ 양산·TF6000 엔진 통합",
+        "datePill": "2026.11.24 ~ 11.28 · 2건",
+        "points": [
+          "<strong>세계 최초급 무인전투기 실전 운용</strong>: Baykar의 <strong>Bayraktar Kızılelma</strong>가 공식 작전운용(Operational) 단계에 진입하며 무인전투기 실전 배치 경쟁에서 선두를 점했습니다 (#166).",
+          "<strong>전익기 대량 양산 및 국산 엔진 자립</strong>: TAI는 스텔스 전익기 <strong>ANKA-III</strong> 50대 이상 양산 계획과 함께 국산 TEI TF6000 터보팬 엔진을 2027년 Kızılelma·ANKA-III에 통합할 계획을 공개했습니다 (#302)."
+        ],
+        "links": [
+          {
+            "label": "5. 해외 동향 · 튀르키예 →",
+            "tab": "global",
+            "sub": "tr"
+          },
+          {
+            "label": "6. 주요기종 · 크즐엘마 →",
+            "tab": "platforms",
+            "sub": "tr_kizilelma"
+          },
+          {
+            "label": "6. 주요기종 · ANKA-III →",
+            "tab": "platforms",
+            "sub": "tr_anka3"
+          }
+        ],
+        "cites": [
+          "#166",
+          "#302"
+        ],
+        "photo": {
+          "url": "https://www.airforce-technology.com/wp-content/uploads/sites/6/2024/03/Image-2-Bayraktar-Kizilelma-.jpg",
+          "fallback": "https://www.twz.com/wp-content/uploads/2023/12/28/ANKA3-first-flight-drone.jpg?quality=85&w=768",
+          "alt": "튀르키예 Bayraktar Kızılelma",
+          "cap": "작전운용 선언된 튀르키예 Bayraktar Kızılelma 무인전투기 (#166)"
+        },
+        "video": {
+          "yt": "1Bae6_UoCJs",
+          "cite": "#267",
+          "tag": "▶ 연계 분석 영상 (#267)",
+          "title": "튀르키예 스텔스 무인전투기 Bayraktar Kızılelma 실전 인도·타격 분석"
+        }
+      },
+      {
+        "num": "INSIGHT 02 · 대한민국 드론·대드론 전력 재정비",
+        "title": "마라도함 해군 드론 전투실험 · 국방드론본부 · 천광 레이저 국산화",
+        "datePill": "2026.11.26 · 1건",
+        "points": [
+          "<strong>해군 함상 드론 전투실험 가속</strong>: 대형수송함 <strong>마라도함</strong>을 기반으로 한 해군 고정익·회전익 드론 전투실험이 본격화되며 해상 유·무인 복합작전(Navy Sea GHOST) 실증이 확대됐습니다 (#234).",
+          "<strong>민·군 드론·대드론 산업 생태계 통합</strong>: 국방드론본부 중심의 지휘체계 개편과 함께 천광 레이저 대드론 국산화 및 민·군 협력 드론 부품 자립화가 전면 추진됩니다 (#234)."
+        ],
+        "links": [
+          {
+            "label": "2. K-MUM-T · 해군 로드맵 →",
+            "tab": "domains",
+            "sub": "navy"
+          },
+          {
+            "label": "4. 정책·안보 · 거버넌스 →",
+            "tab": "policy",
+            "sub": "gov"
+          },
+          {
+            "label": "6. 주요기종 · 마라도함 →",
+            "tab": "platforms",
+            "sub": "kr_marado"
+          }
+        ],
+        "cites": [
+          "#234"
+        ],
+        "photo": {
+          "url": "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
+          "fallback": "https://i.ytimg.com/vi/xjbrEI7jEAM/hqdefault.jpg",
+          "alt": "마라도함 해군 드론 전투실험",
+          "cap": "대한민국 정책주간지 K-공감 보도 — 마라도함 해군 드론 전투실험 및 대드론 재정비 (#234)"
+        },
+        "video": {
+          "yt": "xjbrEI7jEAM",
+          "cite": "#231",
+          "tag": "▶ 연계 공식 영상 (#231)",
+          "title": "국방뉴스 · 네이비 씨 고스트 마라도함 상륙·무인작전 시연"
+        }
+      }
+    ],
+    "soWhat": [
+      {
+        "warn": false,
+        "title": "🎯 K-MUM-T 시사점 · 국산 추진기관 자립 &amp; 함상 운용 조기 실증",
+        "body": "튀르키예의 TF6000 자체 엔진 통합과 실전 배치 속도는 국산 5,500lbf급 엔진 자립 및 마라도함 기반 함상 무인기 운용 실증의 시급성을 보여줍니다."
+      }
+    ],
+    "showBackfill": false,
+    "curated": true,
+    "en": {
+      "bannerTitle": "2026-W48 Weekly Report",
+      "periodLabel": "2026.11.24 ~ 11.28",
+      "toc": [
+        {
+          "num": "Insight 01",
+          "title": "Turkye Uncrewed Combat Aerial Vehicle (UCAV) declared operational",
+          "summary": "Bayraktar Kızılelma official operational declaration (#166) and integration of 50 ANKA-III + mass-produced and domestically-produced TF6000 turbofans (#302)"
+        },
+        {
+          "num": "Insight 02",
+          "title": "Complete reorganization of drones and counter-UAS in Korea",
+          "summary": "Marado ROKN drone combat experiment, Defense Drone Command, Cheonkwang domestically produced civil and military drone industry development (#234)"
+        }
+      ],
+      "themes": [
+        {
+          "num": "INSIGHT 01 · Turkye Uncrewed Combat Aerial Vehicle (UCAV) field deployment",
+          "title": "Bayraktar Kızılelma operational declaration & mass production of 50 ANKA-III+ and integration of TF6000 engines",
+          "datePill": "2026.11.24 ~ 11.28 · 2 items",
+          "points": [
+            "World's First Uncrewed Combat Aerial Vehicle (UCAV) in Field Operation: Baykar's Bayraktar Kızılelma has entered the official operational phase, taking the lead in the race for fielding the Uncrewed Combat Aerial Vehicle (UCAV) (#166).",
+            "Mass production of flying wing aircraft and self-reliance on domestically produced engines: TAI announced plans to mass produce more than 50 stealth wing aircraft ANKA-III and integrate domestically produced TEI TF6000 turbofan engines into Kızılelma·ANKA-III in 2027 (#302)."
+          ],
+          "links": [
+            {
+              "label": "5. Global Trends · Türkiye →",
+              "tab": "global",
+              "sub": "tr"
+            },
+            {
+              "label": "6. Main models · Kzul Elma →",
+              "tab": "platforms",
+              "sub": "tr_kizilelma"
+            },
+            {
+              "label": "6. Main models · ANKA-III →",
+              "tab": "platforms",
+              "sub": "tr_anka3"
+            }
+          ],
+          "cites": [
+            "#166",
+            "#302"
+          ],
+          "photo": {
+            "url": "https://www.airforce-technology.com/wp-content/uploads/sites/6/2024/03/Image-2-Bayraktar-Kizilelma-.jpg",
+            "fallback": "https://www.twz.com/wp-content/uploads/2023/12/28/ANKA3-first-flight-drone.jpg?quality=85&w=768",
+            "alt": "Turkiye Bayraktar Kızılelma",
+            "cap": "TURKIYE Bayraktar Kızılelma Uncrewed Combat Aerial Vehicle (UCAV) (#166) declared operational"
+          },
+          "video": {
+            "yt": "1Bae6_UoCJs",
+            "cite": "#267",
+            "tag": "▶ Related Analysis Video (#267)",
+            "title": "Turkiye Stealth Uncrewed Combat Aerial Vehicle (UCAV) Bayraktar Kızılelma actual delivery and strike analysis"
+          }
+        },
+        {
+          "num": "INSIGHT 02 · Reorganization of Korea’s drone and counter-UAS power",
+          "title": "Maradogo ROKN drone combat experiment · Defense Drone Command · Local production of Skylight Laser",
+          "datePill": "2026.11.26 · 1 items",
+          "points": [
+            "Acceleration of ROKN shipborne drone combat experiments: ROKN fixed-wing and rotary wing drone combat experiments based on the large transport ship Marado have begun in earnest, expanding the demonstration of naval Manned-Unmanned combined operations (Navy Sea GHOST) (#234).",
+            "Integration of the civil-military drone and Counter-UAS industrial ecosystem: Along with the reorganization of the command system centered on the Defense Drone Command, local production of Skylight Laser Counter-UAS and self-reliance of civil-military cooperative drone parts are fully promoted (#234)."
+          ],
+          "links": [
+            {
+              "label": "2. K-MUM-T · Navy Roadmap →",
+              "tab": "domains",
+              "sub": "navy"
+            },
+            {
+              "label": "4. Policy, security, governance →",
+              "tab": "policy",
+              "sub": "gov"
+            },
+            {
+              "label": "6. Main types: Marado ship →",
+              "tab": "platforms",
+              "sub": "kr_marado"
+            }
+          ],
+          "cites": [
+            "#234"
+          ],
+          "photo": {
+            "url": "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
+            "fallback": "https://i.ytimg.com/vi/xjbrEI7jEAM/hqdefault.jpg",
+            "alt": "Maradona ROKN drone combat experiment",
+            "cap": "Report from K-Gympathy, a Korean policy weekly magazine — Marado ROKN drone combat experiment and Counter-UAS reorganization (#234)"
+          },
+          "video": {
+            "yt": "xjbrEI7jEAM",
+            "cite": "#231",
+            "tag": "▶ Related Official Video (#231)",
+            "title": "Defense News · Navy Sea Ghost Marado ship landing and unmanned operation demonstration"
+          }
+        }
+      ],
+      "soWhat": [
+        {
+          "warn": false,
+          "title": "🎯 K-MUM-T Implications · Early verification of self-reliance of domestically produced propulsion engines & shipboard operation",
+          "body": "The integration of Turkiye's own TF6000 engine and the speed of deployment demonstrate the urgency of demonstrating self-sufficiency with a domestically produced 5,500 lbf engine and operation of a Marado ship-based shipborne unmanned aerial vehicle."
+        }
+      ]
+    }
+  }
+];
 
   function getWeeklyArchiveMeta() {
     const all = state.archive || [];
@@ -6546,16 +7576,17 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         최신 주차부터 지난 주차까지의 <strong>Weekly Report 핵심 요약</strong>을 아래로 스크롤하며 한눈에 읽을 수 있습니다. 관심 있는 주차의 <strong>[세부 Insight 펼치기 ▼]</strong>를 누르면 바로 하단에 상세 본문·사진·영상·연계 카테고리가 펼쳐집니다.
       </div>
       <div class="wa-timeline">
-        ${WEEKLY_REPORTS.map((rep, idx) => {
+        ${WEEKLY_REPORTS.map((rawRep, idx) => {
+          const rep = getWeeklyView(rawRep);
           const cnt = (state.archive || []).filter(x => x.date && x.date >= rep.startIso && x.date <= rep.endIso).length;
           return `
             <article class="wa-week-card ${idx === 0 ? "latest" : ""}" data-wa-week="${escapeHtml(rep.weekId)}">
               <div class="wa-week-summary">
                 <div class="wa-week-head">
                   <div class="wa-week-title-wrap">
-                    ${idx === 0 ? '<span class="wa-latest-badge">최신</span>' : ""}
+                    ${idx === 0 ? `<span class="wa-latest-badge">${trText("최신")}</span>` : ""}
                     <span class="wa-week-title">${escapeHtml(rep.bannerTitle)}</span>
-                    <span class="wa-week-period">${escapeHtml(rep.periodLabel)} · ${cnt}건</span>
+                    <span class="wa-week-period">${escapeHtml(rep.periodLabel)} · ${cnt}${state.lang === "en" ? " items" : "건"}</span>
                   </div>
                   <button class="wa-detail-btn" type="button" data-wa-toggle="${escapeHtml(rep.weekId)}">세부 Insight 펼치기 ▼</button>
                 </div>
@@ -6582,7 +7613,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         if (!box) return;
         const nextOpen = !box.classList.contains("open");
         if (nextOpen && !box.dataset.rendered) {
-          const rep = WEEKLY_REPORTS.find(r => r.weekId === wid);
+          const rep = getWeeklyView(WEEKLY_REPORTS.find(r => r.weekId === wid));
           if (rep) {
             box.innerHTML = buildWeeklyDetailHtml(rep, `wa-${wid}`, false);
             bindWeeklyDetailEvents(box);
@@ -6591,7 +7622,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         }
         box.classList.toggle("open", nextOpen);
         btn.classList.toggle("open", nextOpen);
-        btn.textContent = nextOpen ? "세부 Insight 접기 ▲" : "세부 Insight 펼치기 ▼";
+        btn.textContent = trText(nextOpen ? "세부 Insight 접기 ▲" : "세부 Insight 펼치기 ▼");
       });
     });
   }
@@ -6601,13 +7632,13 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     const wkBtn = document.getElementById("btnNewWeekly");
     const bfBtn = document.getElementById("btnWeeklyBackfill");
     const meta = getWeeklyArchiveMeta();
-    const rep = WEEKLY_REPORTS[0];
+    const rep = getWeeklyView(WEEKLY_REPORTS[0]);
     if (wkBtn) {
-      wkBtn.textContent = `이번 주 작성 (${meta.items.length})`;
+      wkBtn.textContent = trText(`이번 주 작성 (${meta.items.length})`);
       wkBtn.classList.toggle("active", state.onlyWeekly);
     }
     if (bfBtn) {
-      bfBtn.textContent = `이번 주 보강 (+${meta.backfillItems.length})`;
+      bfBtn.textContent = trText(`이번 주 보강 (+${meta.backfillItems.length})`);
       bfBtn.classList.toggle("active", state.onlyBackfill);
     }
     if (!strip || !rep) return;
@@ -6621,7 +7652,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           <span class="wr-dot"></span>
           <span>${escapeHtml(rep.bannerTitle)}</span>
         </span>
-        <span class="wr-acc-toggle-pill">${isOpen ? "접기 ▲" : "펼치기 ▼"}</span>
+        <span class="wr-acc-toggle-pill">${trText(isOpen ? "접기 ▲" : "펼치기 ▼")}</span>
       </button>
       <div class="wr-acc-body ${isOpen ? "open" : ""}" id="homeWeeklyReportBody"></div>
     `;
@@ -13136,6 +14167,41 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
   }
 
     initThemeAndHomePreview();
+
+    function setLanguage(nextLang) {
+      state.lang = nextLang === "en" ? "en" : "ko";
+      try { localStorage.setItem("kmumt_lang", state.lang); } catch (e) {}
+      document.documentElement.lang = state.lang;
+      const lbtn = document.getElementById("langToggleBtn");
+      if (lbtn) {
+        lbtn.textContent = state.lang === "en" ? "KO" : "EN";
+        lbtn.title = state.lang === "en" ? "Switch to Korean (한국어)" : "Switch to English";
+      }
+      if (typeof renderHomeWeeklyBriefing === "function") renderHomeWeeklyBriefing();
+      if (typeof renderWeeklyArchiveTimeline === "function") renderWeeklyArchiveTimeline();
+      if (typeof renderArchive === "function") renderArchive();
+      if (typeof renderKnowledgeMap === "function") renderKnowledgeMap();
+      if (typeof renderOntoInspector === "function") renderOntoInspector();
+      applyDomLanguage(document.body);
+    }
+    const _langBtn = document.getElementById("langToggleBtn");
+    if (_langBtn) {
+      _langBtn.addEventListener("click", () => setLanguage(state.lang === "en" ? "ko" : "en"));
+    }
+    const _wsEl = document.querySelector(".workspace");
+    if (_wsEl && typeof MutationObserver !== "undefined") {
+      const _i18nObs = new MutationObserver((mutations) => {
+        if (state.lang !== "en" || _applyingI18n) return;
+        for (const mut of mutations) {
+          for (const added of mut.addedNodes) {
+            if (added.nodeType === 1) applyDomLanguage(added);
+          }
+        }
+      });
+      _i18nObs.observe(_wsEl, { childList: true, subtree: true });
+    }
+    if (state.lang === "en") setLanguage("en");
+
     initManualOverlay();
 
     document.getElementById("homeQuickNav")?.addEventListener("click", (e) => {
@@ -13254,7 +14320,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         <div class="grid-3">
           <div class="card">
             <h3>① 1줄 접힘형 Weekly Report</h3>
-            <p>평소에는 <code>2026-50주차 Weekly Report</code> 1줄 배너로 접혀 있다가, 클릭 시 목차형 요약(<code>Insight 01~03</code>)과 사진·영상·연계 카테고리 본문이 펼쳐집니다.</p>
+            <p>평소에는 <code>최신 주차 Weekly Report (예: 2026-51주차)</code> 1줄 배너로 접혀 있다가, 클릭 시 목차형 요약(<code>Insight 01~03</code>)과 사진·영상·연계 카테고리 본문이 펼쳐집니다.</p>
           </div>
           <div class="card">
             <h3>② 인터랙티브 지식지도 유지</h3>
@@ -13412,7 +14478,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           <p class="lead"><strong>7. 아카이브</strong>는 <strong>위클리 아카이브 &gt; 전체 검증 DB &gt; 온톨로지 관계망</strong> 3단 구성으로, 지난 주차 리포트 탐색부터 361건 원문(#NNN) 검증까지 한곳에서 완결됩니다.</p>
         </div>
         <div class="grid-3">
-          <div class="card"><h3>📰 위클리 아카이브 (스크롤 → 펼침)</h3><p>최신 2026-50주차부터 지난 주차별 목차 요약을 스크롤로 훑고, 원하는 주차 하단에 세부 Insight·사진·영상을 펼칩니다.</p></div>
+          <div class="card"><h3>📰 위클리 아카이브 (스크롤 → 펼침)</h3><p>최신 주차부터 지난 주차별 목차 요약을 스크롤로 훑고, 원하는 주차 하단에 세부 Insight·사진·영상을 펼칩니다.</p></div>
           <div class="card"><h3>📚 전체 검증 DB (361건)</h3><p>출처 6종·5대 분야·이번 주 작성(12)·보강(+43) 필터와 #NNN 드로어로 모든 문장·수치의 원문을 검증합니다.</p></div>
           <div class="card"><h3>🕸️ 온톨로지 &amp; CSV 내보내기</h3><p>22개 핵심 엔티티 그래프 클릭 시 연관 문헌이 자동 필터링되며, 연구용 CSV 내보내기를 지원합니다.</p></div>
         </div>

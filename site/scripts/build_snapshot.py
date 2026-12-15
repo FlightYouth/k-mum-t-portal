@@ -41,10 +41,17 @@ def build(data_dir: Path, mirror_csv: Path = None):
     snap_path = data_dir / "site_snapshot.json"
     snap_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    weekly_path = data_dir / "weekly_reports.json"
+    weekly_data = json.loads(weekly_path.read_text(encoding="utf-8")) if weekly_path.exists() else []
+    snapshot["weekly_count"] = len(weekly_data)
+    snapshot["latest_week_id"] = weekly_data[0]["weekId"] if weekly_data else ""
+    snap_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
+
     bundle_js = (
         "// Auto-generated fallback bundle for local file:// preview; GitHub Pages uses fetch('./data/...')\n"
         + f"window.__KMUMT_ARCHIVE__ = {json.dumps(data, ensure_ascii=False)};\n"
         + f"window.__KMUMT_SNAPSHOT__ = {json.dumps(snapshot, ensure_ascii=False)};\n"
+        + f"window.__KMUMT_WEEKLY__ = {json.dumps(weekly_data, ensure_ascii=False)};\n"
     )
     (data_dir / "archive_bundle.js").write_text(bundle_js, encoding="utf-8")
 
