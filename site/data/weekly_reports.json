@@ -1,5 +1,240 @@
 [
   {
+    "weekId": "2026-W52",
+    "bannerTitle": "2026-52주차 Weekly Report",
+    "periodLabel": "2026.12.21 ~ 12.27",
+    "startIso": "2026-12-21",
+    "endIso": "2026-12-27",
+    "curated": false,
+    "toc": [
+      {
+        "num": "Insight 01",
+        "title": "국내 K-MUM-T 동향",
+        "summary": "아리온, DSK 2027서 드론 AI 에이전트 플랫폼 'DAAP'·유무인 복 · 전장 판도 바꾸는 '드론·무인화'…K방산, 유무인 복합체계로 미래 전력 선점 (#404, #405)"
+      },
+      {
+        "num": "Insight 02",
+        "title": "해외 공중 CCA · 전력 동향",
+        "summary": "Is This Our First Glimpse Of A New Single- · Reach Of Army MV-75 Cheyenne II Tiltrotors (#402, #401, #400)"
+      }
+    ],
+    "themes": [
+      {
+        "num": "INSIGHT 01 · 국내 K-MUM-T 동향",
+        "title": "국내 유·무인 복합체계 주간 핵심 동향 (2건)",
+        "datePill": "2026.12.09 ~ 12.18 · 2건",
+        "points": [
+          "<strong>에이빙 (#404)</strong>: 아리온, DSK 2027서 드론 AI 에이전트 플랫폼 'DAAP'·유무인 복합체계 운용 시연… 국내외 방산 협력·해외 진출 기반 넓힌다 — 에이빙 보도: 아리온, DSK 2027서 드론 AI 에이전트 플랫폼 'DAAP'·유무인 복합체계 운용 시연… 국내외 방산 협력·해외 진출 기반 넓힌다 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
+          "<strong>뉴시스 (#405)</strong>: 전장 판도 바꾸는 '드론·무인화'…K방산, 유무인 복합체계로 미래 전력 선점 나섰다 — 뉴시스 보도: 전장 판도 바꾸는 '드론·무인화'…K방산, 유무인 복합체계로 미래 전력 선점 나섰다 관련 최신 유·무인 복합체계(MUM-T) 동향입니다."
+        ],
+        "links": [
+          {
+            "label": "2. K-MUM-T · 3군 로드맵 →",
+            "tab": "domains",
+            "sub": "air"
+          },
+          {
+            "label": "5. 해외 동향 · 미국 →",
+            "tab": "global",
+            "sub": "us"
+          },
+          {
+            "label": "2. K-MUM-T · 육군 로드맵 →",
+            "tab": "domains",
+            "sub": "army"
+          },
+          {
+            "label": "3. 핵심 기술 · AI 자율 →",
+            "tab": "tech",
+            "sub": "ai"
+          }
+        ],
+        "cites": [
+          "#404",
+          "#405"
+        ],
+        "photo": {
+          "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
+          "fallback": "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
+          "alt": "K-MUM-T 국내 유·무인 복합체계 동향",
+          "cap": "에이빙 · 아리온, DSK 2027서 드론 AI 에이전트 플랫폼 'DAAP'·유무인 복합체계 운용 시연… 국내외 방산  (#404)"
+        }
+      },
+      {
+        "num": "INSIGHT 02 · 해외 공중 CCA · 전력 동향",
+        "title": "글로벌 CCA·무인전투기 실증 및 작전 운용 (4건)",
+        "datePill": "2023.10.23 ~ 12.20 · 4건",
+        "points": [
+          "<strong>The War Zone (TWZ) (#402)</strong>: Is This Our First Glimpse Of A New Single-Engine Chinese Fighter? (Updated) — The War Zone (TWZ) 보도: Is This Our First Glimpse Of A New Single-Engine Chinese Fighter? (Updated) 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
+          "<strong>The War Zone (TWZ) (#401)</strong>: Reach Of Army MV-75 Cheyenne II Tiltrotors Could Be Boosted With Portable Oxygen Generators — The War Zone (TWZ) 보도: Reach Of Army MV-75 Cheyenne II Tiltrotors Could Be Boosted With Portable Oxygen Gene 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
+          "<strong>The War Zone (TWZ) (#400)</strong>: L-39NG Skyfox Jets Could Give Ukraine A Critical New Russian Drone Hunting Capability — The War Zone (TWZ) 보도: L-39NG Skyfox Jets Could Give Ukraine A Critical New Russian Drone Hunting Capability 관련 최신 유·무인 복합체계(MUM-T) 동향입니다."
+        ],
+        "links": [
+          {
+            "label": "5. 해외 동향 · 미국 →",
+            "tab": "global",
+            "sub": "us"
+          },
+          {
+            "label": "2. K-MUM-T · 육군 로드맵 →",
+            "tab": "domains",
+            "sub": "army"
+          },
+          {
+            "label": "2. K-MUM-T · 해군 로드맵 →",
+            "tab": "domains",
+            "sub": "navy"
+          },
+          {
+            "label": "3. 핵심 기술 · AI 자율 →",
+            "tab": "tech",
+            "sub": "ai"
+          }
+        ],
+        "cites": [
+          "#402",
+          "#401",
+          "#400",
+          "#403"
+        ],
+        "photo": {
+          "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+          "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+          "alt": "해외 공중 CCA 유·무인 협업 비행",
+          "cap": "The War Zone (TWZ) · Is This Our First Glimpse Of A New Single-Engine Chinese Fig (#402)"
+        }
+      }
+    ],
+    "soWhat": [
+      {
+        "warn": false,
+        "title": "🎯 2026-52주차 K-MUM-T 전략 시사점 · 해외 CCA·동향, AI·LLM 자율, AAP·다목적무인기",
+        "body": "이번 주 검증 아카이브 6건(국내 2건 · 해외 4건)은 <strong>해외 CCA·동향, AI·LLM 자율, AAP·다목적무인기</strong> 중심의 실전·실물화 가속 흐름을 보여줍니다."
+      },
+      {
+        "warn": true,
+        "title": "⚠️ 후속 추적 포인트 · 유·무인 상호운용성 & 신속획득",
+        "body": "수집된 최신 자료(#402, #404, #401, #405)를 바탕으로 국내 KF-21·K-DEX 전력화와 해외 CCA 실전 교전 검증 간 기술 격차 점검이 필요합니다."
+      }
+    ],
+    "showBackfill": true,
+    "en": {
+      "bannerTitle": "2026-W52 Weekly Report",
+      "periodLabel": "2026.12.21 ~ 12.27",
+      "toc": [
+        {
+          "num": "Insight 01",
+          "title": "Domestic K-MUM-T Trends",
+          "summary": "아리온, DSK 2027서 드론 AI 에이전트 플랫폼 'DAAP'·Manned-Un · 전장 판도 바꾸는 '드론·무인화'…K방산, Manned-Unmanned Teamin (#404, #405)"
+        },
+        {
+          "num": "Insight 02",
+          "title": "Global Air CCA & Force Trends",
+          "summary": "Is This Our First Glimpse Of A New Single-Engi · Reach Of Army MV-75 Cheyenne II Tiltrotors Cou (#402, #401, #400)"
+        }
+      ],
+      "themes": [
+        {
+          "num": "INSIGHT 01 · Domestic K-MUM-T Trends",
+          "title": "Domestic K-MUM-T Weekly Developments (2 items)",
+          "datePill": "2026.12.09 ~ 12.18 · 2 items",
+          "points": [
+            "<strong>에이빙 (#404)</strong>: 아리온, DSK 2027서 드론 AI 에이전트 플랫폼 'DAAP'·Manned-Unmanned Teaming (MUM-T) 운용 시연… 국내외 방산 협력·해외 진출 기반 넓힌다 — 에이빙: 아리온, DSK 2027서 드론 AI 에이전트 플랫폼 'DAAP'·Manned-Unmanned Teaming (MUM-T) 운용 시연… 국내외 방산 협력·해외 진출 기반  — Latest K-MUM-T update.",
+            "<strong>뉴시스 (#405)</strong>: 전장 판도 바꾸는 '드론·무인화'…K방산, Manned-Unmanned Teaming (MUM-T)로 미래 전력 선점 나섰다 — 뉴시스: 전장 판도 바꾸는 '드론·무인화'…K방산, Manned-Unmanned Teaming (MUM-T)로 미래 전력 선점 나섰다 — Latest K-MUM-T update."
+          ],
+          "links": [
+            {
+              "label": "2. K-MUM-T · Tri-Domain Roadmap →",
+              "tab": "domains",
+              "sub": "air"
+            },
+            {
+              "label": "5. Global Trends · United States →",
+              "tab": "global",
+              "sub": "us"
+            },
+            {
+              "label": "2. K-MUM-T · Army Roadmap →",
+              "tab": "domains",
+              "sub": "army"
+            },
+            {
+              "label": "3. Core Tech · AI Autonomy →",
+              "tab": "tech",
+              "sub": "ai"
+            }
+          ],
+          "cites": [
+            "#404",
+            "#405"
+          ],
+          "photo": {
+            "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
+            "fallback": "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
+            "alt": "K-MUM-T Domestic Manned-Unmanned Teaming Systems",
+            "cap": "에이빙 · 아리온, DSK 2027서 드론 AI 에이전트 플랫폼 'DAAP'·Manned-Unmanned Teaming (MUM (#404)"
+          }
+        },
+        {
+          "num": "INSIGHT 02 · Global Air CCA & Force Trends",
+          "title": "Global CCA & Uncrewed Combat Aircraft Operations (4 items)",
+          "datePill": "2023.10.23 ~ 12.20 · 4 items",
+          "points": [
+            "<strong>The War Zone (TWZ) (#402)</strong>: Is This Our First Glimpse Of A New Single-Engine Chinese Fighter? (Updated) — The War Zone (TWZ): Is This Our First Glimpse Of A New Single-Engine Chinese Fighter? (Updated) — Latest verified MUM-T defense update.",
+            "<strong>The War Zone (TWZ) (#401)</strong>: Reach Of Army MV-75 Cheyenne II Tiltrotors Could Be Boosted With Portable Oxygen Generators — The War Zone (TWZ): Reach Of Army MV-75 Cheyenne II Tiltrotors Could Be Boosted With Portable Oxygen Gene — Latest verified MUM-T defense update.",
+            "<strong>The War Zone (TWZ) (#400)</strong>: L-39NG Skyfox Jets Could Give Ukraine A Critical New Russian Drone Hunting Capability — The War Zone (TWZ): L-39NG Skyfox Jets Could Give Ukraine A Critical New Russian Drone Hunting Capability — Latest verified MUM-T defense update."
+          ],
+          "links": [
+            {
+              "label": "5. Global Trends · United States →",
+              "tab": "global",
+              "sub": "us"
+            },
+            {
+              "label": "2. K-MUM-T · Army Roadmap →",
+              "tab": "domains",
+              "sub": "army"
+            },
+            {
+              "label": "2. K-MUM-T · Navy Roadmap →",
+              "tab": "domains",
+              "sub": "navy"
+            },
+            {
+              "label": "3. Core Tech · AI Autonomy →",
+              "tab": "tech",
+              "sub": "ai"
+            }
+          ],
+          "cites": [
+            "#402",
+            "#401",
+            "#400",
+            "#403"
+          ],
+          "photo": {
+            "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+            "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+            "alt": "Global Air CCA Manned-Unmanned Flight",
+            "cap": "The War Zone (TWZ) · Is This Our First Glimpse Of A New Single-Engine Chinese Fighter? (#402)"
+          }
+        }
+      ],
+      "soWhat": [
+        {
+          "warn": false,
+          "title": "🎯 2026-W52 Strategic Takeaway · Global CCA Trends, AI / LLM Autonomy, AAP Multi-Role UAV",
+          "body": "This week's 6 verified sources (2 domestic, 4 international) highlight accelerating operationalization in <strong>Global CCA Trends, AI / LLM Autonomy, AAP Multi-Role UAV</strong>."
+        },
+        {
+          "warn": true,
+          "title": "⚠️ Watchpoint · Manned-Unmanned Interoperability & Rapid Fielding",
+          "body": "Latest sources (#402, #404, #401, #405) underscore benchmarking domestic KF-21/K-DEX fielding against live-fire overseas CCA integration."
+        }
+      ]
+    }
+  },
+  {
     "weekId": "2026-W51",
     "bannerTitle": "2026-51주차 Weekly Report",
     "periodLabel": "2026.12.10 ~ 12.15",
