@@ -63,6 +63,64 @@ def format_period_label(start_d: datetime.date, end_d: datetime.date) -> str:
     return f"{start_d.strftime('%Y.%m.%d')} ~ {end_d.strftime('%m.%d')}"
 
 
+def resolve_iso_week_meta(run_date: datetime.date = None, week_str: str = None) -> dict:
+    """Resolve ISO 8601 week collection window (Mon-Sun) and Monday publish date."""
+    if week_str:
+        y_str, w_str = week_str.split("-W")
+        year, week = int(y_str), int(w_str)
+    else:
+        base = run_date if run_date is not None else datetime.datetime.now(KST).date()
+        # On Monday runs, report the just-completed Mon-Sun ISO week.
+        anchor = base - datetime.timedelta(days=1) if base.weekday() == 0 else base
+        iso = anchor.isocalendar()
+        year, week = iso.year, iso.week
+    start_d, end_d = iso_week_bounds(year, week)
+    pub_d = end_d + datetime.timedelta(days=1)
+    return {
+        "year": year,
+        "week": week,
+        "weekCode": f"{year}-W{week:02d}",
+        "periodStart": start_d.isoformat(),
+        "periodEnd": end_d.isoformat(),
+        "publishedAt": pub_d.isoformat(),
+        "periodLabel": format_period_label(start_d, end_d),
+    }
+
+
+def ensure_iso_fields(rep: dict) -> dict:
+    """Populate ISO 8601 metadata fields on existing (including curated) report dicts."""
+    wid = rep.get("weekCode") or rep.get("weekId") or ""
+    if "-W" in wid:
+        meta = resolve_iso_week_meta(week_str=wid)
+    else:
+        ref = datetime.date.fromisoformat(rep["endIso"])
+        meta = resolve_iso_week_meta(run_date=ref)
+    rep["weekCode"] = wid or meta["weekCode"]
+    rep["periodStart"] = rep.get("periodStart") or rep.get("startIso") or meta["periodStart"]
+    rep["periodEnd"] = rep.get("periodEnd") or rep.get("endIso") or meta["periodEnd"]
+    rep["publishedAt"] = rep.get("publishedAt") or meta["publishedAt"]
+    if isinstance(rep.get("en"), dict):
+        rep["en"].setdefault("weekCode", rep["weekCode"])
+        rep["en"].setdefault("periodStart", rep["periodStart"])
+        rep["en"].setdefault("periodEnd", rep["periodEnd"])
+        rep["en"].setdefault("publishedAt", rep["publishedAt"])
+    return rep
+
+
+def run_iso_self_test() -> None:
+    cases = [
+        ("2026-12-28", "2026-W52", "2026-12-21", "2026-12-27", "2026-12-28"),
+        ("2027-01-04", "2026-W53", "2026-12-28", "2027-01-03", "2027-01-04"),
+        ("2027-01-11", "2027-W01", "2027-01-04", "2027-01-10", "2027-01-11"),
+    ]
+    for run_iso, exp_code, exp_start, exp_end, exp_pub in cases:
+        got = resolve_iso_week_meta(run_date=datetime.date.fromisoformat(run_iso))
+        assert (got["weekCode"], got["periodStart"], got["periodEnd"], got["publishedAt"]) == (
+            exp_code, exp_start, exp_end, exp_pub
+        ), f"ISO boundary mismatch for {run_iso}: {got}"
+    print("ISO 8601 SELF-TEST PASSED: 3/3 boundary cases verified.")
+
+
 def item_num(item: dict) -> int:
     try:
         return int(str(item.get("id", "#0")).lstrip("#"))
@@ -233,20 +291,30 @@ def generate_week_report(archive: list, year: int, week: int) -> dict:
         },
     ]
 
+    pub_iso = (end_d + datetime.timedelta(days=1)).isoformat()
+
     return {
         "weekId": week_id,
+        "weekCode": week_id,
         "bannerTitle": f"{year}-{week:02d}주차 Weekly Report",
         "periodLabel": period_label,
         "startIso": start_iso,
         "endIso": end_iso,
+        "periodStart": start_iso,
+        "periodEnd": end_iso,
+        "publishedAt": pub_iso,
         "curated": False,
         "toc": toc_ko,
         "themes": themes_ko,
         "soWhat": so_what_ko,
         "showBackfill": True,
         "en": {
+            "weekCode": week_id,
             "bannerTitle": f"{year}-W{week:02d} Weekly Report",
             "periodLabel": period_label,
+            "periodStart": start_iso,
+            "periodEnd": end_iso,
+            "publishedAt": pub_iso,
             "toc": toc_en,
             "themes": themes_en,
             "soWhat": so_what_en,
@@ -257,32 +325,28 @@ def generate_week_report(archive: list, year: int, week: int) -> dict:
 def main():
     parser = argparse.ArgumentParser(description="Generate or update bilingual weekly_reports.json")
     parser.add_argument("--week", help="Target ISO week in YYYY-Www format (default: completed previous KST week on Mondays, current KST week Tue-Sun)")
+    parser.add_argument("--self-test", action="store_true", help="Run ISO 8601 boundary tests and exit")
     args = parser.parse_args()
+
+    if args.self_test:
+        run_iso_self_test()
+        return
 
     archive = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
     existing = json.loads(WEEKLY_PATH.read_text(encoding="utf-8")) if WEEKLY_PATH.exists() else []
-    by_id = {w["weekId"]: w for w in existing}
+    by_id = {w["weekId"]: ensure_iso_fields(w) for w in existing}
 
-    if args.week:
-        y_str, w_str = args.week.split("-W")
-        year, week = int(y_str), int(w_str)
-    else:
-        now_kst = datetime.datetime.now(KST).date()
-        # On Monday morning scheduled runs, summarize the just-completed Mon-Sun week
-        # instead of creating an empty report for the brand-new week.
-        target_date = now_kst - datetime.timedelta(days=1) if now_kst.weekday() == 0 else now_kst
-        iso = target_date.isocalendar()
-        year, week = iso.year, iso.week
-
-    target_id = f"{year}-W{week:02d}"
+    meta = resolve_iso_week_meta(week_str=args.week if args.week else None)
+    year, week = meta["year"], meta["week"]
+    target_id = meta["weekCode"]
     if target_id in by_id and by_id[target_id].get("curated"):
         print(f"Weekly Report {target_id} is curated; preserving existing report.")
     else:
         rep = generate_week_report(archive, year, week)
         by_id[target_id] = rep
-        print(f"Generated/updated bilingual Weekly Report {target_id} ({rep['periodLabel']}, {len(rep['themes'])} insights).")
+        print(f"Generated/updated bilingual Weekly Report {target_id} ({rep['periodStart']} ~ {rep['periodEnd']}, publishedAt={rep['publishedAt']}, {len(rep['themes'])} insights).")
 
-    ordered = sorted(by_id.values(), key=lambda w: w["weekId"], reverse=True)
+    ordered = [ensure_iso_fields(w) for w in sorted(by_id.values(), key=lambda w: w["weekId"], reverse=True)]
     WEEKLY_PATH.write_text(json.dumps(ordered, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

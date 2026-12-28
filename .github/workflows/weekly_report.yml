@@ -34,6 +34,9 @@ jobs:
       - name: Collect Latest RSS Articles (with KO/EN fields)
         run: python3 site/scripts/auto_update_archive.py
 
+      - name: Verify ISO 8601 Weekly Boundary Logic
+        run: python3 site/scripts/generate_weekly_report.py --self-test
+
       - name: Generate Bilingual Weekly Report
         env:
           INPUT_WEEK: ${{ github.event.inputs.week_id }}
