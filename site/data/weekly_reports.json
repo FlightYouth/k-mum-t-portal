@@ -13,7 +13,7 @@
     "toc": [
       {
         "num": "Insight 01",
-        "title": "국내 K-MUM-T 동향",
+        "title": "국내 한국형 MUM-T 동향",
         "summary": "\"AI·유무인 복합체계 운용 기반 마련\"… 국방부, '국방 5G 특화망' 공식 개통 (#435)"
       },
       {
@@ -29,7 +29,7 @@
     ],
     "themes": [
       {
-        "num": "INSIGHT 01 · 국내 K-MUM-T 동향",
+        "num": "INSIGHT 01 · 국내 한국형 MUM-T 동향",
         "title": "국내 유·무인 복합체계 주간 핵심 동향 (1건)",
         "datePill": "2026.12.23 · 1건",
         "points": [
@@ -37,7 +37,7 @@
         ],
         "links": [
           {
-            "label": "K-MUM-T · 3군 로드맵 →",
+            "label": "한국형 MUM-T 로드맵 · 공군 →",
             "tab": "domains",
             "sub": "air"
           },
@@ -53,7 +53,7 @@
         "photo": {
           "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
           "fallback": "./assets/hero_mumt_tridomain.jpg",
-          "alt": "K-MUM-T 국내 유·무인 복합체계 동향",
+          "alt": "한국형 MUM-T 국내 유·무인 복합체계 동향",
           "cap": "드론매거진 뉴스 · \"AI·유무인 복합체계 운용 기반 마련\"… 국방부, '국방 5G 특화망' 공식 개통 (#435)"
         }
       },
@@ -73,12 +73,12 @@
             "sub": "us"
           },
           {
-            "label": "K-MUM-T · 육군 로드맵 →",
+            "label": "한국형 MUM-T 로드맵 · 육군 →",
             "tab": "domains",
             "sub": "army"
           },
           {
-            "label": "K-MUM-T · 해군 로드맵 →",
+            "label": "한국형 MUM-T 로드맵 · 해군 →",
             "tab": "domains",
             "sub": "navy"
           },
@@ -114,7 +114,7 @@
         ],
         "links": [
           {
-            "label": "K-MUM-T · 해군 로드맵 →",
+            "label": "한국형 MUM-T 로드맵 · 해군 →",
             "tab": "domains",
             "sub": "navy"
           },
@@ -141,7 +141,7 @@
     "soWhat": [
       {
         "warn": false,
-        "title": "🎯 2026-52주차 K-MUM-T 전략 시사점 · 해외 CCA·동향, AI·LLM 자율, 무인수상정(USV)",
+        "title": "🎯 2026-52주차 한국형 MUM-T 전략 시사점 · 해외 CCA·동향, AI·LLM 자율, 무인수상정(USV)",
         "body": "이번 주 검증 아카이브 25건(국내 1건 · 해외 24건)은 <strong>해외 CCA·동향, AI·LLM 자율, 무인수상정(USV)</strong> 중심의 실전·실물화 가속 흐름을 보여줍니다."
       },
       {
@@ -369,7 +369,7 @@
         }
       },
       {
-        "num": "INSIGHT 02 · 국내 K-MUM-T & 인태 무인기 확장",
+        "num": "INSIGHT 02 · 국내 한국형 MUM-T & 인태 무인기 확장",
         "title": "KAI '카일럿(K-AILOT)' 4종 편대·KF-21 EJ 해부 & 대만 MQ-9B 인수",
         "datePill": "2026.12.10 · 2건",
         "points": [
@@ -378,7 +378,7 @@
         ],
         "links": [
           {
-            "label": "K-MUM-T · 공군 로드맵 →",
+            "label": "한국형 MUM-T · 공군 로드맵 →",
             "tab": "domains",
             "sub": "air"
           },
@@ -419,12 +419,12 @@
         ],
         "links": [
           {
-            "label": "K-MUM-T · 육군 로드맵 →",
+            "label": "한국형 MUM-T · 육군 로드맵 →",
             "tab": "domains",
             "sub": "army"
           },
           {
-            "label": "K-MUM-T · 해군 로드맵 →",
+            "label": "한국형 MUM-T · 해군 로드맵 →",
             "tab": "domains",
             "sub": "navy"
           },
@@ -451,12 +451,12 @@
     "soWhat": [
       {
         "warn": false,
-        "title": "🎯 K-MUM-T 전략 시사점 ① · 비스텔스(F-15EX) 포함 다기종 통제 호환성 확보",
+        "title": "🎯 한국형 MUM-T 전략 시사점 ① · 비스텔스(F-15EX) 포함 다기종 통제 호환성 확보",
         "body": "미 공군이 스텔스기(F-22)에 이어 <strong>F-15EX(#368)</strong>에서도 YFQ-44A 실사격 통제에 성공한 것은 향후 한국 공군의 <strong>KF-21뿐 아니라 F-15K·FA-50 계열까지 유·무인 통제 호환성</strong>을 확장할 필요성을 시사합니다."
       },
       {
         "warn": true,
-        "title": "⚠️ K-MUM-T 기술 시사점 ② · 무인기 단독이 아닌 '자율군수·C2·전자전' 동시 패키지화",
+        "title": "⚠️ 한국형 MUM-T 기술 시사점 ② · 무인기 단독이 아닌 '자율군수·C2·전자전' 동시 패키지화",
         "body": "미 육군의 6억 달러대 자율군수·발사차량(#362, #363)과 KAI의 <strong>KF-21 전자전임무기(EJ)+카일럿 4종 편대(#369)</strong>가 보여주듯, 향후 경쟁력은 개별 드론 성능보다 <strong>C2·전자전·군수까지 묶은 통합 운용 패키지</strong>에서 결정됩니다."
       }
     ],
@@ -652,7 +652,7 @@
     ],
     "themes": [
       {
-        "num": "INSIGHT 01 · 국내 K-MUM-T 실물화",
+        "num": "INSIGHT 01 · 국내 한국형 MUM-T 실물화",
         "title": "K-DEX 2026 총집결: K-루카스·국산 AI칩·우주-대드론 통합 패키지",
         "datePill": "2026.12.07 ~ 12.09 · 7건",
         "points": [
@@ -662,7 +662,7 @@
         ],
         "links": [
           {
-            "label": "K-MUM-T · 3군 로드맵 →",
+            "label": "한국형 MUM-T · 3군 로드맵 →",
             "tab": "domains",
             "sub": "air"
           },
@@ -809,12 +809,12 @@
     "soWhat": [
       {
         "warn": false,
-        "title": "🎯 K-MUM-T 전략 시사점 ① · High-Low &amp; 대드론 동시 가속",
+        "title": "🎯 한국형 MUM-T 전략 시사점 ① · High-Low &amp; 대드론 동시 가속",
         "body": "중국 076형 취역 임박(#354)과 저가 자폭드론 확산 속에서, K-DEX에 공개된 <strong>K-루카스(#318)·L-GaN HPM(#322)·50kW 레이저(#320)</strong>를 신속획득 트랙으로 조기 전력화하는 것이 비용교환비 역전의 핵심입니다."
       },
       {
         "warn": true,
-        "title": "⚠️ K-MUM-T 기술 시사점 ② · 1:N 조종사 HMI 선제 설계",
+        "title": "⚠️ 한국형 MUM-T 기술 시사점 ② · 1:N 조종사 HMI 선제 설계",
         "body": "미 공군의 3:1~8:1 데이터 과부하 경고(#307)는 기체 확보만으로 MUM-T가 완성되지 않음을 보여줍니다. <strong>삼성 카일럿 AI칩(#319) + 대한항공 AI 다영역 임무플랫폼(#321)</strong>을 결합한 고수준 자율 위임 UI가 관건입니다."
       }
     ],
@@ -1162,7 +1162,7 @@
     "soWhat": [
       {
         "warn": false,
-        "title": "🎯 K-MUM-T 시사점 · CCA 실무장 통합·내부무장창 검증 가속",
+        "title": "🎯 한국형 MUM-T 시사점 · CCA 실무장 통합·내부무장창 검증 가속",
         "body": "미·호주 CCA가 공대공(AMRAAM)·공대지(SDB) 실사격 단계에 진입함에 따라, 한국형 LOWUS 역시 비행실증 직후 국산 공대공·정밀유도무장 통합 시험 로드맵을 병행해야 합니다."
       }
     ],
@@ -1394,7 +1394,7 @@
         ],
         "links": [
           {
-            "label": "K-MUM-T · 해군 로드맵 →",
+            "label": "한국형 MUM-T · 해군 로드맵 →",
             "tab": "domains",
             "sub": "navy"
           },
@@ -1429,7 +1429,7 @@
     "soWhat": [
       {
         "warn": false,
-        "title": "🎯 K-MUM-T 시사점 · 국산 추진기관 자립 &amp; 함상 운용 조기 실증",
+        "title": "🎯 한국형 MUM-T 시사점 · 국산 추진기관 자립 &amp; 함상 운용 조기 실증",
         "body": "튀르키예의 TF6000 자체 엔진 통합과 실전 배치 속도는 국산 5,500lbf급 엔진 자립 및 마라도함 기반 함상 무인기 운용 실증의 시급성을 보여줍니다."
       }
     ],

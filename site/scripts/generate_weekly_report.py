@@ -21,7 +21,7 @@ DEFAULT_PHOTOS = {
     "domestic": {
         "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
         "fallback": "./assets/hero_mumt_tridomain.jpg",
-        "alt": "K-MUM-T 국내 유·무인 복합체계 동향",
+        "alt": "한국형 MUM-T 국내 유·무인 복합체계 동향",
         "alt_en": "K-MUM-T Domestic Manned-Unmanned Teaming Systems",
     },
     "air": {
@@ -186,13 +186,13 @@ def pick_links(items: list, lang: str = "ko") -> list:
             links.append({"label": label_en if lang == "en" else label_ko, "tab": tab, "sub": sub})
 
     if "국내동향" in topics or "KF-21" in tags:
-        add("K-MUM-T · 3군 로드맵 →", "K-MUM-T · Tri-Domain Roadmap →", "domains", "air")
+        add("한국형 MUM-T 로드맵 · 공군 →", "K-MUM-T · Tri-Domain Roadmap →", "domains", "air")
     if "공군" in domains:
         add("해외 동향 · 미국 →", "Global Trends · United States →", "global", "us")
     if "육군" in domains:
-        add("K-MUM-T · 육군 로드맵 →", "K-MUM-T · Army Roadmap →", "domains", "army")
+        add("한국형 MUM-T 로드맵 · 육군 →", "K-MUM-T · Army Roadmap →", "domains", "army")
     if "해군" in domains:
-        add("K-MUM-T · 해군 로드맵 →", "K-MUM-T · Navy Roadmap →", "domains", "navy")
+        add("한국형 MUM-T 로드맵 · 해군 →", "K-MUM-T · Navy Roadmap →", "domains", "navy")
     if "AI·LLM 자율" in tags:
         add("핵심 기술 · AI 자율 →", "Core Tech · AI Autonomy →", "tech", "ai")
     if "북한위협·대드론" in tags:
@@ -281,7 +281,7 @@ def generate_week_report(archive: list, year: int, week: int) -> dict:
 
     groups = []
     if domestic:
-        groups.append(("국내 K-MUM-T 동향", "Domestic K-MUM-T Trends", f"국내 유·무인 복합체계 주간 핵심 동향 ({len(domestic)}건)", f"Domestic K-MUM-T Weekly Developments ({len(domestic)} items)", domestic, "domestic"))
+        groups.append(("국내 한국형 MUM-T 동향", "Domestic K-MUM-T Trends", f"국내 유·무인 복합체계 주간 핵심 동향 ({len(domestic)}건)", f"Domestic K-MUM-T Weekly Developments ({len(domestic)} items)", domestic, "domestic"))
     if air_us:
         groups.append(("해외 공중 CCA · 전력 동향", "Global Air CCA & Force Trends", f"글로벌 CCA·무인전투기 실증 및 작전 운용 ({len(air_us)}건)", f"Global CCA & Uncrewed Combat Aircraft Operations ({len(air_us)} items)", air_us, "air"))
     if other_dom:
@@ -314,7 +314,7 @@ def generate_week_report(archive: list, year: int, week: int) -> dict:
     so_what_ko = [
         {
             "warn": False,
-            "title": f"🎯 {year}-{week:02d}주차 K-MUM-T 전략 시사점 · {tag_ko}",
+            "title": f"🎯 {year}-{week:02d}주차 한국형 MUM-T 전략 시사점 · {tag_ko}",
             "body": f"이번 주 검증 아카이브 {len(week_items)}건(국내 {len(domestic)}건 · 해외 {len(week_items) - len(domestic)}건)은 <strong>{tag_ko}</strong> 중심의 실전·실물화 가속 흐름을 보여줍니다.",
         },
         {
