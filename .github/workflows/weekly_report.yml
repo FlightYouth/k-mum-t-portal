@@ -2,18 +2,22 @@ name: K-MUM-T Weekly Report Auto-Generator
 
 on:
   schedule:
-    # 매주 월요일 UTC 00:15 (한국시간 매주 월요일 오전 09:15) 자동 실행
-    - cron: '15 0 * * 1'
+    # 매주 일요일 UTC 23:37 (한국시간 매주 월요일 오전 08:37) 자동 실행 — UTC 00:00 혼잡 회피
+    - cron: '37 23 * * 0'
   # 필요 시 GitHub Actions 탭에서 수동 실행 가능
   workflow_dispatch:
     inputs:
       week_id:
-        description: 'Optional ISO week (e.g., 2026-W52); leave empty for current KST week'
+        description: 'Optional ISO week (e.g., 2026-W52); leave empty for completed previous KST week on Mondays'
         required: false
         default: ''
 
 permissions:
   contents: write
+
+concurrency:
+  group: kmumt-main-data
+  cancel-in-progress: false
 
 jobs:
   generate-weekly-report:
@@ -45,6 +49,9 @@ jobs:
 
       - name: Rebuild Site Snapshot and Offline Bundle
         run: python3 site/scripts/build_snapshot.py
+
+      - name: Verify Generated JS Syntax
+        run: node --check site/data/archive_bundle.js && node --check site/data/i18n_en.js
 
       - name: Commit and Push Weekly Report
         run: |

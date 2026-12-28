@@ -26,8 +26,8 @@ description: K-MUM-T Portal 프로젝트 필수 운영·개발 규칙 (저장소
     - `validate_archive.py`: 스키마·ID 연속성·중복·허용 값·금지어 무결성 검증
     - `build_snapshot.py`: `site_snapshot.json`, `archive_bundle.js`, `master_archive.csv` 재생성
 - `.github/workflows/` — GitHub Actions 자동화 워크플로
-  - `quarterly_update.yml`: 매일 UTC 00:00 (KST 09:00) 일간 RSS 자동 수집·검증·스냅샷 빌드·푸시
-  - `weekly_report.yml`: 매주 월요일 UTC 00:15 (KST 09:15) 주간 KO/EN 리포트 생성·검증·스냅샷 빌드·푸시
+  - `quarterly_update.yml`: 매일 UTC 23:23 (KST 08:23) 일간 RSS 자동 수집·검증·스냅샷 빌드·푸시
+  - `weekly_report.yml`: 매주 일요일 UTC 23:37 (월요일 KST 08:37) 주간 KO/EN 리포트 생성·검증·스냅샷 빌드·푸시
   - `monthly_update.yml`: 매월 1일 UTC 00:00 아카이브 검증 및 스냅샷·번들 재생성·푸시
 
 ## 2. 금지 표현 및 심볼
