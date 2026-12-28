@@ -38,29 +38,30 @@ description: K-MUM-T Portal 프로젝트 필수 운영·개발 규칙 (저장소
 
 ## 3. UI / 디자인 원칙
 
-- **USAF Command 3-Tone 다크 베이스 (PC 고정)**: PC 화면(`>= 900px`)에서는 `body.dark-mode`를 기본 고정하고 `#themeToggleBtn`을 숨깁니다.
-- **다크/라이트 전환은 모바일 전용**: 테마 전환 버튼(`#themeToggleBtn`) 및 저장 키(`kmumt_mobile_theme`) 동작은 모바일 뷰포트(`max-width: 899px`) 전용으로 유지합니다.
+- **밝은 중립 고대비 라이트 베이스 (PC 기본)**: PC 화면(`>= 900px`)에서는 밝은 중립 배경(`#F8FAFC`)과 짙은 본문 텍스트(`#0F172A`), 절제된 포인트 컬러(`#1D4ED8`/`#1E3A8A`) 기반의 라이트 모드를 기본 고정하고 `#themeToggleBtn`을 숨깁니다.
+- **다크/라이트 전환은 모바일 전용**: 테마 전환 버튼(`#themeToggleBtn`) 및 저장 키(`kmumt_mobile_theme_v2`) 동작은 모바일 뷰포트(`max-width: 899px`) 전용으로 유지합니다.
+- **개방형 레이아웃 (외곽 박스 라인 제거)**: 페이지나 주요 섹션을 감싸는 무거운 외곽 테두리·프레임 박스를 두지 않고, 여백과 얇은 구분선(`1px solid var(--hair)`)으로 구분합니다. 내부 소카드·버튼만 가벼운 경계선을 유지합니다.
+- **상단 전역 영역 필터 바 미사용**: 상단 주메뉴 아래 전체/공군/육군/해군/합동 필터 바(`.control-bar` / `#globalDomainPills`)를 두지 않고 주메뉴에서 바로 본문이 시작되도록 유지합니다.
 - **전문가 모드 단일화**: `state.depth = "expert"` 단일 모드를 유지하며, 입문/전문가 전환 UI를 재도입하지 않습니다.
 - **K 브랜드 배지 미사용**: 상단 `.brand` 영역에 K 배지 아이콘을 추가하지 않고 텍스트 타이틀(`K-MUM-T`)만 유지합니다.
 
 ## 4. 명칭 기준
 
 - **카테고리 2번 명칭 고정**: `data-tab="domains"` 탭과 관련 링크·매뉴얼·위클리 리포트에서 카테고리 2번은 반드시 **`2. K-MUM-T 로드맵`**으로 표기합니다.
-- **`'현주소'` 표기 금지**: 네비게이션, 홈 퀵카드, 매뉴얼, 위클리 리포트 연계 링크, `i18n_en.js` 등 전반에서 카테고리 2번 또는 로드맵 명칭으로 `'현주소'`를 사용하지 않습니다.
+- **`'현주소'` 표기 금지**: 네비게이션, 홈 퀵카드, 매뉴얼, 위클리 리포트 연계 링크 등 전반에서 카테고리 2번 또는 로드맵 명칭으로 `'현주소'`를 사용하지 않습니다.
 
 ## 5. 홈 화면 및 7번 아카이브 구조
 
 - **홈 화면(`#panel-home`) 필수 유지 요소**:
-  - **1줄 접힘형 Weekly Report 배너** (`#homeWeeklyStrip`)
+  - **기본 펼침형 Weekly Report 영역** (`#homeWeeklyStrip`, 초기 `state.weeklyReportOpen = true`, 필요 시 접기/펼치기 가능)
   - **인터랙티브 지식지도** (`#kmapSvg` 및 모바일용 `#kmapMobile`)
 - **탭 7(`#panel-archive`) 하위 탭 순서 고정**:
   - 반드시 **`위클리 아카이브` > `전체 검증 DB` > `온톨로지 관계망`** (`data-arch-sub`: `weekly` → `db` → `onto`) 순서를 유지합니다.
 
-## 6. 이중언어(KO/EN) 및 캐시 전략
+## 6. 언어 정책 및 캐시 전략
 
-- **KO/EN 동시 생성**: 신규 아카이브 항목과 위클리 리포트는 반드시 한국어·영문을 동시에 작성합니다.
-  - `site/data/master_archive.json` 항목: `title_en`, `summary_en`, `summary_easy_en`, `summary_easy_detail_en` 필수 포함
-  - `site/data/weekly_reports.json` 주차 객체: 최상위 `en` 객체(`bannerTitle`, `periodLabel`, `toc`, `themes`, `soWhat`) 필수 포함
+- **UI 한국어 단일 모드**: 포털 화면(`site/index.html`, `site/manual.html`)은 한/영 전환 UI 및 영문 분기 없이 한국어 단일 모드로 유지합니다.
+- **데이터 파이프라인 KO/EN 호환성 유지**: 자동 수집·리포트 스크립트가 생성하는 `master_archive.json`·`weekly_reports.json`의 기존 영문 필드(`title_en`, `summary_en`, `summary_easy_en`, `summary_easy_detail_en`, 최상위 `en` 객체)와 `site/data/i18n_en.js`는 데이터 호환성을 위해 유지합니다.
 - **JSON `fetch` 캐시 무력화 유지**: `site/index.html`의 `loadData()` 등 JSON 데이터(`master_archive.json`, `site_snapshot.json`, `weekly_reports.json`)를 불러오는 `fetch` 호출에는 반드시 **`cache: "no-store"`** 옵션과 **`?v=` 캐시 버스팅 쿼리**를 유지합니다.
 
 ## 7. 수정 후 필수 검증

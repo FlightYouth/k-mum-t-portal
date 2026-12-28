@@ -10,28 +10,28 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #FFFFFF;
-  --surface: #F8FAFC;
-  --surface-alt: #F1F4F9;
-  --navy: #111827;
-  --ink: #111827;
-  --ink2: #374151;
-  --mute: #4B5563;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --navy: #0F172A;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
   --hair: #E2E8F0;
   --hair-strong: #CBD5E1;
-  --accent: #3730A3;
-  --accent-soft: #EEF2FF;
-  --accent-text: #312E81;
-  --teal: #0E7490;
-  --teal-soft: #ECFEFF;
-  --teal-text: #155E75;
+  --accent: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --accent-text: #1E3A8A;
+  --teal: #0F766E;
+  --teal-soft: #F0FDFA;
+  --teal-text: #115E59;
   --amber: #B45309;
   --amber-soft: #FFFBEB;
   --radius: 10px;
-  --indigo: #3730A3;
-  --indigo-bg: #EEF2FF;
+  --indigo: #1E3A8A;
+  --indigo-bg: #EFF6FF;
   --border: #E2E8F0;
-  --muted: #4B5563;
+  --muted: #475569;
 }
 
 * { box-sizing: border-box; }
@@ -4455,6 +4455,535 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       background: #00308F !important; border-color: #3B82F6 !important; border-radius: 2px !important;
     }
 
+    /* =====================================================================
+       Open Editorial High-Contrast Light Theme (v5.0)
+       - Bright neutral canvas (#F8FAFC) + dark crisp ink (#0F172A)
+       - Restrained royal-blue accent (#1D4ED8 / #1E3A8A)
+       - Frameless open sections separated by whitespace & hairline dividers
+       ===================================================================== */
+    body:not(.dark-mode) {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --surface2: #F1F5F9;
+      --navy: #0F172A;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --ink3: #475569;
+      --mute: #475569;
+      --muted: #475569;
+      --hair: #E2E8F0;
+      --border: #E2E8F0;
+      --hair-strong: #CBD5E1;
+      --accent: #1D4ED8;
+      --indigo: #1E3A8A;
+      --accent-soft: #EFF6FF;
+      --indigo-bg: #EFF6FF;
+      --accent-text: #1E3A8A;
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-text: #115E59;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      background: #F8FAFC;
+      color: #0F172A;
+    }
+
+    /* Clean Light Sticky Topbar */
+    body:not(.dark-mode) .topbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #0F172A;
+      border-bottom: 1px solid #E2E8F0;
+      box-shadow: none;
+    }
+    body:not(.dark-mode) .brand {
+      color: #0F172A;
+    }
+    body:not(.dark-mode) .brand-title {
+      color: #0F172A;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+    body:not(.dark-mode) .brand-sub {
+      color: #475569;
+    }
+    body:not(.dark-mode) .nav-tab {
+      color: #334155;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    body:not(.dark-mode) .nav-tab:hover {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+    body:not(.dark-mode) .nav-tab.active {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-weight: 800;
+      border-color: #BFDBFE;
+    }
+    body:not(.dark-mode) .manual-btn,
+    body:not(.dark-mode) .theme-toggle-btn,
+    body:not(.dark-mode) .mobile-menu-btn {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #1E293B;
+      border-radius: 6px;
+    }
+    body:not(.dark-mode) .manual-btn:hover,
+    body:not(.dark-mode) .theme-toggle-btn:hover,
+    body:not(.dark-mode) .mobile-menu-btn:hover {
+      background: #EFF6FF;
+      border-color: #1D4ED8;
+      color: #1D4ED8;
+    }
+    @media (max-width: 768px) {
+      body:not(.dark-mode) .nav-tabs {
+        background: #FFFFFF;
+        border-bottom: 1px solid #E2E8F0;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    /* Direct, spacious workspace right below topbar */
+    .workspace {
+      padding: 20px 28px 64px;
+    }
+    @media (max-width: 768px) {
+      .workspace {
+        padding: 14px 16px 48px;
+      }
+    }
+
+    /* Compact, borderless Hero so expanded Weekly Report starts immediately */
+    .home-hero.usaf-hero {
+      border: none !important;
+      border-radius: 10px !important;
+      margin-bottom: 12px;
+      box-shadow: none !important;
+    }
+    .usaf-hero-content {
+      padding: 30px 30px 22px;
+    }
+    .home-hero.usaf-hero h1 {
+      font-size: clamp(24px, 2.8vw, 31px);
+    }
+    @media (max-width: 899px) {
+      .usaf-hero-content {
+        padding: 22px 18px 18px;
+      }
+      .home-hero.usaf-hero h1 {
+        font-size: 22px;
+      }
+    }
+
+    /* Frameless Open Weekly Report on Home (expanded by default) */
+    .home-weekly-strip.wr-accordion {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hair);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 20px 0 32px;
+      margin: 0;
+    }
+    .wr-simple-bar {
+      background: transparent;
+      padding: 10px 0 14px;
+      border-bottom: 1px solid var(--hair);
+    }
+    .wr-simple-bar:hover {
+      background: rgba(29, 78, 216, 0.03);
+    }
+    .wr-simple-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      flex-wrap: wrap;
+    }
+    .wr-simple-period {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      margin-left: 4px;
+    }
+    .wr-dot {
+      background: #1D4ED8;
+    }
+    .wr-acc-toggle-pill {
+      background: #FFFFFF;
+      color: #1E3A8A;
+      border: 1px solid #CBD5E1;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .wr-acc-body {
+      background: transparent;
+      border-top: none;
+      padding: 20px 0 0;
+    }
+    .wr-toc-box {
+      background: #FFFFFF;
+      border: none;
+      border-left: 3px solid #1D4ED8;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      box-shadow: none;
+      margin-bottom: 24px;
+    }
+    .wr-toc-title {
+      color: #1E3A8A;
+      font-size: 14px;
+    }
+    .wr-toc-item {
+      background: #F8FAFC;
+      border: 1px solid transparent;
+    }
+    button.wr-toc-item:hover {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+    }
+    .wr-toc-num {
+      background: #1D4ED8;
+    }
+    .wr-toc-text {
+      font-size: 14px;
+      line-height: 1.58;
+      color: #334155;
+    }
+    .wr-theme-card {
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--hair);
+      border-radius: 0;
+      padding: 24px 0 22px;
+      margin-bottom: 0;
+      box-shadow: none;
+    }
+    .wr-theme-head {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 14px;
+    }
+    .wr-theme-num {
+      color: #1D4ED8;
+      font-size: 12px;
+    }
+    .wr-theme-head h4 {
+      font-size: 19px;
+      color: #0F172A;
+      line-height: 1.38;
+    }
+    .wr-theme-date-pill {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      color: #475569;
+    }
+    .wr-theme-points {
+      font-size: 14.8px;
+      line-height: 1.75;
+      color: #1E293B;
+    }
+    .wr-theme-points li {
+      margin-bottom: 11px;
+    }
+    .wr-theme-points strong {
+      color: #0F172A;
+    }
+    .wr-link-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .wr-cat-chip {
+      background: #EFF6FF;
+      color: #1E3A8A;
+      border-color: #BFDBFE;
+    }
+    .wr-cat-chip:hover {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+    }
+    .wr-cite-chip {
+      background: #F1F5F9;
+      color: #1E293B;
+      border-color: #CBD5E1;
+    }
+    .wr-cite-chip:hover {
+      background: #1E3A8A;
+      border-color: #1E3A8A;
+      color: #FFFFFF;
+    }
+    .wr-sowhat-card {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .wr-sowhat-card.warn {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+    .wr-sowhat-card h4 {
+      color: #0F172A;
+    }
+    .wr-sowhat-card p {
+      color: #1E293B;
+      font-size: 14px;
+      line-height: 1.68;
+    }
+    .wr-src-table-wrap {
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--hair);
+      border-radius: 0;
+      padding: 24px 0 0;
+      box-shadow: none;
+    }
+    table.wr-src-tbl {
+      background: #FFFFFF;
+      border-top: 1px solid #CBD5E1;
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+    }
+    table.wr-src-tbl th {
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid #CBD5E1;
+      font-size: 12.2px;
+    }
+    table.wr-src-tbl td {
+      padding: 10px 12px;
+      color: #0F172A;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    table.wr-src-tbl tr.wr-src-row:hover {
+      background: #EFF6FF;
+    }
+    .wr-backfill-note {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      color: #334155;
+    }
+
+    /* Frameless Open Major Sections (Home & Tabs 1–7) */
+    body:not(.dark-mode) .sec-head {
+      border-top: none;
+      border-bottom: 1px solid var(--hair);
+      padding: 4px 0 14px;
+      margin-bottom: 20px;
+    }
+    body:not(.dark-mode) .kmap-wrap {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hair);
+      border-radius: 0;
+      padding: 28px 0 30px;
+      margin: 0;
+      box-shadow: none;
+    }
+    body:not(.dark-mode) .hub-expert-only {
+      padding: 28px 0 30px;
+      border-bottom: 1px solid var(--hair);
+    }
+    body:not(.dark-mode) .home-qnav-wrap {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 28px 0 0;
+      margin: 0;
+      box-shadow: none;
+    }
+    body:not(.dark-mode) .diagram-box,
+    body:not(.dark-mode) .bottom-video-shelf,
+    body:not(.dark-mode) .svc-block,
+    body:not(.dark-mode) .peer-workspace,
+    body:not(.dark-mode) .tech-detail-panel,
+    body:not(.dark-mode) .tech-card-box,
+    body:not(.dark-mode) .tech-rm-matrix,
+    body:not(.dark-mode) .pol-detail-box,
+    body:not(.dark-mode) .pol-threat-box,
+    body:not(.dark-mode) .glb-map-box,
+    body:not(.dark-mode) .glb-cmp-wrap,
+    body:not(.dark-mode) .onto-box,
+    body:not(.dark-mode) .wa-intro {
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--hair);
+      border-radius: 0;
+      padding: 22px 0;
+      box-shadow: none;
+    }
+    body:not(.dark-mode) .svc-block.air { border-top: 2px solid #1D4ED8; }
+    body:not(.dark-mode) .svc-block.army { border-top: 2px solid #0F766E; }
+    body:not(.dark-mode) .svc-block.navy { border-top: 2px solid #B45309; }
+    body:not(.dark-mode) .svc-block.joint { border-top: 2px solid #0F172A; }
+    body:not(.dark-mode) .pcat-toolbar {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hair);
+      border-radius: 0;
+      padding: 10px 0 18px;
+      box-shadow: none;
+    }
+    body:not(.dark-mode) .wa-week-card {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hair);
+      border-radius: 0;
+      box-shadow: none;
+    }
+    body:not(.dark-mode) .wa-week-card.latest {
+      border-left: 3px solid #1D4ED8;
+      padding-left: 14px;
+    }
+    body:not(.dark-mode) .wa-inline-detail {
+      background: transparent;
+      padding: 16px 0 18px;
+      border-top-color: var(--hair);
+    }
+    body:not(.dark-mode) .arch-subtabs {
+      border-bottom: 1px solid var(--hair);
+    }
+    body:not(.dark-mode) .arch-subtab {
+      background: #FFFFFF;
+      color: #334155;
+      border-color: #CBD5E1;
+    }
+    body:not(.dark-mode) .arch-subtab:hover:not(.active) {
+      border-color: #1D4ED8;
+      color: #1D4ED8;
+    }
+    body:not(.dark-mode) .arch-subtab.active {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+
+    /* Clean lightweight inner cards & controls */
+    body:not(.dark-mode) .expert-entry-card,
+    body:not(.dark-mode) .home-qcard,
+    body:not(.dark-mode) .ref-card,
+    body:not(.dark-mode) .pcat-card,
+    body:not(.dark-mode) .onto-kpi-card,
+    body:not(.dark-mode) .onto-pane,
+    body:not(.dark-mode) .evo-card,
+    body:not(.dark-mode) .rm-node,
+    body:not(.dark-mode) .gloss-item,
+    body:not(.dark-mode) .video-card,
+    body:not(.dark-mode) .acc-item,
+    body:not(.dark-mode) .acc-trigger {
+      background: #FFFFFF;
+      border-color: #E2E8F0;
+      box-shadow: none;
+    }
+    body:not(.dark-mode) .expert-entry-card:hover,
+    body:not(.dark-mode) .home-qcard:hover,
+    body:not(.dark-mode) .ref-card:hover,
+    body:not(.dark-mode) .pcat-card:hover {
+      border-color: #93C5FD;
+    }
+
+    /* Keep Ontology Canvas dark for maximum node label contrast */
+    body:not(.dark-mode) .onto-canvas-pane {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 10px;
+    }
+
+    /* Light styling for Manual Overlay */
+    body:not(.dark-mode) .manual-overlay .deck-wrap {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+    }
+    body:not(.dark-mode) .manual-overlay .mo-head,
+    body:not(.dark-mode) .manual-overlay .mo-foot {
+      background: #F8FAFC;
+      color: #0F172A;
+      border-color: #E2E8F0;
+    }
+    body:not(.dark-mode) .manual-overlay .slide:not(.cover) {
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+    body:not(.dark-mode) .manual-overlay .slide:not(.cover) .card {
+      background: #F8FAFC;
+      border-color: #E2E8F0;
+      color: #0F172A;
+    }
+    body:not(.dark-mode) .manual-overlay .demo-bar {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+    }
+
+    /* Dark-mode mobile toggle overrides for newly added .wr-simple-period */
+    body.dark-mode .home-weekly-strip.wr-accordion {
+      border-top: none !important;
+      border-left: none !important;
+      border-right: none !important;
+      border-bottom: 1px solid #253654 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      padding: 18px 0 28px !important;
+      box-shadow: none !important;
+    }
+    body.dark-mode .wr-simple-bar {
+      background: transparent !important;
+      border-bottom: 1px solid #253654 !important;
+      padding: 10px 0 14px !important;
+    }
+    body.dark-mode .wr-simple-period {
+      color: #94A3B8 !important;
+    }
+    body.dark-mode .wr-acc-body {
+      background: transparent !important;
+      border-top: none !important;
+      padding: 18px 0 0 !important;
+    }
+    body.dark-mode .wr-theme-card {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1px solid #253654 !important;
+      border-radius: 0 !important;
+      padding: 22px 0 !important;
+    }
+    body.dark-mode .wr-src-table-wrap {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1px solid #253654 !important;
+      border-radius: 0 !important;
+      padding: 22px 0 0 !important;
+    }
+    body.dark-mode .kmap-wrap {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #253654 !important;
+      border-radius: 0 !important;
+      padding: 24px 0 !important;
+    }
+    body.dark-mode .home-qnav-wrap {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 24px 0 0 !important;
+    }
+    body.dark-mode .wr-toc-box {
+      border: none !important;
+      border-left: 3px solid #3B82F6 !important;
+      border-radius: 0 8px 8px 0 !important;
+    }
   </style>
 </head>
 <body>
@@ -4480,7 +5009,6 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     </nav>
 
     <div class="nav-actions">
-      <button type="button" class="manual-btn lang-toggle-btn" id="langToggleBtn" title="한국어 / English 전환" style="min-width:44px;justify-content:center;">EN</button>
       <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="다크모드 / 라이트모드 전환">🌙 다크</button>
       <a class="manual-btn" href="./manual.html" target="_blank" rel="noopener noreferrer" title="웹사이트 발표용 매뉴얼 슬라이드 열기">
         <span>매뉴얼</span>
@@ -4489,18 +5017,6 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     </div>
   </div>
 </header>
-
-<div class="control-bar">
-  <div class="control-inner">
-    <div class="domain-pills" id="globalDomainPills" role="group" aria-label="전장 영역 필터">
-      <button class="pill-btn active" data-domain="전체" type="button">전체 217</button>
-      <button class="pill-btn" data-domain="공군" type="button">공군 118</button>
-      <button class="pill-btn" data-domain="육군" type="button">육군 65</button>
-      <button class="pill-btn" data-domain="해군" type="button">해군 37</button>
-      <button class="pill-btn" data-domain="합동" type="button">합동 103</button>
-    </div>
-  </div>
-</div>
 
 <div class="workspace">
   <main class="main-col">
@@ -5944,16 +6460,15 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
 <!-- Local file:// fallback bundle (GitHub Pages loads ./data/master_archive.json via fetch first) -->
 <script src="./data/archive_bundle.js"></script>
-<script src="./data/i18n_en.js"></script>
 <script>
 (function() {
   const HUB_SCHEMA = [
-    { id: "개념·입문", label: "MUM-T 개념", x: 580, y: 102, color: "#0E7490", tags: ["MUM-T 개념", "LOI·자율등급", "인간-기계 협업(HMI)"] },
-    { id: "공군·공중", label: "공군·공중", x: 840, y: 185, color: "#3730A3", tags: ["KF-21", "LOWUS·무인편대기", "AAP·다목적무인기", "공중전·SEAD"] },
-    { id: "육군·지상", label: "육군·지상", x: 840, y: 345, color: "#0E7490", tags: ["아미타이거", "UGV·무인차량", "군용로봇", "회전익·ALE"] },
+    { id: "개념·입문", label: "MUM-T 개념", x: 580, y: 102, color: "#0F766E", tags: ["MUM-T 개념", "LOI·자율등급", "인간-기계 협업(HMI)"] },
+    { id: "공군·공중", label: "공군·공중", x: 840, y: 185, color: "#1D4ED8", tags: ["KF-21", "LOWUS·무인편대기", "AAP·다목적무인기", "공중전·SEAD"] },
+    { id: "육군·지상", label: "육군·지상", x: 840, y: 345, color: "#0F766E", tags: ["아미타이거", "UGV·무인차량", "군용로봇", "회전익·ALE"] },
     { id: "해군·해상", label: "해군·해상", x: 580, y: 422, color: "#B45309", tags: ["Navy Sea GHOST", "무인수상정(USV)", "무인잠수정(UUV)", "전력지휘함·상륙"] },
-    { id: "핵심 기술", label: "AI·통신·감항", x: 320, y: 345, color: "#3730A3", tags: ["AI·LLM 자율", "전술통신·Link-K", "위성·5G/LEO", "사이버보안·항재밍", "감항인증·M&S"] },
-    { id: "정책·해외", label: "정책·안보·해외", x: 320, y: 185, color: "#111827", tags: ["국방예산·RFP", "국방AI법·조직", "북한위협·대드론", "해외 CCA·동향"] }
+    { id: "핵심 기술", label: "AI·통신·감항", x: 320, y: 345, color: "#1E3A8A", tags: ["AI·LLM 자율", "전술통신·Link-K", "위성·5G/LEO", "사이버보안·항재밍", "감항인증·M&S"] },
+    { id: "정책·해외", label: "정책·안보·해외", x: 320, y: 185, color: "#0F172A", tags: ["국방예산·RFP", "국방AI법·조직", "북한위협·대드론", "해외 CCA·동향"] }
   ];
 
   const state = {
@@ -5961,16 +6476,15 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     snapshot: null,
     tab: "home",
     depth: "expert",
-    lang: (new URLSearchParams(location.search).get("lang") === "en" ? "en" : (localStorage.getItem("kmumt_lang") || "ko")),
     domain: "전체",
     category: "전체",
     pillar: "전체",
     tag: "",
     onlyWeekly: false,
     onlyBackfill: false,
-    weeklyReportOpen: false,
+    weeklyReportOpen: true,
     archiveSubTab: "weekly",
-    activeReportWeek: "2026-W51",
+    activeReportWeek: "2026-W52",
     onlyNewMonth: false,
     search: "",
     listMode: false,
@@ -6023,94 +6537,6 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
-
-  function trText(str) {
-    if (state.lang !== "en") return str;
-    const s = String(str || "");
-    const dict = window.__KMUMT_I18N_EN__ || {};
-    if (dict[s]) return dict[s];
-    let m;
-    if ((m = s.match(/^7\. 아카이브 \((\d+)\)$/))) return `7. Archive (${m[1]})`;
-    if ((m = s.match(/^(전체|공군|육군|해군|합동) (\d+)$/))) return `${dict[m[1]] || m[1]} ${m[2]}`;
-    if ((m = s.match(/^📚 전체 검증 DB \((\d+)건\)$/))) return `📚 Verified DB (${m[1]})`;
-    if ((m = s.match(/^이번 주 작성 \((\d+)\)$/))) return `This Week (${m[1]})`;
-    if ((m = s.match(/^이번 주 보강 \(\+(\d+)\)$/))) return `Backfill (+${m[1]})`;
-    if ((m = s.match(/^(.+?) · (\d+)건$/))) return `${m[1]} · ${m[2]} items`;
-    if ((m = s.match(/^총 (\d+)건$/))) return `${m[1]} items`;
-    return s;
-  }
-
-  function getWeeklyView(rep) {
-    if (!rep) return rep;
-    if (state.lang === "en" && rep.en) {
-      return { ...rep, ...rep.en };
-    }
-    return rep;
-  }
-
-  function getItemTitle(item) {
-    if (state.lang === "en") return item.title_en || item.title || "";
-    return item.title || "";
-  }
-
-  function getItemSummary(item) {
-    if (state.lang === "en") {
-      return item.summary_easy_en || item.summary_en || item.title_en || item.title || "";
-    }
-    return item.summary_easy || item.summary || "";
-  }
-
-  function getItemDetail(item) {
-    if (state.lang === "en") {
-      return item.summary_easy_detail_en || item.summary_en || item.summary_easy_en || item.title_en || item.title || "";
-    }
-    return item.summary_easy_detail || item.summary || "";
-  }
-
-  let _applyingI18n = false;
-  function applyDomLanguage(rootEl) {
-    const root = rootEl || document.body;
-    if (!root || _applyingI18n) return;
-    _applyingI18n = true;
-    try {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-      const nodes = [];
-      let n;
-      while ((n = walker.nextNode())) {
-        const p = n.parentElement;
-        if (!p) continue;
-        const tag = p.tagName;
-        if (tag === "SCRIPT" || tag === "STYLE" || tag === "CODE" || tag === "PRE") continue;
-        if (!n.nodeValue || !n.nodeValue.trim()) continue;
-        nodes.push(n);
-      }
-      for (const node of nodes) {
-        if (node._koVal === undefined) {
-          node._koVal = node.nodeValue;
-        }
-        if (state.lang === "en") {
-          const orig = node._koVal;
-          const lead = orig.match(/^\s*/)[0];
-          const trail = orig.match(/\s*$/)[0];
-          const core = orig.trim().replace(/\s+/g, " ");
-          const translated = trText(core);
-          if (translated !== core) {
-            node.nodeValue = lead + translated + trail;
-          }
-        } else {
-          node.nodeValue = node._koVal;
-        }
-      }
-      root.querySelectorAll("input[placeholder]").forEach(inp => {
-        if (inp._koPh === undefined) inp._koPh = inp.getAttribute("placeholder") || "";
-        inp.setAttribute("placeholder", state.lang === "en" ? trText(inp._koPh) : inp._koPh);
-      });
-    } finally {
-      _applyingI18n = false;
-    }
-  }
-
-
 
   let WEEKLY_REPORTS = [
   {
@@ -7577,17 +8003,16 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         최신 주차부터 지난 주차까지의 <strong>Weekly Report 핵심 요약</strong>을 아래로 스크롤하며 한눈에 읽을 수 있습니다. 관심 있는 주차의 <strong>[세부 Insight 펼치기 ▼]</strong>를 누르면 바로 하단에 상세 본문·사진·영상·연계 카테고리가 펼쳐집니다.
       </div>
       <div class="wa-timeline">
-        ${WEEKLY_REPORTS.map((rawRep, idx) => {
-          const rep = getWeeklyView(rawRep);
+        ${WEEKLY_REPORTS.map((rep, idx) => {
           const cnt = (state.archive || []).filter(x => x.date && x.date >= rep.startIso && x.date <= rep.endIso).length;
           return `
             <article class="wa-week-card ${idx === 0 ? "latest" : ""}" data-wa-week="${escapeHtml(rep.weekId)}">
               <div class="wa-week-summary">
                 <div class="wa-week-head">
                   <div class="wa-week-title-wrap">
-                    ${idx === 0 ? `<span class="wa-latest-badge">${trText("최신")}</span>` : ""}
+                    ${idx === 0 ? `<span class="wa-latest-badge">최신</span>` : ""}
                     <span class="wa-week-title">${escapeHtml(rep.bannerTitle)}</span>
-                    <span class="wa-week-period">${escapeHtml(rep.periodLabel)} · ${cnt}${state.lang === "en" ? " items" : "건"}</span>
+                    <span class="wa-week-period">${escapeHtml(rep.periodLabel)} · ${cnt}건</span>
                   </div>
                   <button class="wa-detail-btn" type="button" data-wa-toggle="${escapeHtml(rep.weekId)}">세부 Insight 펼치기 ▼</button>
                 </div>
@@ -7614,7 +8039,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         if (!box) return;
         const nextOpen = !box.classList.contains("open");
         if (nextOpen && !box.dataset.rendered) {
-          const rep = getWeeklyView(WEEKLY_REPORTS.find(r => r.weekId === wid));
+          const rep = WEEKLY_REPORTS.find(r => r.weekId === wid);
           if (rep) {
             box.innerHTML = buildWeeklyDetailHtml(rep, `wa-${wid}`, false);
             bindWeeklyDetailEvents(box);
@@ -7623,7 +8048,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         }
         box.classList.toggle("open", nextOpen);
         btn.classList.toggle("open", nextOpen);
-        btn.textContent = trText(nextOpen ? "세부 Insight 접기 ▲" : "세부 Insight 펼치기 ▼");
+        btn.textContent = nextOpen ? "세부 Insight 접기 ▲" : "세부 Insight 펼치기 ▼";
       });
     });
   }
@@ -7633,13 +8058,13 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     const wkBtn = document.getElementById("btnNewWeekly");
     const bfBtn = document.getElementById("btnWeeklyBackfill");
     const meta = getWeeklyArchiveMeta();
-    const rep = getWeeklyView(WEEKLY_REPORTS[0]);
+    const rep = WEEKLY_REPORTS[0];
     if (wkBtn) {
-      wkBtn.textContent = trText(`이번 주 작성 (${meta.items.length})`);
+      wkBtn.textContent = `이번 주 작성 (${meta.items.length})`;
       wkBtn.classList.toggle("active", state.onlyWeekly);
     }
     if (bfBtn) {
-      bfBtn.textContent = trText(`이번 주 보강 (+${meta.backfillItems.length})`);
+      bfBtn.textContent = `이번 주 보강 (+${meta.backfillItems.length})`;
       bfBtn.classList.toggle("active", state.onlyBackfill);
     }
     if (!strip || !rep) return;
@@ -7652,8 +8077,9 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         <span class="wr-simple-title">
           <span class="wr-dot"></span>
           <span>${escapeHtml(rep.bannerTitle)}</span>
+          <span class="wr-simple-period">${escapeHtml(rep.periodLabel)}</span>
         </span>
-        <span class="wr-acc-toggle-pill">${trText(isOpen ? "접기 ▲" : "펼치기 ▼")}</span>
+        <span class="wr-acc-toggle-pill">${isOpen ? "접기 ▲" : "펼치기 ▼"}</span>
       </button>
       <div class="wr-acc-body ${isOpen ? "open" : ""}" id="homeWeeklyReportBody"></div>
     `;
@@ -7784,38 +8210,27 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     const snap = state.snapshot;
     if (!snap) return;
     const total = (state.archive && state.archive.length) || snap.total_items;
-    const isEn = state.lang === "en";
     const navTab = document.getElementById("navArchiveTab");
-    if (navTab) navTab.textContent = isEn ? `7. Archive (${total})` : `7. 아카이브 (${total})`;
+    if (navTab) navTab.textContent = `7. 아카이브 (${total})`;
     const archH = document.getElementById("archiveHeading");
-    if (archH) archH.textContent = isEn ? `7. Integrated Verified Archive (${total})` : `7. 통합 검증 아카이브 (${total}건)`;
+    if (archH) archH.textContent = `7. 통합 검증 아카이브 (${total}건)`;
     const archDb = document.getElementById("archTabDb");
-    if (archDb) archDb.textContent = isEn ? `📚 Verified DB (${total})` : `📚 전체 검증 DB (${total}건)`;
+    if (archDb) archDb.textContent = `📚 전체 검증 DB (${total}건)`;
     const qStat = document.getElementById("homeQArchStat");
-    if (qStat) qStat.textContent = isEn ? `${total} Verified` : `${total}건 검증`;
+    if (qStat) qStat.textContent = `${total}건 검증`;
     const teleArc = document.getElementById("teleArchiveCount");
-    if (teleArc) teleArc.textContent = `${total} DOCS`;
+    if (teleArc) teleArc.textContent = `${total}건`;
     const teleWk = document.getElementById("teleLatestWeek");
     if (teleWk && Array.isArray(WEEKLY_REPORTS) && WEEKLY_REPORTS[0]) teleWk.textContent = WEEKLY_REPORTS[0].weekId;
     const badge = document.getElementById("homeSnapshotBadge");
-    if (badge) badge.textContent = isEn
-      ? `TRI-DOMAIN K-MUM-T · ${snap.latest_added_month} · ${total} VERIFIED DOCS`
-      : `${snap.latest_added_month} 기준 · 검증 아카이브 ${total}건 실시간 연동`;
+    if (badge) badge.textContent = `${snap.latest_added_month} 기준 · 검증 아카이브 ${total}건 실시간 연동`;
     const btnNm = document.getElementById("btnNewMonth");
     if (btnNm) btnNm.textContent = `NEW ${snap.latest_added_month} (${snap.latest_month_count})`;
     const eGlob = document.getElementById("expCntGlobal");
     if (eGlob) {
       const intlCnt = (snap.by_category && snap.by_category["해외"]) || 0;
-      eGlob.textContent = isEn ? `Global ${intlCnt} / Total ${total}` : `해외 ${intlCnt}건 / 총 ${total}건`;
+      eGlob.textContent = `해외 ${intlCnt}건 / 총 ${total}건`;
     }
-
-    const domMap = snap.by_domain || {};
-    document.querySelectorAll("#globalDomainPills .pill-btn").forEach(btn => {
-      const d = btn.dataset.domain;
-      const cnt = d === "전체" ? total : (domMap[d] || 0);
-      btn.textContent = `${isEn ? trText(d) : d} ${cnt}`;
-      btn.classList.toggle("active", d === state.domain);
-    });
   }
 
   function renderKnowledgeMap() {
@@ -7864,9 +8279,9 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
     const centerNode = `
       <g class="kmap-node" data-open-all="1">
-        <circle cx="${cx}" cy="${cy}" r="62" fill="#3730A3"/>
+        <circle cx="${cx}" cy="${cy}" r="62" fill="#1E3A8A"/>
         <text x="${cx}" y="${cy - 5}" text-anchor="middle" font-size="16.5" font-weight="900" fill="#FFFFFF">K-MUM-T</text>
-        <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="13.5" font-family="IBM Plex Mono, monospace" fill="#C7D2FE">${state.archive.length}건</text>
+        <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="13.5" font-family="IBM Plex Mono, monospace" fill="#DBEAFE">${state.archive.length}건</text>
       </g>
     `;
 
@@ -7943,7 +8358,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     document.getElementById("drawerTitle").textContent = title;
     const body = document.getElementById("drawerBody");
     if (!items.length) {
-      body.innerHTML = `<p style="font-size:13px; color:var(--mute);">현재 영역(${escapeHtml(state.domain)}) 조건에 해당하는 자료가 없습니다. 상단 영역 필터를 '전체'로 변경해 보세요.</p>`;
+      body.innerHTML = `<p style="font-size:13px; color:var(--mute);">현재 조건에 해당하는 자료가 없습니다.</p>`;
     } else {
       body.innerHTML = items.slice(0, 30).map(item => renderCard(item, true)).join("");
       bindCardAccordions(body);
@@ -8319,7 +8734,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     grid.classList.toggle("list-mode", state.listMode);
 
     document.getElementById("archiveCountInfo").textContent =
-      `표시 중: ${list.length}건 / 전체 ${state.archive.length}건${ontoSelectedId ? ' · 온톨로지: ' + (ontoNodes.find(n=>n.id===ontoSelectedId)?.label || '') : ''} (영역: ${state.domain}, 출처: ${state.category}, 분야: ${state.pillar})`;
+      `표시 중: ${list.length}건 / 전체 ${state.archive.length}건${ontoSelectedId ? ' · 온톨로지: ' + (ontoNodes.find(n=>n.id===ontoSelectedId)?.label || '') : ''} (${state.domain !== "전체" ? `영역: ${state.domain}, ` : ""}출처: ${state.category}, 분야: ${state.pillar})`;
 
     const tagInd = document.getElementById("activeTagIndicator");
     tagInd.textContent = state.tag ? `선택 태그: #${state.tag} (초기화하려면 '필터 초기화' 클릭)` : "";
@@ -8386,15 +8801,15 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     const isMobileViewport = () => window.matchMedia("(max-width: 899px)").matches;
     function applyTheme(isDark) {
       document.body.classList.toggle("dark-mode", isDark);
-      if (tBtn) tBtn.textContent = isDark ? "☀ LIGHT" : "🌙 DARK";
+      if (tBtn) tBtn.textContent = isDark ? "☀ 라이트" : "🌙 다크";
     }
     function syncViewportTheme() {
       if (!isMobileViewport()) {
-        // PC 기준: 다크모드(USAF Command 3-Tone) 기본 고정
-        applyTheme(true);
+        // PC 기준: 밝은 중립 고대비 라이트 모드 기본 고정
+        applyTheme(false);
       } else {
-        const saved = localStorage.getItem("kmumt_mobile_theme");
-        applyTheme(saved ? saved === "dark" : true);
+        const saved = localStorage.getItem("kmumt_mobile_theme_v2");
+        applyTheme(saved === "dark");
       }
     }
     syncViewportTheme();
@@ -8404,7 +8819,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         if (!isMobileViewport()) return;
         const nextDark = !document.body.classList.contains("dark-mode");
         applyTheme(nextDark);
-        localStorage.setItem("kmumt_mobile_theme", nextDark ? "dark" : "light");
+        localStorage.setItem("kmumt_mobile_theme_v2", nextDark ? "dark" : "light");
       });
     }
 
@@ -8555,28 +8970,6 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         if (document.getElementById("evidenceDrawer").classList.contains("open")) {
           const t = document.getElementById("drawerTitle").textContent;
           renderDrawer(t, state.drawerItems);
-        }
-      });
-    });
-
-    document.querySelectorAll("#globalDomainPills .pill-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.domain = btn.dataset.domain;
-        updateDynamicCounts();
-        if (state.tab === "archive") renderArchive();
-        if (typeof window.__refreshPrin === "function") window.__refreshPrin();
-      if (typeof window.__refreshLoi === "function") window.__refreshLoi();
-      if (typeof window.__refreshHitl === "function") window.__refreshHitl();
-      if (typeof window.__refreshMosaic === "function") window.__refreshMosaic();
-      if (typeof window.__refreshMission === "function") window.__refreshMission();
-      if (typeof window.__refreshCombat === "function") window.__refreshCombat();
-      if (typeof window.__refreshGlossary === "function") window.__refreshGlossary();
-      if (typeof window.__refreshPlatforms === "function") window.__refreshPlatforms();
-      if (typeof window.__refreshTech === "function") window.__refreshTech();
-      if (typeof window.__refreshPolicy === "function") window.__refreshPolicy();
-      if (typeof window.__refreshGlobal === "function") window.__refreshGlobal();
-        if (state.drawerTag && document.getElementById("evidenceDrawer").classList.contains("open")) {
-          openDrawerByTag(state.drawerTag);
         }
       });
     });
@@ -14187,41 +14580,6 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
     initThemeAndHomePreview();
 
-    function setLanguage(nextLang) {
-      state.lang = nextLang === "en" ? "en" : "ko";
-      try { localStorage.setItem("kmumt_lang", state.lang); } catch (e) {}
-      document.documentElement.lang = state.lang;
-      const lbtn = document.getElementById("langToggleBtn");
-      if (lbtn) {
-        lbtn.textContent = state.lang === "en" ? "KO" : "EN";
-        lbtn.title = state.lang === "en" ? "Switch to Korean (한국어)" : "Switch to English";
-      }
-      if (typeof updateDynamicCounts === "function") updateDynamicCounts();
-      if (typeof renderHomeWeeklyBriefing === "function") renderHomeWeeklyBriefing();
-      if (typeof renderWeeklyArchiveTimeline === "function") renderWeeklyArchiveTimeline();
-      if (typeof renderArchive === "function") renderArchive();
-      if (typeof renderKnowledgeMap === "function") renderKnowledgeMap();
-      if (typeof renderOntoInspector === "function") renderOntoInspector();
-      applyDomLanguage(document.body);
-    }
-    const _langBtn = document.getElementById("langToggleBtn");
-    if (_langBtn) {
-      _langBtn.addEventListener("click", () => setLanguage(state.lang === "en" ? "ko" : "en"));
-    }
-    const _wsEl = document.querySelector(".workspace");
-    if (_wsEl && typeof MutationObserver !== "undefined") {
-      const _i18nObs = new MutationObserver((mutations) => {
-        if (state.lang !== "en" || _applyingI18n) return;
-        for (const mut of mutations) {
-          for (const added of mut.addedNodes) {
-            if (added.nodeType === 1) applyDomLanguage(added);
-          }
-        }
-      });
-      _i18nObs.observe(_wsEl, { childList: true, subtree: true });
-    }
-    if (state.lang === "en") setLanguage("en");
-
     initManualOverlay();
 
     document.getElementById("homeQuickNav")?.addEventListener("click", (e) => {
@@ -14335,20 +14693,20 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         <div>
           <span class="kicker">SLIDE 3 / 8 · STEP 1 · STARTING AT HOME</span>
           <h2>1단계. 홈 화면 — 3영역 히어로, Weekly Report &amp; 지식지도</h2>
-          <p class="lead">전 섹션을 <strong>전문가 단일 모드</strong>(규격·수치·근거 중심)로 통일하고, PC 기준 <strong>U.S. Air Force Command 3-Tone 다크 베이스</strong>로 장시간 탐색 시인성을 극대화했습니다.</p>
+          <p class="lead">전 섹션을 <strong>전문가 단일 모드</strong>(규격·수치·근거 중심)와 <strong>한국어 단일 UI</strong>로 통일하고, 밝은 중립 배경과 여백·구분선 중심의 개방형 레이아웃으로 장문 리포트 시인성을 높였습니다.</p>
         </div>
         <div class="grid-3">
           <div class="card">
-            <h3>① 1줄 접힘형 Weekly Report</h3>
-            <p>평소에는 <code>최신 주차 Weekly Report (예: 2026-51주차)</code> 1줄 배너로 접혀 있다가, 클릭 시 목차형 요약(<code>Insight 01~03</code>)과 사진·영상·연계 카테고리 본문이 펼쳐집니다.</p>
+            <h3>① 기본 펼침형 Weekly Report</h3>
+            <p>첫 화면에서 <code>최신 주차 Weekly Report</code>가 기본 펼침 상태로 바로 열려 목차 요약(<code>Insight 01~03</code>)과 근거 표를 즉시 읽을 수 있으며, 필요 시 접고 펼 수 있습니다.</p>
           </div>
           <div class="card">
             <h3>② 인터랙티브 지식지도 유지</h3>
             <p>홈의 방사형 지식지도(6대 허브 × 24개 주제)와 7대 퀵카드를 누르면 확인 팝업이 먼저 떠서 핵심 내용을 보고 해당 탭으로 이동할 수 있습니다.</p>
           </div>
           <div class="card">
-            <h3>③ 다크 베이스 &amp; 모바일 전환</h3>
-            <p>PC는 미드나잇·네이비·스틸 차콜 3톤 다크 모드를 기본 적용하며, 모바일(899px 이하)에서는 환경에 따라 라이트/다크 전환이 가능합니다.</p>
+            <h3>③ 밝은 고대비 톤 &amp; 개방형 레이아웃</h3>
+            <p>밝은 중립 배경과 짙은 본문 텍스트, 외곽 박스 라인을 덜어낸 여백·hairline 구분으로 장문·표 가독성을 높였으며, 모바일(899px 이하)에서는 다크/라이트 전환을 지원합니다.</p>
           </div>
         </div>
         <div class="demo-bar">
