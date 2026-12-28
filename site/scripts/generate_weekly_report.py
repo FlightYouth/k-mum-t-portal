@@ -58,6 +58,8 @@ def iso_week_bounds(year: int, week: int):
 
 
 def format_period_label(start_d: datetime.date, end_d: datetime.date) -> str:
+    if start_d.year != end_d.year:
+        return f"{start_d.strftime('%Y.%m.%d')} ~ {end_d.strftime('%Y.%m.%d')}"
     return f"{start_d.strftime('%Y.%m.%d')} ~ {end_d.strftime('%m.%d')}"
 
 
@@ -105,8 +107,9 @@ def build_theme_from_group(idx: int, label_ko: str, label_en: str, title_ko: str
         d_ko = f"{dates[0].replace('-', '.')} · {len(items)}건"
         d_en = f"{dates[0].replace('-', '.')} · {len(items)} items"
     elif dates:
-        d_ko = f"{dates[0].replace('-', '.')} ~ {dates[-1][5:].replace('-', '.')} · {len(items)}건"
-        d_en = f"{dates[0].replace('-', '.')} ~ {dates[-1][5:].replace('-', '.')} · {len(items)} items"
+        end_part = dates[-1].replace('-', '.') if dates[0][:4] != dates[-1][:4] else dates[-1][5:].replace('-', '.')
+        d_ko = f"{dates[0].replace('-', '.')} ~ {end_part} · {len(items)}건"
+        d_en = f"{dates[0].replace('-', '.')} ~ {end_part} · {len(items)} items"
     else:
         d_ko = f"{len(items)}건"
         d_en = f"{len(items)} items"
@@ -253,7 +256,7 @@ def generate_week_report(archive: list, year: int, week: int) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description="Generate or update bilingual weekly_reports.json")
-    parser.add_argument("--week", help="Target ISO week in YYYY-Www format (default: current KST week)")
+    parser.add_argument("--week", help="Target ISO week in YYYY-Www format (default: completed previous KST week on Mondays, current KST week Tue-Sun)")
     args = parser.parse_args()
 
     archive = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
@@ -265,7 +268,10 @@ def main():
         year, week = int(y_str), int(w_str)
     else:
         now_kst = datetime.datetime.now(KST).date()
-        iso = now_kst.isocalendar()
+        # On Monday morning scheduled runs, summarize the just-completed Mon-Sun week
+        # instead of creating an empty report for the brand-new week.
+        target_date = now_kst - datetime.timedelta(days=1) if now_kst.weekday() == 0 else now_kst
+        iso = target_date.isocalendar()
         year, week = iso.year, iso.week
 
     target_id = f"{year}-W{week:02d}"
