@@ -1665,12 +1665,13 @@
     "date": "2024-01-29",
     "org": "한국국방연구원(KIDA)",
     "title": "유·무인복합체계(MUM-T) 발전방향에 대한 소고 (주간국방논단 제1977호)",
-    "summary": "미 육군 무인체계 통합 로드맵(2017~2042)을 참조해 한국군의 전 영역 협업 전투를 위한 중장기 MUM-T 통합 로드맵 수립 필요성을 제언했다. 민·군 협업과 중복 투자 방지를 위한 MUM-T 표준 플랫폼 구축을 강조했다.",
+    "summary": "미 육군 무인체계 통합 로드맵(2017~2042)을 참조해 한국군의 전 영역 협업 전투를 위한 중장기 MUM-T 통합 로드맵 수립 필요성을 제언했다. 민·군 협업과 중복 투자 방지를 위한 MUM-T 표준 플랫폼 구축을 강조했다. NATO STANAG 4586 상호운용성 수준(LOI 1~5), 단절 없는 데이터링크·자율 상황인식, 중장기 표준화 로드맵, ADD·대기업 중심 구조에서 중소·벤처 방산 진입장벽 해소 필요성을 제시한다.",
     "url": "https://www.kida.re.kr/cmm/viewBoardImageFile.do?idx=42349",
     "verified": "확인",
     "topic": "상위 MUM-T·정책",
     "period": "2021-2026",
     "domains": [
+      "합동",
       "육군"
     ],
     "pillars": [
@@ -1681,6 +1682,8 @@
     ],
     "tags": [
       "MUM-T 개념",
+      "LOI·자율등급",
+      "전술통신·Link-K",
       "국방예산·RFP"
     ],
     "summary_easy": "미 육군 무인체계 통합 로드맵(2017~2042)을 참조해 한국군의 전 영역 협업 전투를 위한 중장기 MUM-T 통합 로드맵 수립 필요성을 제언했다.",
@@ -1689,7 +1692,17 @@
     "title_en": "Thoughts on the development direction of Manned-Unmanned Complex System (MUM-T) (Weekly Defense Journal No. 1977)",
     "summary_easy_en": "Referring to the U.S. ROKA unmanned system integration roadmap (2017-2042), the need to establish a mid- to long-term MUM-T integration roadmap for the Korean military's collaborative combat in all areas was suggested.",
     "summary_en": "Referring to the U.S. ROKA unmanned system integration roadmap (2017-2042), the need to establish a mid- to long-term MUM-T integration roadmap for the Korean military's collaborative combat in all areas was suggested. Emphasized the establishment of a MUM-T standard platform to prevent civil-military collaboration and duplicate investment.",
-    "summary_easy_detail_en": "This data is professional research and academic analysis data from the Korea Institute for Defense Analyzes (KIDA) as of 2024-01-29, and covers the field of 'top MUM-T and policy'. Referring to the U.S. ROKA unmanned system integration roadmap (2017-2042), the need to establish a mid- to long-term MUM-T integration roadmap for the Korean military's collaborative combat in all areas was suggested. Emphasized the establishment of a MUM-T standard platform to prevent civil-military collaboration and duplicate investment. In detail, it is directly related to the MUM-T concept, defense budget, and RFP topics, and the full contents can be found in the original link below."
+    "summary_easy_detail_en": "This data is professional research and academic analysis data from the Korea Institute for Defense Analyzes (KIDA) as of 2024-01-29, and covers the field of 'top MUM-T and policy'. Referring to the U.S. ROKA unmanned system integration roadmap (2017-2042), the need to establish a mid- to long-term MUM-T integration roadmap for the Korean military's collaborative combat in all areas was suggested. Emphasized the establishment of a MUM-T standard platform to prevent civil-military collaboration and duplicate investment. In detail, it is directly related to the MUM-T concept, defense budget, and RFP topics, and the full contents can be found in the original link below.",
+    "strategic_ref": true,
+    "source_ref_id": "src-04",
+    "source_category": "국내 국방 연구기관",
+    "source_tags": [
+      "합동/MUM-T",
+      "MOSA/표준",
+      "데이터링크",
+      "산업생태계"
+    ],
+    "cross_link": "강한 일치: 기술축 1·3(표준화·데이터링크) 및 전략 축 3(중소·벤처 참여)"
   },
   {
     "id": "#55",
@@ -6837,7 +6850,17 @@
     "title_en": "Drone Security in Korea: The Commonality of Drone Warfare and Our Response",
     "summary_easy_en": "It is diagnosed that modern warfare has transformed into a war of drone attrition centered on mass consumption and wartime sustainable production capabilities following the Russian-U.S. war and the Middle East war.",
     "summary_en": "It is diagnosed that modern warfare has transformed into a war of drone attrition centered on mass consumption and wartime sustainable production capabilities following the Russian-U.S. war and the Middle East war. In response to North Korea's AI Loitering Munition-based low-cost air defense network consumption strategy, South Korea also suggests that it is urgent to move away from securing a single platform and ensure national 'drone security' that maintains detection-strike connectivity and wartime production capabilities between Korea, the United States, and Japan.",
-    "summary_easy_detail_en": "This material is professional research and academic analysis by Asan Institute for Policy Studies / Yang Wook as of May 27, 2026, and covers the field of 'Asan Institute for Policy Studies Korea's drone security, sustained production in wartime, and response to war of attrition'. It is diagnosed that modern warfare has transformed into a war of drone attrition centered on mass consumption and wartime sustainable production capabilities following the Russian-U.S. war and the Middle East war. In response to North Korea's AI Loitering Munition-based low-cost air defense network consumption strategy, South Korea also suggested that it is urgent to move away from securing a single platform and ensure national 'drone security' that maintains detection-strike connectivity and wartime production capabilities between Korea, the United States, and Japan. In detail, it is directly related to the North Korean threat/Counter-UAS, and AI/LLM autonomy topics, and you can check the full contents at the original link below."
+    "summary_easy_detail_en": "This material is professional research and academic analysis by Asan Institute for Policy Studies / Yang Wook as of May 27, 2026, and covers the field of 'Asan Institute for Policy Studies Korea's drone security, sustained production in wartime, and response to war of attrition'. It is diagnosed that modern warfare has transformed into a war of drone attrition centered on mass consumption and wartime sustainable production capabilities following the Russian-U.S. war and the Middle East war. In response to North Korea's AI Loitering Munition-based low-cost air defense network consumption strategy, South Korea also suggested that it is urgent to move away from securing a single platform and ensure national 'drone security' that maintains detection-strike connectivity and wartime production capabilities between Korea, the United States, and Japan. In detail, it is directly related to the North Korean threat/Counter-UAS, and AI/LLM autonomy topics, and you can check the full contents at the original link below.",
+    "pdf_url": "https://www.asaninst.org/data/file/s1_1/d52ef2403823757e289a6de60e0b7949_md6SgYWU_986ddc287830d22e8c3a2174a9dbf92ac1330310.pdf",
+    "strategic_ref": true,
+    "source_ref_id": "src-09",
+    "source_category": "국내 안보 씽크탱크",
+    "source_tags": [
+      "위협 분석",
+      "군집 드론",
+      "대드론/C-UAS"
+    ],
+    "cross_link": "보완 필요: 섹션 3(한반도 직접 위협으로서 북한 AI 무인기 맥락 보강)"
   },
   {
     "id": "#214",
@@ -13902,37 +13925,6 @@
   {
     "id": "#437",
     "category": "해외",
-    "date": "2026-12-25",
-    "org": "The War Zone (TWZ)",
-    "title": "NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report",
-    "title_en": "NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report",
-    "summary": "2026-12-25 The War Zone (TWZ)에서 공개된 'NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report' 기사입니다. NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report TWZ 국내외 유·무인 복합체계(MUM-T) 최신 동향으로 자동 수집 파이프라인을 통해 검증·등재되었습니다.",
-    "summary_en": "Published by The War Zone (TWZ) on 2026-12-25: 'NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report'. NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report TWZ Automatically verified and indexed into the K-MUM-T defense knowledge archive.",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaUUwVjh6WHJ4Yno4UzJpTkpydE52MXZHemZTUzduZUR3WEpJQXVLSG1GYW9seVhVWDB0ZEtncVBWa0pvSFRsa3Q0NlJwTnRPLTVvejlmT0J4WUYtN21kX2xGOW1MT2tMY0psekdEYkh0cEV5dzZSVU9RVGFaUU5waWdnS1ZEbGVSeFdONlN0d0pwUG1ZQTdfU1pwVGlKeEtVWk1KVjBVVTFUdw?oc=5",
-    "verified": true,
-    "topic": "해외동향",
-    "period": "2026",
-    "domains": [
-      "공군",
-      "합동"
-    ],
-    "pillars": [
-      "기술개발",
-      "군사전략"
-    ],
-    "tags": [
-      "해외 CCA·동향"
-    ],
-    "summary_easy": "The War Zone (TWZ) 보도: NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-    "summary_easy_en": "The War Zone (TWZ): NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report — Latest verified MUM-T defense update.",
-    "summary_easy_detail": "2026-12-25 The War Zone (TWZ)에서 공개된 'NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report' 기사입니다. NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report TWZ 국내외 유·무인 복합체계(MUM-T) 최신 동향으로 자동 수집 파이프라인을 통해 검증·등재되었습니다.",
-    "summary_easy_detail_en": "Published by The War Zone (TWZ) on 2026-12-25: 'NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report'. NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report TWZ Automatically verified and indexed into the K-MUM-T defense knowledge archive.",
-    "added_month": "2026-12",
-    "added_date": "2026-12-26"
-  },
-  {
-    "id": "#438",
-    "category": "해외",
     "date": "2026-11-03",
     "org": "The War Zone (TWZ)",
     "title": "Prototype X-BAT VTOL ‘Fighter’ Drone Unveiled",
@@ -13961,7 +13953,7 @@
     "added_date": "2026-12-26"
   },
   {
-    "id": "#439",
+    "id": "#438",
     "category": "뉴스·전문매체",
     "date": "2026-12-08",
     "org": "시큐리티팩트",
@@ -13992,7 +13984,7 @@
     "added_date": "2026-12-26"
   },
   {
-    "id": "#440",
+    "id": "#439",
     "category": "뉴스·전문매체",
     "date": "2026-12-09",
     "org": "팍스경제TV",
@@ -14022,7 +14014,7 @@
     "added_date": "2026-12-26"
   },
   {
-    "id": "#441",
+    "id": "#440",
     "category": "뉴스·전문매체",
     "date": "2026-12-09",
     "org": "와이드경제",
@@ -14053,7 +14045,7 @@
     "added_date": "2026-12-26"
   },
   {
-    "id": "#442",
+    "id": "#441",
     "category": "해외",
     "date": "2026-10-02",
     "org": "The War Zone (TWZ)",
@@ -14084,7 +14076,7 @@
     "added_date": "2026-12-27"
   },
   {
-    "id": "#443",
+    "id": "#442",
     "category": "해외",
     "date": "2020-11-23",
     "org": "The War Zone (TWZ)",
@@ -14114,7 +14106,7 @@
     "added_date": "2026-12-27"
   },
   {
-    "id": "#444",
+    "id": "#443",
     "category": "해외",
     "date": "2025-03-26",
     "org": "The War Zone (TWZ)",
@@ -14145,7 +14137,7 @@
     "added_date": "2026-12-27"
   },
   {
-    "id": "#445",
+    "id": "#444",
     "category": "뉴스·전문매체",
     "date": "2026-12-03",
     "org": "테크데일리",
@@ -14175,7 +14167,7 @@
     "added_date": "2026-12-27"
   },
   {
-    "id": "#446",
+    "id": "#445",
     "category": "뉴스·전문매체",
     "date": "2026-12-09",
     "org": "데일리한국",
@@ -14205,7 +14197,7 @@
     "added_date": "2026-12-27"
   },
   {
-    "id": "#447",
+    "id": "#446",
     "category": "뉴스·전문매체",
     "date": "2026-12-09",
     "org": "뉴스저널리즘",
@@ -14236,7 +14228,7 @@
     "added_date": "2026-12-27"
   },
   {
-    "id": "#448",
+    "id": "#447",
     "category": "해외",
     "date": "2026-12-25",
     "org": "The Aviationist",
@@ -14267,7 +14259,7 @@
     "added_date": "2026-12-28"
   },
   {
-    "id": "#449",
+    "id": "#448",
     "category": "해외",
     "date": "2026-09-24",
     "org": "The War Zone (TWZ)",
@@ -14298,7 +14290,7 @@
     "added_date": "2026-12-28"
   },
   {
-    "id": "#450",
+    "id": "#449",
     "category": "뉴스·전문매체",
     "date": "2026-12-08",
     "org": "직썰",
@@ -14328,7 +14320,7 @@
     "added_date": "2026-12-28"
   },
   {
-    "id": "#451",
+    "id": "#450",
     "category": "뉴스·전문매체",
     "date": "2026-12-08",
     "org": "산업종합저널",
@@ -14359,7 +14351,7 @@
     "added_date": "2026-12-28"
   },
   {
-    "id": "#452",
+    "id": "#451",
     "category": "뉴스·전문매체",
     "date": "2026-12-03",
     "org": "뉴스21 통신",
@@ -14390,7 +14382,7 @@
     "added_date": "2026-12-28"
   },
   {
-    "id": "#453",
+    "id": "#452",
     "category": "뉴스·전문매체",
     "date": "2026-07-27",
     "org": "지디넷코리아",
@@ -14420,5 +14412,657 @@
     "summary_easy_detail_en": "Published by 지디넷코리아 on 2026-07-27: 'LIG D&A develops ‘unmanned rescue boat’ to float on water instead of firefighters'. LIG D&A develops ‘unmanned rescue boat’ to float on water instead of firefighters ZDNet Korea Verified and indexed via the automated K-MUM-T intelligence pipeline.",
     "added_month": "2026-12",
     "added_date": "2026-12-28"
+  },
+  {
+    "id": "#453",
+    "category": "정부 공식 문서",
+    "date": "2026-02-25",
+    "org": "국가인공지능전략위원회",
+    "title": "대한민국 인공지능 행동계획(인공지능 기본계획 2026~2028)",
+    "title_en": "South Korea AI Action Plan (National Basic AI Plan 2026-2028)",
+    "summary": "AI기본법 제6조에 따른 법정 기본계획으로 3대 정책축·12대 전략분야·99개 행동계획을 제시하며, 'AI기반 국방강국' 7대 과제와 GPU·NPU 컴퓨팅 인프라, 피지컬 AI, AI 인재 경력단절 해소 방안을 포함한다.",
+    "summary_en": "Statutory basic plan under Article 6 of the AI Basic Act outlining 3 policy pillars, 12 strategic domains, 99 action items, 7 AI defense initiatives, GPU/NPU compute infrastructure, physical AI, and AI talent retention.",
+    "url": "https://www.aikorea.go.kr/ai_policy/policy_resources_view.html?num=328",
+    "verified": true,
+    "topic": "국내동향",
+    "period": "2026",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "정책·예산",
+      "제도개선"
+    ],
+    "tags": [
+      "국방AI법·조직",
+      "AI·LLM 자율"
+    ],
+    "summary_easy": "국가인공지능전략위원회(2026-02-25): AI기본법 제6조에 따른 법정 기본계획으로 3대 정책축·12대 전략분야·99개 행동계획을 제시하며, 'AI기반 국방강국' 7대 과제와 GPU·NPU 컴퓨팅 인프라, 피지컬 AI, AI 인재 경력단절.",
+    "summary_easy_en": "국가인공지능전략위원회 (2026-02-25): Statutory basic plan under Article 6 of the AI Basic Act outlining 3 policy pillars, 12 strategic domains, 99 action.",
+    "summary_easy_detail": "[국내 국가위원회·정책] 국가인공지능전략위원회(2026-02-25) 발간 '대한민국 인공지능 행동계획(인공지능 기본계획 2026~2028)'. AI기본법 제6조에 따른 법정 기본계획으로 3대 정책축·12대 전략분야·99개 행동계획을 제시하며, 'AI기반 국방강국' 7대 과제와 GPU·NPU 컴퓨팅 인프라, 피지컬 AI, AI 인재 경력단절 해소 방안을 포함한다. 전략 제언 연계 포인트: 보완 필요: 현주소·전략 축 3(데이터/컴퓨팅 인프라, 군 간부 AI 학위과정·인재 유지).",
+    "summary_easy_detail_en": "[국내 국가위원회·정책] 국가인공지능전략위원회 (2026-02-25): 'South Korea AI Action Plan (National Basic AI Plan 2026-2028)'. Statutory basic plan under Article 6 of the AI Basic Act outlining 3 policy pillars, 12 strategic domains, 99 action items, 7 AI defense initiatives, GPU/NPU compute infrastructure, physical AI, and AI talent retention. Cross-link: 보완 필요: 현주소·전략 축 3(데이터/컴퓨팅 인프라, 군 간부 AI 학위과정·인재 유지).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-01",
+    "source_category": "국내 국가위원회·정책",
+    "source_tags": [
+      "거버넌스",
+      "인프라/데이터",
+      "획득/SW",
+      "인재"
+    ],
+    "cross_link": "보완 필요: 현주소·전략 축 3(데이터/컴퓨팅 인프라, 군 간부 AI 학위과정·인재 유지)"
+  },
+  {
+    "id": "#454",
+    "category": "정부 공식 문서",
+    "date": "2026-10-22",
+    "org": "국방부 · 대한민국 정책브리핑",
+    "title": "2026 국방인공지능 추진평가 회의 보도자료",
+    "title_en": "2026 Defense AI Implementation Review Meeting Press Release",
+    "summary": "'소버린(Sovereign) AI 기반의 자주적 첨단강군 건설' 비전 아래 국방 AI 대전환 기반 구축, 민·관·군 협력 강화, AI 적용 전력화 추진 현황을 점검한 공식 회의 결과다.",
+    "summary_en": "Official MND review meeting under the Sovereign AI defense vision, assessing defense AI transformation infrastructure, civil-government-military cooperation, and AI-enabled fielding.",
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156786154",
+    "verified": true,
+    "topic": "국내동향",
+    "period": "2026",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "정책·예산",
+      "기술개발"
+    ],
+    "tags": [
+      "국방AI법·조직",
+      "AI·LLM 자율"
+    ],
+    "summary_easy": "국방부 · 대한민국 정책브리핑(2026-10-22): '소버린(Sovereign) AI 기반의 자주적 첨단강군 건설' 비전 아래 국방 AI 대전환 기반 구축, 민·관·군 협력 강화, AI 적용 전력화 추진 현황을 점검한 공식 회의 결과다.",
+    "summary_easy_en": "국방부 · 대한민국 정책브리핑 (2026-10-22): Official MND review meeting under the Sovereign AI defense vision, assessing defense AI transformation infrastr.",
+    "summary_easy_detail": "[국내 국방 정책] 국방부 · 대한민국 정책브리핑(2026-10-22) 발간 '2026 국방인공지능 추진평가 회의 보도자료'. '소버린(Sovereign) AI 기반의 자주적 첨단강군 건설' 비전 아래 국방 AI 대전환 기반 구축, 민·관·군 협력 강화, AI 적용 전력화 추진 현황을 점검한 공식 회의 결과다. 전략 제언 연계 포인트: 보완·대조: 전략 축 1·3(소버린 AI 독자 역량 vs. 동맹 상호운용성 균형).",
+    "summary_easy_detail_en": "[국내 국방 정책] 국방부 · 대한민국 정책브리핑 (2026-10-22): '2026 Defense AI Implementation Review Meeting Press Release'. Official MND review meeting under the Sovereign AI defense vision, assessing defense AI transformation infrastructure, civil-government-military cooperation, and AI-enabled fielding. Cross-link: 보완·대조: 전략 축 1·3(소버린 AI 독자 역량 vs. 동맹 상호운용성 균형).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-02",
+    "source_category": "국내 국방 정책",
+    "source_tags": [
+      "거버넌스",
+      "소버린 AI",
+      "민·관·군 협력"
+    ],
+    "cross_link": "보완·대조: 전략 축 1·3(소버린 AI 독자 역량 vs. 동맹 상호운용성 균형)"
+  },
+  {
+    "id": "#455",
+    "category": "뉴스·전문매체",
+    "date": "2025-11-24",
+    "org": "연합뉴스 (국방부·정부 발표 인용)",
+    "title": "국방 AI 위원회 신설·국방통합AI데이터센터·국방 AX 거점 구축 계획 보도",
+    "title_en": "Defense AI Committee, Integrated Defense AI Data Center & AX Hubs Plan",
+    "summary": "AI 총괄 조직 정비와 국방AI위원회 신설, GPU 1만~5만 장 규모의 국방통합AI데이터센터(2030년 목표), 2026년 국방 AX 거점 5개소 구축 계획을 다룬다.",
+    "summary_en": "Covers the establishment of the Defense AI Committee, the 10,000-50,000 GPU Integrated Defense AI Data Center (target 2030), and five Defense AX Hubs planned for 2026.",
+    "url": "https://www.yna.co.kr/view/AKR20251124056051001",
+    "verified": true,
+    "topic": "국내동향",
+    "period": "2025",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "정책·예산",
+      "기술개발"
+    ],
+    "tags": [
+      "국방AI법·조직",
+      "AI·LLM 자율"
+    ],
+    "summary_easy": "연합뉴스 (국방부·정부 발표 인용)(2025-11-24): AI 총괄 조직 정비와 국방AI위원회 신설, GPU 1만~5만 장 규모의 국방통합AI데이터센터(2030년 목표), 2026년 국방 AX 거점 5개소 구축 계획을 다룬다.",
+    "summary_easy_en": "연합뉴스 (국방부·정부 발표 인용) (2025-11-24): Covers the establishment of the Defense AI Committee, the 10,000-50,000 GPU Integrated Defense AI Data Cente.",
+    "summary_easy_detail": "[국내 국방 정책] 연합뉴스 (국방부·정부 발표 인용)(2025-11-24) 발간 '국방 AI 위원회 신설·국방통합AI데이터센터·국방 AX 거점 구축 계획 보도'. AI 총괄 조직 정비와 국방AI위원회 신설, GPU 1만~5만 장 규모의 국방통합AI데이터센터(2030년 목표), 2026년 국방 AX 거점 5개소 구축 계획을 다룬다. 전략 제언 연계 포인트: 보완 필요: 현주소·기술축(AI 데이터센터·GPU 인프라·AX 거점).",
+    "summary_easy_detail_en": "[국내 국방 정책] 연합뉴스 (국방부·정부 발표 인용) (2025-11-24): 'Defense AI Committee, Integrated Defense AI Data Center & AX Hubs Plan'. Covers the establishment of the Defense AI Committee, the 10,000-50,000 GPU Integrated Defense AI Data Center (target 2030), and five Defense AX Hubs planned for 2026. Cross-link: 보완 필요: 현주소·기술축(AI 데이터센터·GPU 인프라·AX 거점).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-03",
+    "source_category": "국내 국방 정책",
+    "source_tags": [
+      "거버넌스",
+      "인프라/데이터",
+      "AX 거점"
+    ],
+    "cross_link": "보완 필요: 현주소·기술축(AI 데이터센터·GPU 인프라·AX 거점)"
+  },
+  {
+    "id": "#456",
+    "category": "입찰·RFP",
+    "date": "2025-05-01",
+    "org": "방위사업청 · 국방기술진흥연구소(KRIT)",
+    "title": "2025년 핵심기술 과제공모 안내 (유-무인복합체계 협업 분야)",
+    "title_en": "2025 Core Defense Technology RFP Announcement (MUM-T Collaboration)",
+    "summary": "국방과학기술혁신 촉진법에 근거한 핵심기술 과제 공모 문서로, 유·무인복합체계(MUM-T) 및 이종·다중 무인 복합체계 협업 운용 기술을 중점 공모 범위로 포함한다.",
+    "summary_en": "Core technology solicitation under the Defense Science & Technology Innovation Promotion Act emphasizing MUM-T and heterogeneous multi-uncrewed collaborative operations.",
+    "url": "https://snurnd.snu.ac.kr/?q=board/bd003/view/11817/download/20563&token=dhKKfeAKHPMHtOPs3D0fodrQwFDQ__xP9YxwWPI3yFQ",
+    "verified": true,
+    "topic": "국내동향",
+    "period": "2025",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "기술개발",
+      "정책·예산"
+    ],
+    "tags": [
+      "MUM-T 개념",
+      "국방예산·RFP",
+      "AI·LLM 자율"
+    ],
+    "summary_easy": "방위사업청 · 국방기술진흥연구소(KRIT)(2025-05-01): 국방과학기술혁신 촉진법에 근거한 핵심기술 과제 공모 문서로, 유·무인복합체계(MUM-T) 및 이종·다중 무인 복합체계 협업 운용 기술을 중점 공모 범위로 포함한다.",
+    "summary_easy_en": "방위사업청 · 국방기술진흥연구소(KRIT) (2025-05-01): Core technology solicitation under the Defense Science & Technology Innovation Promotion Act emphasizing.",
+    "summary_easy_detail": "[국내 국방 R&D] 방위사업청 · 국방기술진흥연구소(KRIT)(2025-05-01) 발간 '2025년 핵심기술 과제공모 안내 (유-무인복합체계 협업 분야)'. 국방과학기술혁신 촉진법에 근거한 핵심기술 과제 공모 문서로, 유·무인복합체계(MUM-T) 및 이종·다중 무인 복합체계 협업 운용 기술을 중점 공모 범위로 포함한다. 전략 제언 연계 포인트: 일치: 기술축 2·3(이종·다중 무인 협업 알고리즘).",
+    "summary_easy_detail_en": "[국내 국방 R&D] 방위사업청 · 국방기술진흥연구소(KRIT) (2025-05-01): '2025 Core Defense Technology RFP Announcement (MUM-T Collaboration)'. Core technology solicitation under the Defense Science & Technology Innovation Promotion Act emphasizing MUM-T and heterogeneous multi-uncrewed collaborative operations. Cross-link: 일치: 기술축 2·3(이종·다중 무인 협업 알고리즘).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-05",
+    "source_category": "국내 국방 R&D",
+    "source_tags": [
+      "합동/MUM-T",
+      "R&D",
+      "핵심기술"
+    ],
+    "cross_link": "일치: 기술축 2·3(이종·다중 무인 협업 알고리즘)"
+  },
+  {
+    "id": "#457",
+    "category": "연구·분석",
+    "date": "2023",
+    "org": "한국국방산업학회 (KRIT 보고서 인용)",
+    "title": "인공지능 기반 유·무인 복합전투체계 전력발전 방향 (KRIT 보고서 인용 2차 학술자료)",
+    "title_en": "AI-Based Manned-Unmanned Combat Systems Force Development (Secondary KRIT Citation)",
+    "summary": "KRIT의 '미래국방 2030 기술전략', '유·무인 협업(MUM-T)체계 기술수준 평가' 등 원문 열람이 제한된 보고서들을 인용해 육·해·공 및 방사청·ADD의 MUM-T 정의와 전력발전 방향을 비교한다.",
+    "summary_en": "Compares Army, Navy, Air Force, DAPA, and ADD definitions of MUM-T and force development paths citing KRIT reports including Future Defense 2030 Technology Strategy.",
+    "url": "https://www.kadis.or.kr/module/file-download/445",
+    "verified": true,
+    "topic": "국내동향",
+    "period": "2023",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "군사전략",
+      "기술개발"
+    ],
+    "tags": [
+      "MUM-T 개념",
+      "국방AI법·조직"
+    ],
+    "summary_easy": "한국국방산업학회 (KRIT 보고서 인용)(2023): KRIT의 '미래국방 2030 기술전략', '유·무인 협업(MUM-T)체계 기술수준 평가' 등 원문 열람이 제한된 보고서들을 인용해 육·해·공 및 방사청·ADD의 MUM-T 정의와 전력발전.",
+    "summary_easy_en": "한국국방산업학회 (KRIT 보고서 인용) (2023): Compares Army, Navy, Air Force, DAPA, and ADD definitions of MUM-T and force development paths citing KRIT repo.",
+    "summary_easy_detail": "[국내 학술·2차 인용] 한국국방산업학회 (KRIT 보고서 인용)(2023) 발간 '인공지능 기반 유·무인 복합전투체계 전력발전 방향 (KRIT 보고서 인용 2차 학술자료)'. KRIT의 '미래국방 2030 기술전략', '유·무인 협업(MUM-T)체계 기술수준 평가' 등 원문 열람이 제한된 보고서들을 인용해 육·해·공 및 방사청·ADD의 MUM-T 정의와 전력발전 방향을 비교한다. 전략 제언 연계 포인트: 보완 참고: 현주소(군별 정의 차이) — KRIT 원문 확보 시 갱신 필요.",
+    "summary_easy_detail_en": "[국내 학술·2차 인용] 한국국방산업학회 (KRIT 보고서 인용) (2023): 'AI-Based Manned-Unmanned Combat Systems Force Development (Secondary KRIT Citation)'. Compares Army, Navy, Air Force, DAPA, and ADD definitions of MUM-T and force development paths citing KRIT reports including Future Defense 2030 Technology Strategy. Cross-link: 보완 참고: 현주소(군별 정의 차이) — KRIT 원문 확보 시 갱신 필요.",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-06",
+    "source_category": "국내 학술·2차 인용",
+    "source_tags": [
+      "합동/MUM-T",
+      "전력발전",
+      "거버넌스"
+    ],
+    "cross_link": "보완 참고: 현주소(군별 정의 차이) — KRIT 원문 확보 시 갱신 필요"
+  },
+  {
+    "id": "#458",
+    "category": "연구·분석",
+    "date": "2025",
+    "org": "방위사업청 (PRISM 정책연구과제)",
+    "title": "함정 운항안전성 인증법 발의 관련 수상함 감항인증 적용방안 연구",
+    "title_en": "Policy Study on Applying Airworthiness & Safety Certification to Naval Vessels",
+    "summary": "방위사업청 함정총괄계약팀이 수행하는 정책연구과제로, 함정 운항안전성 법제화 흐름에 맞춰 군용 수상함의 감항·안전 인증 적용 방안을 검토한다.",
+    "summary_en": "DAPA PRISM policy research examining how airworthiness and operational safety certification frameworks can be applied to military surface ships amid new safety legislation.",
+    "url": "https://www.prism.go.kr/homepage/asmt/1690000-202500017",
+    "verified": true,
+    "topic": "국내동향",
+    "period": "2025",
+    "domains": [
+      "해군",
+      "합동"
+    ],
+    "pillars": [
+      "제도개선",
+      "정책·예산"
+    ],
+    "tags": [
+      "감항인증·M&S",
+      "Navy Sea GHOST"
+    ],
+    "summary_easy": "방위사업청 (PRISM 정책연구과제)(2025): 방위사업청 함정총괄계약팀이 수행하는 정책연구과제로, 함정 운항안전성 법제화 흐름에 맞춰 군용 수상함의 감항·안전 인증 적용 방안을 검토한다.",
+    "summary_easy_en": "방위사업청 (PRISM 정책연구과제) (2025): DAPA PRISM policy research examining how airworthiness and operational safety certification frameworks can be app.",
+    "summary_easy_detail": "[국내 획득·인증 제도] 방위사업청 (PRISM 정책연구과제)(2025) 발간 '함정 운항안전성 인증법 발의 관련 수상함 감항인증 적용방안 연구'. 방위사업청 함정총괄계약팀이 수행하는 정책연구과제로, 함정 운항안전성 법제화 흐름에 맞춰 군용 수상함의 감항·안전 인증 적용 방안을 검토한다. 전략 제언 연계 포인트: 일치·대조: 전략 축 4(감항·안전 인증 병행 및 신속 도입 간 균형).",
+    "summary_easy_detail_en": "[국내 획득·인증 제도] 방위사업청 (PRISM 정책연구과제) (2025): 'Policy Study on Applying Airworthiness & Safety Certification to Naval Vessels'. DAPA PRISM policy research examining how airworthiness and operational safety certification frameworks can be applied to military surface ships amid new safety legislation. Cross-link: 일치·대조: 전략 축 4(감항·안전 인증 병행 및 신속 도입 간 균형).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-07",
+    "source_category": "국내 획득·인증 제도",
+    "source_tags": [
+      "윤리/RoE",
+      "감항/안전 인증",
+      "획득/SW"
+    ],
+    "cross_link": "일치·대조: 전략 축 4(감항·안전 인증 병행 및 신속 도입 간 균형)"
+  },
+  {
+    "id": "#459",
+    "category": "연구·분석",
+    "date": "2025-08-20",
+    "org": "세종연구소 (주광섭)",
+    "title": "RAND 보고서가 본 미래전 4대 경쟁축과 한국군 과제 (세종포커스)",
+    "title_en": "Four Competitive Axes of Future Warfare in RAND Report and ROK Tasks",
+    "summary": "RAND 'An AI Revolution in Military Affairs?'(WRA4004-1, 2025.7)를 분석해 양 vs 질, 은폐 vs 탐지, 중앙집중 vs 분산 지휘, 사이버 공방의 4대 경쟁축과 한국군의 구조 개편 과제를 제시한다.",
+    "summary_en": "Analyzes RAND WRA4004-1 (2025.7) across mass vs. quality, concealment vs. detection, centralized vs. distributed C2, and cyber offense-defense, outlining structural tasks for ROK forces.",
+    "url": "https://www.sejong.org/web/boad/1/egoread.php?bd=1&seq=12358",
+    "verified": true,
+    "topic": "국내동향",
+    "period": "2025",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "군사전략",
+      "안보위협"
+    ],
+    "tags": [
+      "MUM-T 개념",
+      "사이버보안·항재밍",
+      "AI·LLM 자율"
+    ],
+    "summary_easy": "세종연구소 (주광섭)(2025-08-20): RAND 'An AI Revolution in Military Affairs?'(WRA4004-1, 2025.7)를 분석해 양 vs 질, 은폐 vs 탐지, 중앙집중 vs 분산 지휘, 사이버 공방의 4대.",
+    "summary_easy_en": "세종연구소 (주광섭) (2025-08-20): Analyzes RAND WRA4004-1 (2025.7) across mass vs. quality, concealment vs. detection, centralized vs. distributed C2,.",
+    "summary_easy_detail": "[국내 안보 씽크탱크] 세종연구소 (주광섭)(2025-08-20) 발간 'RAND 보고서가 본 미래전 4대 경쟁축과 한국군 과제 (세종포커스)'. RAND 'An AI Revolution in Military Affairs?'(WRA4004-1, 2025.7)를 분석해 양 vs 질, 은폐 vs 탐지, 중앙집중 vs 분산 지휘, 사이버 공방의 4대 경쟁축과 한국군의 구조 개편 과제를 제시한다. 전략 제언 연계 포인트: 강한 일치·보완: 기술축 2·5(기만 전력·상시 레드팀·공급망 보안 추가).",
+    "summary_easy_detail_en": "[국내 안보 씽크탱크] 세종연구소 (주광섭) (2025-08-20): 'Four Competitive Axes of Future Warfare in RAND Report and ROK Tasks'. Analyzes RAND WRA4004-1 (2025.7) across mass vs. quality, concealment vs. detection, centralized vs. distributed C2, and cyber offense-defense, outlining structural tasks for ROK forces. Cross-link: 강한 일치·보완: 기술축 2·5(기만 전력·상시 레드팀·공급망 보안 추가).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-08",
+    "source_category": "국내 안보 씽크탱크",
+    "source_tags": [
+      "합동/MUM-T",
+      "C2/분산지휘",
+      "사이버/레드팀"
+    ],
+    "cross_link": "강한 일치·보완: 기술축 2·5(기만 전력·상시 레드팀·공급망 보안 추가)"
+  },
+  {
+    "id": "#460",
+    "category": "연구·분석",
+    "date": "2026-12-03",
+    "org": "국가안보전략연구원(INSS)",
+    "title": "피지컬 AI의 보안 위협과 국가적 대응 방향",
+    "title_en": "Security Threats of Physical AI and National Response Directions",
+    "summary": "2026년 3대 메가프로젝트로 지정된 피지컬 AI의 국방·제조 확산에 따른 보안 위협과 국가 차원의 대응 방향을 분석한다.",
+    "summary_en": "Analyzes security threats and national countermeasures arising from the defense and manufacturing proliferation of physical AI designated among 2026 mega-projects.",
+    "url": "https://www.inss.re.kr/upload/bbs/BBSA05/202612/F20261214140631728.pdf",
+    "verified": true,
+    "topic": "국내동향",
+    "period": "2026",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "안보위협",
+      "기술개발"
+    ],
+    "tags": [
+      "AI·LLM 자율",
+      "사이버보안·항재밍"
+    ],
+    "summary_easy": "국가안보전략연구원(INSS)(2026-12-03): 2026년 3대 메가프로젝트로 지정된 피지컬 AI의 국방·제조 확산에 따른 보안 위협과 국가 차원의 대응 방향을 분석한다.",
+    "summary_easy_en": "국가안보전략연구원(INSS) (2026-12-03): Analyzes security threats and national countermeasures arising from the defense and manufacturing proliferation .",
+    "summary_easy_detail": "[국내 안보 씽크탱크] 국가안보전략연구원(INSS)(2026-12-03) 발간 '피지컬 AI의 보안 위협과 국가적 대응 방향'. 2026년 3대 메가프로젝트로 지정된 피지컬 AI의 국방·제조 확산에 따른 보안 위협과 국가 차원의 대응 방향을 분석한다. 전략 제언 연계 포인트: 보완 필요: 기술축 3·5(피지컬 AI·자율체계 보안 검증 강화).",
+    "summary_easy_detail_en": "[국내 안보 씽크탱크] 국가안보전략연구원(INSS) (2026-12-03): 'Security Threats of Physical AI and National Response Directions'. Analyzes security threats and national countermeasures arising from the defense and manufacturing proliferation of physical AI designated among 2026 mega-projects. Cross-link: 보완 필요: 기술축 3·5(피지컬 AI·자율체계 보안 검증 강화).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-10",
+    "source_category": "국내 안보 씽크탱크",
+    "source_tags": [
+      "피지컬 AI",
+      "사이버/보안",
+      "인프라/데이터"
+    ],
+    "cross_link": "보완 필요: 기술축 3·5(피지컬 AI·자율체계 보안 검증 강화)"
+  },
+  {
+    "id": "#461",
+    "category": "해외",
+    "date": "2025-08-12",
+    "org": "RAND Corporation (NSRD)",
+    "title": "The People's Liberation Army's Approach to Manned-Unmanned Teaming",
+    "title_en": "The People's Liberation Army's Approach to Manned-Unmanned Teaming",
+    "summary": "중국 인민해방군(PLA)의 공개 1차 문헌을 바탕으로 공중 우세 확보를 위한 AI·자율 기반 유·무인 협업(MUM-T) 접근 전략을 분석한다.",
+    "summary_en": "RAND NSRD report analyzing PLA public primary sources on AI-enabled autonomous manned-unmanned teaming strategies for air superiority.",
+    "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA3900/RRA3906-1/RAND_RRA3906-1.pdf",
+    "verified": true,
+    "topic": "해외동향",
+    "period": "2025",
+    "domains": [
+      "공군",
+      "합동"
+    ],
+    "pillars": [
+      "안보위협",
+      "군사전략"
+    ],
+    "tags": [
+      "해외 CCA·동향",
+      "MUM-T 개념",
+      "AI·LLM 자율"
+    ],
+    "summary_easy": "RAND Corporation (NSRD)(2025-08-12): 중국 인민해방군(PLA)의 공개 1차 문헌을 바탕으로 공중 우세 확보를 위한 AI·자율 기반 유·무인 협업(MUM-T) 접근 전략을 분석한다.",
+    "summary_easy_en": "RAND Corporation (NSRD) (2025-08-12): RAND NSRD report analyzing PLA public primary sources on AI-enabled autonomous manned-unmanned teaming s.",
+    "summary_easy_detail": "[해외 국방 씽크탱크] RAND Corporation (NSRD)(2025-08-12) 발간 'The People's Liberation Army's Approach to Manned-Unmanned Teaming'. 중국 인민해방군(PLA)의 공개 1차 문헌을 바탕으로 공중 우세 확보를 위한 AI·자율 기반 유·무인 협업(MUM-T) 접근 전략을 분석한다. 전략 제언 연계 포인트: 배경 보강: 섹션 3(역내 주변국의 MUM-T 경쟁 구도 참고).",
+    "summary_easy_detail_en": "[해외 국방 씽크탱크] RAND Corporation (NSRD) (2025-08-12): 'The People's Liberation Army's Approach to Manned-Unmanned Teaming'. RAND NSRD report analyzing PLA public primary sources on AI-enabled autonomous manned-unmanned teaming strategies for air superiority. Cross-link: 배경 보강: 섹션 3(역내 주변국의 MUM-T 경쟁 구도 참고).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-11",
+    "source_category": "해외 국방 씽크탱크",
+    "source_tags": [
+      "합동/MUM-T",
+      "동아시아 안보",
+      "AI/자율"
+    ],
+    "cross_link": "배경 보강: 섹션 3(역내 주변국의 MUM-T 경쟁 구도 참고)"
+  },
+  {
+    "id": "#462",
+    "category": "해외",
+    "date": "2024-08-06",
+    "org": "CSIS (전략국제문제연구소)",
+    "title": "The Department of Defense's Collaborative Combat Aircraft Program",
+    "title_en": "The Department of Defense's Collaborative Combat Aircraft Program",
+    "summary": "XQ-58/Skyborg에서 CCA로 이어지는 미 국방부 무인 협동전투기 사업의 경쟁 체제, 양산 전환, 민간 기업 자비 투자 유인 구조를 평가한다.",
+    "summary_en": "CSIS assessment of the US DoD CCA program evolving from XQ-58/Skyborg, examining competition, production transition, and commercial private investment incentives.",
+    "url": "https://www.csis.org/analysis/department-defenses-collaborative-combat-aircraft-program-good-news-bad-news-and",
+    "verified": true,
+    "topic": "해외동향",
+    "period": "2024",
+    "domains": [
+      "공군"
+    ],
+    "pillars": [
+      "정책·예산",
+      "군사전략"
+    ],
+    "tags": [
+      "해외 CCA·동향",
+      "국방예산·RFP"
+    ],
+    "summary_easy": "CSIS (전략국제문제연구소)(2024-08-06): XQ-58/Skyborg에서 CCA로 이어지는 미 국방부 무인 협동전투기 사업의 경쟁 체제, 양산 전환, 민간 기업 자비 투자 유인 구조를 평가한다.",
+    "summary_easy_en": "CSIS (전략국제문제연구소) (2024-08-06): CSIS assessment of the US DoD CCA program evolving from XQ-58/Skyborg, examining competition, production transi.",
+    "summary_easy_detail": "[해외 국방 씽크탱크] CSIS (전략국제문제연구소)(2024-08-06) 발간 'The Department of Defense's Collaborative Combat Aircraft Program'. XQ-58/Skyborg에서 CCA로 이어지는 미 국방부 무인 협동전투기 사업의 경쟁 체제, 양산 전환, 민간 기업 자비 투자 유인 구조를 평가한다. 전략 제언 연계 포인트: 강한 일치: 기술축 2·전략 축 2·3(저비용 경쟁 양산·민간 참여).",
+    "summary_easy_detail_en": "[해외 국방 씽크탱크] CSIS (전략국제문제연구소) (2024-08-06): 'The Department of Defense's Collaborative Combat Aircraft Program'. CSIS assessment of the US DoD CCA program evolving from XQ-58/Skyborg, examining competition, production transition, and commercial private investment incentives. Cross-link: 강한 일치: 기술축 2·전략 축 2·3(저비용 경쟁 양산·민간 참여).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-12",
+    "source_category": "해외 국방 씽크탱크",
+    "source_tags": [
+      "CCA",
+      "신속획득/SW",
+      "저비용 소모성"
+    ],
+    "cross_link": "강한 일치: 기술축 2·전략 축 2·3(저비용 경쟁 양산·민간 참여)"
+  },
+  {
+    "id": "#463",
+    "category": "해외",
+    "date": "2024-10-29",
+    "org": "CSIS (전략국제문제연구소)",
+    "title": "Cockpit or Command Center? C2 Options for Collaborative Combat Aircraft",
+    "title_en": "Cockpit or Command Center? C2 Options for Collaborative Combat Aircraft",
+    "summary": "다수 CCA 네트워크의 지휘통제 권한을 조종석(로열 윙맨)에 둘지 중앙 지휘소(CAOC)에 둘지에 따른 교리·통신·전장 적응성 트레이드오프를 분석한다.",
+    "summary_en": "CSIS study comparing doctrine, communications, and adaptability trade-offs between placing CCA C2 authority in the cockpit versus a centralized command center (CAOC).",
+    "url": "https://www.csis.org/analysis/cockpit-or-command-center-c2-options-collaborative-combat-aircraft",
+    "verified": true,
+    "topic": "해외동향",
+    "period": "2024",
+    "domains": [
+      "공군",
+      "합동"
+    ],
+    "pillars": [
+      "군사전략",
+      "기술개발"
+    ],
+    "tags": [
+      "해외 CCA·동향",
+      "인간-기계 협업(HMI)",
+      "MUM-T 개념"
+    ],
+    "summary_easy": "CSIS (전략국제문제연구소)(2024-10-29): 다수 CCA 네트워크의 지휘통제 권한을 조종석(로열 윙맨)에 둘지 중앙 지휘소(CAOC)에 둘지에 따른 교리·통신·전장 적응성 트레이드오프를 분석한다.",
+    "summary_easy_en": "CSIS (전략국제문제연구소) (2024-10-29): CSIS study comparing doctrine, communications, and adaptability trade-offs between placing CCA C2 authority in .",
+    "summary_easy_detail": "[해외 국방 씽크탱크] CSIS (전략국제문제연구소)(2024-10-29) 발간 'Cockpit or Command Center? C2 Options for Collaborative Combat Aircraft'. 다수 CCA 네트워크의 지휘통제 권한을 조종석(로열 윙맨)에 둘지 중앙 지휘소(CAOC)에 둘지에 따른 교리·통신·전장 적응성 트레이드오프를 분석한다. 전략 제언 연계 포인트: 보완 필요: 열린 질문·전략 축 1(조종석 vs 지휘소 C2 배치 딜레마).",
+    "summary_easy_detail_en": "[해외 국방 씽크탱크] CSIS (전략국제문제연구소) (2024-10-29): 'Cockpit or Command Center? C2 Options for Collaborative Combat Aircraft'. CSIS study comparing doctrine, communications, and adaptability trade-offs between placing CCA C2 authority in the cockpit versus a centralized command center (CAOC). Cross-link: 보완 필요: 열린 질문·전략 축 1(조종석 vs 지휘소 C2 배치 딜레마).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-13",
+    "source_category": "해외 국방 씽크탱크",
+    "source_tags": [
+      "CCA",
+      "C2/분산지휘",
+      "합동/MUM-T"
+    ],
+    "cross_link": "보완 필요: 열린 질문·전략 축 1(조종석 vs 지휘소 C2 배치 딜레마)"
+  },
+  {
+    "id": "#464",
+    "category": "해외",
+    "date": "2025",
+    "org": "CNAS (신미국안보센터)",
+    "title": "Behind the Front Line: Agentic AI for Defense Logistics and Planning",
+    "title_en": "Behind the Front Line: Agentic AI for Defense Logistics and Planning",
+    "summary": "전투 플랫폼 외 군수·정비·작전계획 영역에서의 에이전틱 AI 도입, 실시간 데이터 통합, 운용자 교육 및 신뢰 확보 과제를 다룬다.",
+    "summary_en": "CNAS report examining agentic AI adoption for military logistics, maintenance (MRO), and operational planning, including real-time data integration and operator trust.",
+    "url": "https://www.cnas.org/publications/reports/behind-the-front-line",
+    "verified": true,
+    "topic": "해외동향",
+    "period": "2025",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "기술개발",
+      "제도개선"
+    ],
+    "tags": [
+      "AI·LLM 자율",
+      "해외 CCA·동향"
+    ],
+    "summary_easy": "CNAS (신미국안보센터)(2025): 전투 플랫폼 외 군수·정비·작전계획 영역에서의 에이전틱 AI 도입, 실시간 데이터 통합, 운용자 교육 및 신뢰 확보 과제를 다룬다.",
+    "summary_easy_en": "CNAS (신미국안보센터) (2025): CNAS report examining agentic AI adoption for military logistics, maintenance (MRO), and operational planning, includin.",
+    "summary_easy_detail": "[해외 국방 씽크탱크] CNAS (신미국안보센터)(2025) 발간 'Behind the Front Line: Agentic AI for Defense Logistics and Planning'. 전투 플랫폼 외 군수·정비·작전계획 영역에서의 에이전틱 AI 도입, 실시간 데이터 통합, 운용자 교육 및 신뢰 확보 과제를 다룬다. 전략 제언 연계 포인트: 보완 필요: 장기 과제(대량 무인체계 MRO·지속지원 AI 전환).",
+    "summary_easy_detail_en": "[해외 국방 씽크탱크] CNAS (신미국안보센터) (2025): 'Behind the Front Line: Agentic AI for Defense Logistics and Planning'. CNAS report examining agentic AI adoption for military logistics, maintenance (MRO), and operational planning, including real-time data integration and operator trust. Cross-link: 보완 필요: 장기 과제(대량 무인체계 MRO·지속지원 AI 전환).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-14",
+    "source_category": "해외 국방 씽크탱크",
+    "source_tags": [
+      "지속지원/MRO",
+      "에이전틱 AI",
+      "인프라/데이터"
+    ],
+    "cross_link": "보완 필요: 장기 과제(대량 무인체계 MRO·지속지원 AI 전환)"
+  },
+  {
+    "id": "#465",
+    "category": "해외",
+    "date": "2026-02-17",
+    "org": "NATO STO (Information Systems Technology Panel)",
+    "title": "AI Security and Assurance for Military Systems (STO-MP-IST-210)",
+    "title_en": "AI Security and Assurance for Military Systems (STO-MP-IST-210)",
+    "summary": "군사 AI 시스템의 보안성·신뢰성·보증(Assurance) 검증 체계를 다룬 NATO 과학기술기구 공개 회의 논문집이다.",
+    "summary_en": "NATO Science and Technology Organization proceedings covering security, reliability, and assurance verification frameworks for military AI systems.",
+    "url": "https://www.sto.nato.int/document/ai-security-and-assurance-for-military-systems/",
+    "verified": true,
+    "topic": "해외동향",
+    "period": "2026",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "안보위협",
+      "제도개선"
+    ],
+    "tags": [
+      "사이버보안·항재밍",
+      "AI·LLM 자율",
+      "감항인증·M&S"
+    ],
+    "summary_easy": "NATO STO (Information Systems Technology Panel)(2026-02-17): 군사 AI 시스템의 보안성·신뢰성·보증(Assurance) 검증 체계를 다룬 NATO 과학기술기구 공개 회의 논문집이다.",
+    "summary_easy_en": "NATO STO (Information Systems Technology Panel) (2026-02-17): NATO Science and Technology Organization proceedings covering security, reliabil.",
+    "summary_easy_detail": "[해외 다자 국방연구기구] NATO STO (Information Systems Technology Panel)(2026-02-17) 발간 'AI Security and Assurance for Military Systems (STO-MP-IST-210)'. 군사 AI 시스템의 보안성·신뢰성·보증(Assurance) 검증 체계를 다룬 NATO 과학기술기구 공개 회의 논문집이다. 전략 제언 연계 포인트: 강한 일치·보완: 기술축 5·전략 축 4(AI 보안·보증 인증 체계).",
+    "summary_easy_detail_en": "[해외 다자 국방연구기구] NATO STO (Information Systems Technology Panel) (2026-02-17): 'AI Security and Assurance for Military Systems (STO-MP-IST-210)'. NATO Science and Technology Organization proceedings covering security, reliability, and assurance verification frameworks for military AI systems. Cross-link: 강한 일치·보완: 기술축 5·전략 축 4(AI 보안·보증 인증 체계).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-15",
+    "source_category": "해외 다자 국방연구기구",
+    "source_tags": [
+      "AI 보안/보증",
+      "사이버/보안",
+      "윤리/RoE"
+    ],
+    "cross_link": "강한 일치·보완: 기술축 5·전략 축 4(AI 보안·보증 인증 체계)"
+  },
+  {
+    "id": "#466",
+    "category": "해외",
+    "date": "2025-11-27",
+    "org": "NATO STO (Modelling and Simulation Group)",
+    "title": "Orchestrating Manned-Unmanned Missions Using AI-Based Tasking System Across Multi-Domain Operations in M&S (STO-MP-MSG-229-11)",
+    "title_en": "Orchestrating Manned-Unmanned Missions Using AI-Based Tasking System in M&S (STO-MP-MSG-229-11)",
+    "summary": "다영역 작전 M&S 환경에서 머신러닝 기반 태스킹 시스템을 활용해 유·무인 복합 임무를 오케스트레이션하고 상호운용성을 높이는 연구다.",
+    "summary_en": "NATO STO Modelling and Simulation Group paper demonstrating ML-based tasking to orchestrate manned-unmanned multi-domain missions and improve interoperability.",
+    "url": "https://www.sto.nato.int/document/orchestrating-manned-unmanned-missions-using-ai-based-tasking-system-across-multi-domain-operations-in-ms/",
+    "verified": true,
+    "topic": "해외동향",
+    "period": "2025",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "기술개발",
+      "군사전략"
+    ],
+    "tags": [
+      "감항인증·M&S",
+      "MUM-T 개념",
+      "AI·LLM 자율"
+    ],
+    "summary_easy": "NATO STO (Modelling and Simulation Group)(2025-11-27): 다영역 작전 M&S 환경에서 머신러닝 기반 태스킹 시스템을 활용해 유·무인 복합 임무를 오케스트레이션하고 상호운용성을 높이는 연구다.",
+    "summary_easy_en": "NATO STO (Modelling and Simulation Group) (2025-11-27): NATO STO Modelling and Simulation Group paper demonstrating ML-based tasking to orches.",
+    "summary_easy_detail": "[해외 다자 국방연구기구] NATO STO (Modelling and Simulation Group)(2025-11-27) 발간 'Orchestrating Manned-Unmanned Missions Using AI-Based Tasking System Across Multi-Domain Operations in M&S (STO-MP-MSG-229-11)'. 다영역 작전 M&S 환경에서 머신러닝 기반 태스킹 시스템을 활용해 유·무인 복합 임무를 오케스트레이션하고 상호운용성을 높이는 연구다. 전략 제언 연계 포인트: 강한 일치: 기술축 5(합동 디지털 트윈·M&S 기반 검증).",
+    "summary_easy_detail_en": "[해외 다자 국방연구기구] NATO STO (Modelling and Simulation Group) (2025-11-27): 'Orchestrating Manned-Unmanned Missions Using AI-Based Tasking System in M&S (STO-MP-MSG-229-11)'. NATO STO Modelling and Simulation Group paper demonstrating ML-based tasking to orchestrate manned-unmanned multi-domain missions and improve interoperability. Cross-link: 강한 일치: 기술축 5(합동 디지털 트윈·M&S 기반 검증).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-16",
+    "source_category": "해외 다자 국방연구기구",
+    "source_tags": [
+      "합동/MUM-T",
+      "M&S/디지털 트윈",
+      "MOSA/표준"
+    ],
+    "cross_link": "강한 일치: 기술축 5(합동 디지털 트윈·M&S 기반 검증)"
+  },
+  {
+    "id": "#467",
+    "category": "해외",
+    "date": "2025-12-02",
+    "org": "미 국방부 DIU (Defense Innovation Unit)",
+    "title": "DIU's Blue UAS List To Transition to DCMA",
+    "title_en": "DIU's Blue UAS List To Transition to DCMA",
+    "summary": "39종 이상의 검증된 상용 무인기 체계와 165개 부품을 포함한 Blue UAS 인증목록을 국방계약관리청(DCMA)으로 이관해 대규모 조달 경로로 전환하는 사례를 설명한다.",
+    "summary_en": "Documents transitioning the Blue UAS cleared list (39+ commercial UAV systems and 165 components) from DIU to DCMA to scale rapid commercial drone procurement.",
+    "url": "https://www.diu.mil/latest/dius-blue-uas-list-to-transition-to-dcma",
+    "verified": true,
+    "topic": "해외동향",
+    "period": "2025",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "제도개선",
+      "정책·예산"
+    ],
+    "tags": [
+      "해외 CCA·동향",
+      "감항인증·M&S",
+      "국방예산·RFP"
+    ],
+    "summary_easy": "미 국방부 DIU (Defense Innovation Unit)(2025-12-02): 39종 이상의 검증된 상용 무인기 체계와 165개 부품을 포함한 Blue UAS 인증목록을 국방계약관리청(DCMA)으로 이관해 대규모 조달 경로로 전환하는.",
+    "summary_easy_en": "미 국방부 DIU (Defense Innovation Unit) (2025-12-02): Documents transitioning the Blue UAS cleared list (39+ commercial UAV systems and 165 compon.",
+    "summary_easy_detail": "[해외 국방 혁신기관] 미 국방부 DIU (Defense Innovation Unit)(2025-12-02) 발간 'DIU's Blue UAS List To Transition to DCMA'. 39종 이상의 검증된 상용 무인기 체계와 165개 부품을 포함한 Blue UAS 인증목록을 국방계약관리청(DCMA)으로 이관해 대규모 조달 경로로 전환하는 사례를 설명한다. 전략 제언 연계 포인트: 보완 참고: 전략 축 3(신속시범→대량조달 스케일업 경로).",
+    "summary_easy_detail_en": "[해외 국방 혁신기관] 미 국방부 DIU (Defense Innovation Unit) (2025-12-02): 'DIU's Blue UAS List To Transition to DCMA'. Documents transitioning the Blue UAS cleared list (39+ commercial UAV systems and 165 components) from DIU to DCMA to scale rapid commercial drone procurement. Cross-link: 보완 참고: 전략 축 3(신속시범→대량조달 스케일업 경로).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-17",
+    "source_category": "해외 국방 혁신기관",
+    "source_tags": [
+      "신속획득/SW",
+      "인증/스케일업",
+      "상용 드론"
+    ],
+    "cross_link": "보완 참고: 전략 축 3(신속시범→대량조달 스케일업 경로)"
+  },
+  {
+    "id": "#468",
+    "category": "해외",
+    "date": "2024-03",
+    "org": "미 국방부 (CDAO / 합동참모본부)",
+    "title": "DoD FY2025 Budget Justification — The Joint Staff (CDAO / CJADC2)",
+    "title_en": "DoD FY2025 Budget Justification — The Joint Staff (CDAO / CJADC2)",
+    "summary": "CDAO의 CJADC2 데이터 통합 계층(DIL) 연동과 합동 AI 기반 투자를 명시한 미 국방부 공식 예산 설명서다.",
+    "summary_en": "Official US DoD budget justification specifying CDAO CJADC2 Data Integration Layer (DIL) integration and joint AI infrastructure investments.",
+    "url": "https://comptroller.defense.gov/Portals/45/Documents/defbudget/FY2025/budget_justification/pdfs/03_RDT_and_E/RDTE_TJS_PB_2025.pdf",
+    "verified": true,
+    "topic": "해외동향",
+    "period": "2024",
+    "domains": [
+      "합동"
+    ],
+    "pillars": [
+      "정책·예산",
+      "기술개발"
+    ],
+    "tags": [
+      "해외 CCA·동향",
+      "전술통신·Link-K",
+      "국방예산·RFP"
+    ],
+    "summary_easy": "미 국방부 (CDAO / 합동참모본부)(2024-03): CDAO의 CJADC2 데이터 통합 계층(DIL) 연동과 합동 AI 기반 투자를 명시한 미 국방부 공식 예산 설명서다.",
+    "summary_easy_en": "미 국방부 (CDAO / 합동참모본부) (2024-03): Official US DoD budget justification specifying CDAO CJADC2 Data Integration Layer (DIL) integration and join.",
+    "summary_easy_detail": "[해외 국방 예산·정책] 미 국방부 (CDAO / 합동참모본부)(2024-03) 발간 'DoD FY2025 Budget Justification — The Joint Staff (CDAO / CJADC2)'. CDAO의 CJADC2 데이터 통합 계층(DIL) 연동과 합동 AI 기반 투자를 명시한 미 국방부 공식 예산 설명서다. 전략 제언 연계 포인트: 강한 일치: 섹션 4(합동 데이터 통합 거버넌스·예산 연계).",
+    "summary_easy_detail_en": "[해외 국방 예산·정책] 미 국방부 (CDAO / 합동참모본부) (2024-03): 'DoD FY2025 Budget Justification — The Joint Staff (CDAO / CJADC2)'. Official US DoD budget justification specifying CDAO CJADC2 Data Integration Layer (DIL) integration and joint AI infrastructure investments. Cross-link: 강한 일치: 섹션 4(합동 데이터 통합 거버넌스·예산 연계).",
+    "added_month": "2026-12",
+    "added_date": "2026-12-28",
+    "strategic_ref": true,
+    "source_ref_id": "src-18",
+    "source_category": "해외 국방 예산·정책",
+    "source_tags": [
+      "거버넌스",
+      "CJADC2",
+      "인프라/데이터"
+    ],
+    "cross_link": "강한 일치: 섹션 4(합동 데이터 통합 거버넌스·예산 연계)"
   }
 ]

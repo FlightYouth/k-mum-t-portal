@@ -14,17 +14,17 @@
       {
         "num": "Insight 01",
         "title": "국내 K-MUM-T 동향",
-        "summary": "\"AI·유무인 복합체계 운용 기반 마련\"… 국방부, '국방 5G 특화망' 공 (#435)"
+        "summary": "\"AI·유무인 복합체계 운용 기반 마련\"… 국방부, '국방 5G 특화망' 공식 개통 (#435)"
       },
       {
         "num": "Insight 02",
         "title": "해외 공중 CCA · 전력 동향",
-        "summary": "Sweden and Germany Agree on Taurus NEO Dev · NASA Administrator Quotes Emperor Palpatin (#448, #437, #432)"
+        "summary": "USAF Aims to Secure Tactical Comms for… · X-BAT VTOL Stealth Drone’s Engine Test Shows… (#421, #418, #415)"
       },
       {
         "num": "Insight 03",
         "title": "지상·해양 자율 및 다영역 기술",
-        "summary": "Gaining Time at Sea: HAVELSAN’s Approach t · Kraken Opens First U.S. Manufacturing Faci (#420, #419, #417)"
+        "summary": "Kraken Opens First U.S. Manufacturing Facility… · Leidos to Supply More Than 40 Sea Dart UUVs to… (#419, #417, #416)"
       }
     ],
     "themes": [
@@ -37,12 +37,12 @@
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 3군 로드맵 →",
+            "label": "K-MUM-T · 3군 로드맵 →",
             "tab": "domains",
             "sub": "air"
           },
           {
-            "label": "3. 핵심 기술 · AI 자율 →",
+            "label": "핵심 기술 · AI 자율 →",
             "tab": "tech",
             "sub": "ai"
           }
@@ -52,55 +52,55 @@
         ],
         "photo": {
           "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
-          "fallback": "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
+          "fallback": "./assets/hero_mumt_tridomain.jpg",
           "alt": "K-MUM-T 국내 유·무인 복합체계 동향",
           "cap": "드론매거진 뉴스 · \"AI·유무인 복합체계 운용 기반 마련\"… 국방부, '국방 5G 특화망' 공식 개통 (#435)"
         }
       },
       {
         "num": "INSIGHT 02 · 해외 공중 CCA · 전력 동향",
-        "title": "글로벌 CCA·무인전투기 실증 및 작전 운용 (22건)",
-        "datePill": "2026.12.21 ~ 12.25 · 22건",
+        "title": "글로벌 CCA·무인전투기 실증 및 작전 운용 (20건)",
+        "datePill": "2026.12.21 ~ 12.25 · 20건",
         "points": [
-          "<strong>The Aviationist (#448)</strong>: Sweden and Germany Agree on Taurus NEO Development and Procurement — The Aviationist 보도: Sweden and Germany Agree on Taurus NEO Development and Procurement 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-          "<strong>The War Zone (TWZ) (#437)</strong>: NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report — The War Zone (TWZ) 보도: NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-          "<strong>The War Zone (TWZ) (#432)</strong>: USS Pinckney Getting SPY-6 Radar To Go With Its Super Electronic Warfare System — The War Zone (TWZ) 보도: USS Pinckney Getting SPY-6 Radar To Go With Its Super Electronic Warfare System 관련 최신 유·무인 복합체계(MUM-T) 동향입니다."
+          "<strong>Air & Space Forces Magazine (#421)</strong>: USAF Aims to Secure Tactical Comms for Operators, Drones Against Quantum Attack — Air & Space Forces Magazine 보도: USAF Aims to Secure Tactical Comms for Operators, Drones Against Quantum Attack 관련 최신 유·무인 복합체계(MUM-T) 동향입.",
+          "<strong>The War Zone (TWZ) (#418)</strong>: X-BAT VTOL Stealth Drone’s Engine Test Shows Crucial Design Feature — The War Zone (TWZ) 보도: X-BAT VTOL Stealth Drone’s Engine Test Shows Crucial Design Feature 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
+          "<strong>Breaking Defense (#415)</strong>: In Middle East, a year of strategic alliances, conflicts and drones: 2026 in review — Breaking Defense 보도: In Middle East, a year of strategic alliances, conflicts and drones: 2026 in review 관련 최신 유·무인 복합체계(MUM-T) 동향입니다."
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 미국 →",
+            "label": "해외 동향 · 미국 →",
             "tab": "global",
             "sub": "us"
           },
           {
-            "label": "2. K-MUM-T · 육군 로드맵 →",
+            "label": "K-MUM-T · 육군 로드맵 →",
             "tab": "domains",
             "sub": "army"
           },
           {
-            "label": "2. K-MUM-T · 해군 로드맵 →",
+            "label": "K-MUM-T · 해군 로드맵 →",
             "tab": "domains",
             "sub": "navy"
           },
           {
-            "label": "3. 핵심 기술 · AI 자율 →",
+            "label": "핵심 기술 · AI 자율 →",
             "tab": "tech",
             "sub": "ai"
           }
         ],
         "cites": [
-          "#448",
-          "#437",
-          "#432",
-          "#436",
-          "#434",
-          "#430"
+          "#421",
+          "#418",
+          "#415",
+          "#414",
+          "#413",
+          "#424"
         ],
         "photo": {
-          "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
-          "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+          "url": "./assets/media/cca_flight_ops.webp",
+          "fallback": "./assets/media/multidomain_f35_cca.webp",
           "alt": "해외 공중 CCA 유·무인 협업 비행",
-          "cap": "The Aviationist · Sweden and Germany Agree on Taurus NEO Development and Procu (#448)"
+          "cap": "Air & Space Forces Magazine · USAF Aims to Secure Tactical Comms for Operators, Drones… (#421)"
         }
       },
       {
@@ -108,33 +108,33 @@
         "title": "육·해상 무인체계 및 핵심 기반기술 확장 (4건)",
         "datePill": "2026.12.21 · 4건",
         "points": [
-          "<strong>Naval News (#420)</strong>: Gaining Time at Sea: HAVELSAN’s Approach to Surface Naval Command and Control — Naval News 보도: Gaining Time at Sea: HAVELSAN’s Approach to Surface Naval Command and Control 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
           "<strong>Naval News (#419)</strong>: Kraken Opens First U.S. Manufacturing Facility for USV Production — Naval News 보도: Kraken Opens First U.S. Manufacturing Facility for USV Production 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
-          "<strong>Naval News (#417)</strong>: Leidos to Supply More Than 40 Sea Dart UUVs to US Navy — Naval News 보도: Leidos to Supply More Than 40 Sea Dart UUVs to US Navy 관련 최신 유·무인 복합체계(MUM-T) 동향입니다."
+          "<strong>Naval News (#417)</strong>: Leidos to Supply More Than 40 Sea Dart UUVs to US Navy — Naval News 보도: Leidos to Supply More Than 40 Sea Dart UUVs to US Navy 관련 최신 유·무인 복합체계(MUM-T) 동향입니다.",
+          "<strong>Naval News (#416)</strong>: Marcurius Wins $28M Award to Build Production USVs for USSOCOM — Naval News 보도: Marcurius Wins $28M Award to Build Production USVs for USSOCOM 관련 최신 유·무인 복합체계(MUM-T) 동향입니다."
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 해군 로드맵 →",
+            "label": "K-MUM-T · 해군 로드맵 →",
             "tab": "domains",
             "sub": "navy"
           },
           {
-            "label": "3. 핵심 기술 · AI 자율 →",
+            "label": "핵심 기술 · AI 자율 →",
             "tab": "tech",
             "sub": "ai"
           }
         ],
         "cites": [
-          "#420",
           "#419",
           "#417",
-          "#416"
+          "#416",
+          "#420"
         ],
         "photo": {
-          "url": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
-          "fallback": "https://i.ytimg.com/vi/H6FAZspBjBQ/hqdefault.jpg",
+          "url": "./assets/media/multidomain_f35_cca.webp",
+          "fallback": "./assets/hero_mumt_tridomain.jpg",
           "alt": "다영역 유·무인 복합체계 작전",
-          "cap": "Naval News · Gaining Time at Sea: HAVELSAN’s Approach to Surface Naval Co (#420)"
+          "cap": "Naval News · Kraken Opens First U.S. Manufacturing Facility for USV… (#419)"
         }
       }
     ],
@@ -142,12 +142,12 @@
       {
         "warn": false,
         "title": "🎯 2026-52주차 K-MUM-T 전략 시사점 · 해외 CCA·동향, AI·LLM 자율, 무인수상정(USV)",
-        "body": "이번 주 검증 아카이브 27건(국내 1건 · 해외 26건)은 <strong>해외 CCA·동향, AI·LLM 자율, 무인수상정(USV)</strong> 중심의 실전·실물화 가속 흐름을 보여줍니다."
+        "body": "이번 주 검증 아카이브 25건(국내 1건 · 해외 24건)은 <strong>해외 CCA·동향, AI·LLM 자율, 무인수상정(USV)</strong> 중심의 실전·실물화 가속 흐름을 보여줍니다."
       },
       {
         "warn": true,
         "title": "⚠️ 후속 추적 포인트 · 유·무인 상호운용성 & 신속획득",
-        "body": "수집된 최신 자료(#448, #437, #432, #436)를 바탕으로 국내 KF-21·K-DEX 전력화와 해외 CCA 실전 교전 검증 간 기술 격차 점검이 필요합니다."
+        "body": "수집된 최신 자료(#421, #418, #415, #414)를 바탕으로 국내 KF-21·K-DEX 전력화와 해외 CCA 실전 교전 검증 간 기술 격차 점검이 필요합니다."
       }
     ],
     "showBackfill": true,
@@ -162,17 +162,17 @@
         {
           "num": "Insight 01",
           "title": "Domestic K-MUM-T Trends",
-          "summary": "\"AI·Manned-Unmanned Teaming (MUM-T) 운용 기반 마련\"… (#435)"
+          "summary": "\"AI·Manned-Unmanned Teaming (MUM-T) 운용 기반 마련\"… MND… (#435)"
         },
         {
           "num": "Insight 02",
           "title": "Global Air CCA & Force Trends",
-          "summary": "Sweden and Germany Agree on Taurus NEO Develop · NASA Administrator Quotes Emperor Palpatine In (#448, #437, #432)"
+          "summary": "USAF Aims to Secure Tactical Comms for Operators… · X-BAT VTOL Stealth Drone’s Engine Test Shows… (#421, #418, #415)"
         },
         {
           "num": "Insight 03",
           "title": "Land/Sea Autonomy & Multi-Domain Tech",
-          "summary": "Gaining Time at Sea: HAVELSAN’s Approach to Su · Kraken Opens First U.S. Manufacturing Facility (#420, #419, #417)"
+          "summary": "Kraken Opens First U.S. Manufacturing Facility for… · Leidos to Supply More Than 40 Sea Dart UUVs to US… (#419, #417, #416)"
         }
       ],
       "themes": [
@@ -185,12 +185,12 @@
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Tri-Domain Roadmap →",
+              "label": "K-MUM-T · Tri-Domain Roadmap →",
               "tab": "domains",
               "sub": "air"
             },
             {
-              "label": "3. Core Tech · AI Autonomy →",
+              "label": "Core Tech · AI Autonomy →",
               "tab": "tech",
               "sub": "ai"
             }
@@ -200,55 +200,55 @@
           ],
           "photo": {
             "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
-            "fallback": "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
+            "fallback": "./assets/hero_mumt_tridomain.jpg",
             "alt": "K-MUM-T Domestic Manned-Unmanned Teaming Systems",
-            "cap": "드론매거진 뉴스 · \"AI·Manned-Unmanned Teaming (MUM-T) 운용 기반 마련\"… MND, '국방 5G 특화망' 공 (#435)"
+            "cap": "드론매거진 뉴스 · \"AI·Manned-Unmanned Teaming (MUM-T) 운용 기반 마련\"… MND, '국방 5G 특화망' 공식… (#435)"
           }
         },
         {
           "num": "INSIGHT 02 · Global Air CCA & Force Trends",
-          "title": "Global CCA & Uncrewed Combat Aircraft Operations (22 items)",
-          "datePill": "2026.12.21 ~ 12.25 · 22 items",
+          "title": "Global CCA & Uncrewed Combat Aircraft Operations (20 items)",
+          "datePill": "2026.12.21 ~ 12.25 · 20 items",
           "points": [
-            "<strong>The Aviationist (#448)</strong>: Sweden and Germany Agree on Taurus NEO Development and Procurement — The Aviationist: Sweden and Germany Agree on Taurus NEO Development and Procurement — Latest verified MUM-T defense update.",
-            "<strong>The War Zone (TWZ) (#437)</strong>: NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report — The War Zone (TWZ): NASA Administrator Quotes Emperor Palpatine In Response To SR-71 Parts Hunt Report — Latest verified MUM-T defense update.",
-            "<strong>The War Zone (TWZ) (#432)</strong>: USS Pinckney Getting SPY-6 Radar To Go With Its Super Electronic Warfare System — The War Zone (TWZ): USS Pinckney Getting SPY-6 Radar To Go With Its Super Electronic Warfare System — Latest verified MUM-T defense update."
+            "<strong>Air & Space Forces Magazine (#421)</strong>: USAF Aims to Secure Tactical Comms for Operators, Drones Against Quantum Attack — Air & Space Forces Magazine: USAF Aims to Secure Tactical Comms for Operators, Drones Against Quantum Attack — Latest verified MUM-T defense update.",
+            "<strong>The War Zone (TWZ) (#418)</strong>: X-BAT VTOL Stealth Drone’s Engine Test Shows Crucial Design Feature — The War Zone (TWZ): X-BAT VTOL Stealth Drone’s Engine Test Shows Crucial Design Feature — Latest verified MUM-T defense update.",
+            "<strong>Breaking Defense (#415)</strong>: In Middle East, a year of strategic alliances, conflicts and drones: 2026 in review — Breaking Defense: In Middle East, a year of strategic alliances, conflicts and drones: 2026 in review — Latest verified MUM-T defense update."
           ],
           "links": [
             {
-              "label": "5. Global Trends · United States →",
+              "label": "Global Trends · United States →",
               "tab": "global",
               "sub": "us"
             },
             {
-              "label": "2. K-MUM-T · Army Roadmap →",
+              "label": "K-MUM-T · Army Roadmap →",
               "tab": "domains",
               "sub": "army"
             },
             {
-              "label": "2. K-MUM-T · Navy Roadmap →",
+              "label": "K-MUM-T · Navy Roadmap →",
               "tab": "domains",
               "sub": "navy"
             },
             {
-              "label": "3. Core Tech · AI Autonomy →",
+              "label": "Core Tech · AI Autonomy →",
               "tab": "tech",
               "sub": "ai"
             }
           ],
           "cites": [
-            "#448",
-            "#437",
-            "#432",
-            "#436",
-            "#434",
-            "#430"
+            "#421",
+            "#418",
+            "#415",
+            "#414",
+            "#413",
+            "#424"
           ],
           "photo": {
-            "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
-            "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+            "url": "./assets/media/cca_flight_ops.webp",
+            "fallback": "./assets/media/multidomain_f35_cca.webp",
             "alt": "Global Air CCA Manned-Unmanned Flight",
-            "cap": "The Aviationist · Sweden and Germany Agree on Taurus NEO Development and Procuremen (#448)"
+            "cap": "Air & Space Forces Magazine · USAF Aims to Secure Tactical Comms for Operators, Drones Against… (#421)"
           }
         },
         {
@@ -256,33 +256,33 @@
           "title": "Land & Maritime Autonomous Systems Expansion (4 items)",
           "datePill": "2026.12.21 · 4 items",
           "points": [
-            "<strong>Naval News (#420)</strong>: Gaining Time at Sea: HAVELSAN’s Approach to Surface Naval Command and Control — Naval News: Gaining Time at Sea: HAVELSAN’s Approach to Surface Naval Command and Control — Latest verified MUM-T defense update.",
             "<strong>Naval News (#419)</strong>: Kraken Opens First U.S. Manufacturing Facility for USV Production — Naval News: Kraken Opens First U.S. Manufacturing Facility for USV Production — Latest verified MUM-T defense update.",
-            "<strong>Naval News (#417)</strong>: Leidos to Supply More Than 40 Sea Dart UUVs to US Navy — Naval News: Leidos to Supply More Than 40 Sea Dart UUVs to US Navy — Latest verified MUM-T defense update."
+            "<strong>Naval News (#417)</strong>: Leidos to Supply More Than 40 Sea Dart UUVs to US Navy — Naval News: Leidos to Supply More Than 40 Sea Dart UUVs to US Navy — Latest verified MUM-T defense update.",
+            "<strong>Naval News (#416)</strong>: Marcurius Wins $28M Award to Build Production USVs for USSOCOM — Naval News: Marcurius Wins $28M Award to Build Production USVs for USSOCOM — Latest verified MUM-T defense update."
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Navy Roadmap →",
+              "label": "K-MUM-T · Navy Roadmap →",
               "tab": "domains",
               "sub": "navy"
             },
             {
-              "label": "3. Core Tech · AI Autonomy →",
+              "label": "Core Tech · AI Autonomy →",
               "tab": "tech",
               "sub": "ai"
             }
           ],
           "cites": [
-            "#420",
             "#419",
             "#417",
-            "#416"
+            "#416",
+            "#420"
           ],
           "photo": {
-            "url": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
-            "fallback": "https://i.ytimg.com/vi/H6FAZspBjBQ/hqdefault.jpg",
+            "url": "./assets/media/multidomain_f35_cca.webp",
+            "fallback": "./assets/hero_mumt_tridomain.jpg",
             "alt": "Multi-Domain Manned-Unmanned Operations",
-            "cap": "Naval News · Gaining Time at Sea: HAVELSAN’s Approach to Surface Naval Command (#420)"
+            "cap": "Naval News · Kraken Opens First U.S. Manufacturing Facility for USV Production (#419)"
           }
         }
       ],
@@ -290,12 +290,12 @@
         {
           "warn": false,
           "title": "🎯 2026-W52 Strategic Takeaway · Global CCA Trends, AI / LLM Autonomy, USV",
-          "body": "This week's 27 verified sources (1 domestic, 26 international) highlight accelerating operationalization in <strong>Global CCA Trends, AI / LLM Autonomy, USV</strong>."
+          "body": "This week's 25 verified sources (1 domestic, 24 international) highlight accelerating operationalization in <strong>Global CCA Trends, AI / LLM Autonomy, USV</strong>."
         },
         {
           "warn": true,
           "title": "⚠️ Watchpoint · Manned-Unmanned Interoperability & Rapid Fielding",
-          "body": "Latest sources (#448, #437, #432, #436) underscore benchmarking domestic KF-21/K-DEX fielding against live-fire overseas CCA integration."
+          "body": "Latest sources (#421, #418, #415, #414) underscore benchmarking domestic KF-21/K-DEX fielding against live-fire overseas CCA integration."
         }
       ]
     }
@@ -336,22 +336,22 @@
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 미국 →",
+            "label": "해외 동향 · 미국 →",
             "tab": "global",
             "sub": "us"
           },
           {
-            "label": "6. 주요기종 · YFQ-44A Fury →",
+            "label": "주요기종 · YFQ-44A Fury →",
             "tab": "platforms",
             "sub": "us_yfq44a"
           },
           {
-            "label": "6. 주요기종 · YFQ-42A Vengeance →",
+            "label": "주요기종 · YFQ-42A Vengeance →",
             "tab": "platforms",
             "sub": "us_yfq42a"
           },
           {
-            "label": "3. 핵심 기술 · 조종석 HMI →",
+            "label": "핵심 기술 · 조종석 HMI →",
             "tab": "tech",
             "sub": "hmi"
           }
@@ -362,8 +362,8 @@
           "#370"
         ],
         "photo": {
-          "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
-          "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+          "url": "./assets/media/cca_flight_ops.webp",
+          "fallback": "./assets/media/multidomain_f35_cca.webp",
           "alt": "Emerald Flag 참가 미 공군 YFQ-44A Fury",
           "cap": "2026년 12월 틴들 공군기지 Emerald Flag 훈련에 전개된 미 공군 YFQ-44A Fury (#370)"
         }
@@ -378,22 +378,22 @@
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 공군 로드맵 →",
+            "label": "K-MUM-T · 공군 로드맵 →",
             "tab": "domains",
             "sub": "air"
           },
           {
-            "label": "3. 핵심 기술 · AI 자율 →",
+            "label": "핵심 기술 · AI 자율 →",
             "tab": "tech",
             "sub": "ai"
           },
           {
-            "label": "6. 주요기종 · KF-21 보라매 →",
+            "label": "주요기종 · KF-21 보라매 →",
             "tab": "platforms",
             "sub": "kr_kf21"
           },
           {
-            "label": "6. 주요기종 · AAP-150 →",
+            "label": "주요기종 · AAP-150 →",
             "tab": "platforms",
             "sub": "kr_aap150"
           }
@@ -419,17 +419,17 @@
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 육군 로드맵 →",
+            "label": "K-MUM-T · 육군 로드맵 →",
             "tab": "domains",
             "sub": "army"
           },
           {
-            "label": "2. K-MUM-T · 해군 로드맵 →",
+            "label": "K-MUM-T · 해군 로드맵 →",
             "tab": "domains",
             "sub": "navy"
           },
           {
-            "label": "5. 해외 동향 · 미국 →",
+            "label": "해외 동향 · 미국 →",
             "tab": "global",
             "sub": "us"
           }
@@ -441,8 +441,8 @@
           "#367"
         ],
         "photo": {
-          "url": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
-          "fallback": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+          "url": "./assets/media/multidomain_f35_cca.webp",
+          "fallback": "./assets/media/cca_flight_ops.webp",
           "alt": "F-15EX·F-16과 YFQ-42A 편대 비행",
           "cap": "Emerald Flag 훈련 중 미 공군 유인전투기 편대와 합동 비행 중인 YFQ-42A Vengeance (#370)"
         }
@@ -493,22 +493,22 @@
           ],
           "links": [
             {
-              "label": "5. Global Trends · United States →",
+              "label": "Global Trends · United States →",
               "tab": "global",
               "sub": "us"
             },
             {
-              "label": "6. Key Platforms · YFQ-44A Fury →",
+              "label": "Key Platforms · YFQ-44A Fury →",
               "tab": "platforms",
               "sub": "us_yfq44a"
             },
             {
-              "label": "6. Key Platforms · YFQ-42A Vengeance →",
+              "label": "Key Platforms · YFQ-42A Vengeance →",
               "tab": "platforms",
               "sub": "us_yfq42a"
             },
             {
-              "label": "3. Core Tech · Cockpit HMI →",
+              "label": "Core Tech · Cockpit HMI →",
               "tab": "tech",
               "sub": "hmi"
             }
@@ -519,8 +519,8 @@
             "#370"
           ],
           "photo": {
-            "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
-            "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+            "url": "./assets/media/cca_flight_ops.webp",
+            "fallback": "./assets/media/multidomain_f35_cca.webp",
             "alt": "USAF YFQ-44A Fury at Emerald Flag",
             "cap": "USAF YFQ-44A Fury deployed at Tyndall AFB for Exercise Emerald Flag, Dec 2026 (#370)"
           }
@@ -535,22 +535,22 @@
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Air Force Roadmap →",
+              "label": "K-MUM-T · Air Force Roadmap →",
               "tab": "domains",
               "sub": "air"
             },
             {
-              "label": "3. Core Tech · AI Autonomy →",
+              "label": "Core Tech · AI Autonomy →",
               "tab": "tech",
               "sub": "ai"
             },
             {
-              "label": "6. Key Platforms · KF-21 Boramae →",
+              "label": "Key Platforms · KF-21 Boramae →",
               "tab": "platforms",
               "sub": "kr_kf21"
             },
             {
-              "label": "6. Key Platforms · AAP-150 →",
+              "label": "Key Platforms · AAP-150 →",
               "tab": "platforms",
               "sub": "kr_aap150"
             }
@@ -576,17 +576,17 @@
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Army Roadmap →",
+              "label": "K-MUM-T · Army Roadmap →",
               "tab": "domains",
               "sub": "army"
             },
             {
-              "label": "2. K-MUM-T · Navy Roadmap →",
+              "label": "K-MUM-T · Navy Roadmap →",
               "tab": "domains",
               "sub": "navy"
             },
             {
-              "label": "5. Global Trends · United States →",
+              "label": "Global Trends · United States →",
               "tab": "global",
               "sub": "us"
             }
@@ -598,8 +598,8 @@
             "#367"
           ],
           "photo": {
-            "url": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
-            "fallback": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+            "url": "./assets/media/multidomain_f35_cca.webp",
+            "fallback": "./assets/media/cca_flight_ops.webp",
             "alt": "F-15EX, F-16 and YFQ-42A formation",
             "cap": "USAF F-15EX, F-16, and YFQ-42A Vengeance flying in formation at Emerald Flag (#370)"
           }
@@ -662,27 +662,27 @@
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 3군 로드맵 →",
+            "label": "K-MUM-T · 3군 로드맵 →",
             "tab": "domains",
             "sub": "air"
           },
           {
-            "label": "3. 핵심 기술 · AI/항재밍 →",
+            "label": "핵심 기술 · AI/항재밍 →",
             "tab": "tech",
             "sub": "ai"
           },
           {
-            "label": "4. 정책·안보 · 대드론(C-UAS) →",
+            "label": "정책·안보 · 대드론(C-UAS) →",
             "tab": "policy",
             "sub": "cuas"
           },
           {
-            "label": "6. 주요기종 · K-루카스 →",
+            "label": "주요기종 · K-루카스 →",
             "tab": "platforms",
             "sub": "kr_klucas"
           },
           {
-            "label": "6. 주요기종 · 모하비 STOL →",
+            "label": "주요기종 · 모하비 STOL →",
             "tab": "platforms",
             "sub": "kr_mojave_hpx"
           }
@@ -720,22 +720,22 @@
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 중국 로드맵 →",
+            "label": "해외 동향 · 중국 로드맵 →",
             "tab": "global",
             "sub": "cn"
           },
           {
-            "label": "6. 주요기종 · 076형 쓰촨함 →",
+            "label": "주요기종 · 076형 쓰촨함 →",
             "tab": "platforms",
             "sub": "cn_076"
           },
           {
-            "label": "6. 주요기종 · J-20S·LDMF →",
+            "label": "주요기종 · J-20S·LDMF →",
             "tab": "platforms",
             "sub": "cn_j20s"
           },
           {
-            "label": "3. 핵심 기술 · AI 자율 →",
+            "label": "핵심 기술 · AI 자율 →",
             "tab": "tech",
             "sub": "ai"
           }
@@ -746,7 +746,7 @@
           "#354"
         ],
         "photo": {
-          "url": "https://www.naval-technology.com/wp-content/uploads/sites/15/2025/11/Sichuan-lead.jpg",
+          "url": "./assets/media/cn_type076_sichuan.webp",
           "fallback": "https://i.ytimg.com/vi/iSUNk_d9FgQ/hqdefault.jpg",
           "alt": "중국 076형 쓰촨함",
           "cap": "전자기사출기(EMALS) 탑재 중국 076형 드론 강습상륙함 쓰촨함 (#354)"
@@ -768,22 +768,22 @@
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 미국 →",
+            "label": "해외 동향 · 미국 →",
             "tab": "global",
             "sub": "us"
           },
           {
-            "label": "3. 핵심 기술 · 조종석 HMI →",
+            "label": "핵심 기술 · 조종석 HMI →",
             "tab": "tech",
             "sub": "hmi"
           },
           {
-            "label": "6. 주요기종 · Shield AI X-BAT →",
+            "label": "주요기종 · Shield AI X-BAT →",
             "tab": "platforms",
             "sub": "us_xbat"
           },
           {
-            "label": "6. 주요기종 · MQ-35 V-BAT →",
+            "label": "주요기종 · MQ-35 V-BAT →",
             "tab": "platforms",
             "sub": "us_vbat"
           }
@@ -852,27 +852,27 @@
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Tri-Domain Roadmap →",
+              "label": "K-MUM-T · Tri-Domain Roadmap →",
               "tab": "domains",
               "sub": "air"
             },
             {
-              "label": "3. Core Tech · AI / Anti-Jamming →",
+              "label": "Core Tech · AI / Anti-Jamming →",
               "tab": "tech",
               "sub": "ai"
             },
             {
-              "label": "4. Policy & Security · C-UAS →",
+              "label": "Policy & Security · C-UAS →",
               "tab": "policy",
               "sub": "cuas"
             },
             {
-              "label": "6. Key Platforms · K-LUCAS →",
+              "label": "Key Platforms · K-LUCAS →",
               "tab": "platforms",
               "sub": "kr_klucas"
             },
             {
-              "label": "6. Key Platforms · Mojave STOL →",
+              "label": "Key Platforms · Mojave STOL →",
               "tab": "platforms",
               "sub": "kr_mojave_hpx"
             }
@@ -910,22 +910,22 @@
           ],
           "links": [
             {
-              "label": "5. Global Trends · China Roadmap →",
+              "label": "Global Trends · China Roadmap →",
               "tab": "global",
               "sub": "cn"
             },
             {
-              "label": "6. Key Platforms · Type 076 Sichuan →",
+              "label": "Key Platforms · Type 076 Sichuan →",
               "tab": "platforms",
               "sub": "cn_076"
             },
             {
-              "label": "6. Key Platforms · J-20S / LDMF →",
+              "label": "Key Platforms · J-20S / LDMF →",
               "tab": "platforms",
               "sub": "cn_j20s"
             },
             {
-              "label": "3. Core Tech · AI Autonomy →",
+              "label": "Core Tech · AI Autonomy →",
               "tab": "tech",
               "sub": "ai"
             }
@@ -936,7 +936,7 @@
             "#354"
           ],
           "photo": {
-            "url": "https://www.naval-technology.com/wp-content/uploads/sites/15/2025/11/Sichuan-lead.jpg",
+            "url": "./assets/media/cn_type076_sichuan.webp",
             "fallback": "https://i.ytimg.com/vi/iSUNk_d9FgQ/hqdefault.jpg",
             "alt": "Chinese Type 076 Sichuan",
             "cap": "Chinese Type 076 drone amphibious assault ship Sichuan (#354) equipped with EMALS"
@@ -958,22 +958,22 @@
           ],
           "links": [
             {
-              "label": "5. Global Trends · United States →",
+              "label": "Global Trends · United States →",
               "tab": "global",
               "sub": "us"
             },
             {
-              "label": "3. Core Tech · Cockpit HMI →",
+              "label": "Core Tech · Cockpit HMI →",
               "tab": "tech",
               "sub": "hmi"
             },
             {
-              "label": "6. Key Platforms · Shield AI X-BAT →",
+              "label": "Key Platforms · Shield AI X-BAT →",
               "tab": "platforms",
               "sub": "us_xbat"
             },
             {
-              "label": "6. Key Platforms · MQ-35 V-BAT →",
+              "label": "Key Platforms · MQ-35 V-BAT →",
               "tab": "platforms",
               "sub": "us_vbat"
             }
@@ -1052,17 +1052,17 @@
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 미국 →",
+            "label": "해외 동향 · 미국 →",
             "tab": "global",
             "sub": "us"
           },
           {
-            "label": "6. 주요기종 · YFQ-42A →",
+            "label": "주요기종 · YFQ-42A →",
             "tab": "platforms",
             "sub": "us_yfq42"
           },
           {
-            "label": "6. 주요기종 · YFQ-44A →",
+            "label": "주요기종 · YFQ-44A →",
             "tab": "platforms",
             "sub": "us_yfq44"
           }
@@ -1072,7 +1072,7 @@
           "#309"
         ],
         "photo": {
-          "url": "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
+          "url": "./assets/media/yfq44_fury_cca.webp",
           "fallback": "https://i.ytimg.com/vi/zmUrEP0ET6w/hqdefault.jpg",
           "alt": "미 공군 CCA 비행 실증",
           "cap": "미 공군 CCA 무장 통합 및 유·무인 편대 협업 비행 실증 (#309)"
@@ -1094,12 +1094,12 @@
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 호주 →",
+            "label": "해외 동향 · 호주 →",
             "tab": "global",
             "sub": "au"
           },
           {
-            "label": "6. 주요기종 · MQ-28A 고스트 배트 →",
+            "label": "주요기종 · MQ-28A 고스트 배트 →",
             "tab": "platforms",
             "sub": "au_mq28"
           }
@@ -1110,7 +1110,7 @@
         ],
         "photo": {
           "url": "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
-          "fallback": "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
+          "fallback": "./assets/media/mq28_ghost_bat.webp",
           "alt": "호주 보잉 MQ-28A 고스트 배트 SDB 투하",
           "cap": "공대지 GBU-39 SDB 정밀폭탄 자율 투하를 수행한 호주 MQ-28A 고스트 배트 (#310)"
         },
@@ -1131,12 +1131,12 @@
         ],
         "links": [
           {
-            "label": "4. 정책·안보 · 거버넌스 →",
+            "label": "정책·안보 · 거버넌스 →",
             "tab": "policy",
             "sub": "gov"
           },
           {
-            "label": "4. 정책·안보 · 국제규범 →",
+            "label": "정책·안보 · 국제규범 →",
             "tab": "policy",
             "sub": "norms"
           }
@@ -1199,17 +1199,17 @@
           ],
           "links": [
             {
-              "label": "5. Global Trends · United States →",
+              "label": "Global Trends · United States →",
               "tab": "global",
               "sub": "us"
             },
             {
-              "label": "6. Main models · YFQ-42A →",
+              "label": "Main models · YFQ-42A →",
               "tab": "platforms",
               "sub": "us_yfq42"
             },
             {
-              "label": "6. Main model · YFQ-44A →",
+              "label": "Main model · YFQ-44A →",
               "tab": "platforms",
               "sub": "us_yfq44"
             }
@@ -1219,7 +1219,7 @@
             "#309"
           ],
           "photo": {
-            "url": "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
+            "url": "./assets/media/yfq44_fury_cca.webp",
             "fallback": "https://i.ytimg.com/vi/zmUrEP0ET6w/hqdefault.jpg",
             "alt": "US ROKAF CCA flight demonstration",
             "cap": "Demonstration of U.S. ROKAF CCA weapons integration and Manned-Unmanned formation collaboration flight (#309)"
@@ -1241,12 +1241,12 @@
           ],
           "links": [
             {
-              "label": "5. Global Trends · Australia →",
+              "label": "Global Trends · Australia →",
               "tab": "global",
               "sub": "au"
             },
             {
-              "label": "6. Main models · MQ-28A Ghost Bat →",
+              "label": "Main models · MQ-28A Ghost Bat →",
               "tab": "platforms",
               "sub": "au_mq28"
             }
@@ -1257,7 +1257,7 @@
           ],
           "photo": {
             "url": "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
-            "fallback": "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
+            "fallback": "./assets/media/mq28_ghost_bat.webp",
             "alt": "Australian Boeing MQ-28A Ghost Bat SDB drop",
             "cap": "Australian MQ-28A Ghost Bat performing autonomous air-to-ground GBU-39 SDB precision bomb delivery (#310)"
           },
@@ -1278,12 +1278,12 @@
           ],
           "links": [
             {
-              "label": "4. Policy, security, governance →",
+              "label": "Policy, security, governance →",
               "tab": "policy",
               "sub": "gov"
             },
             {
-              "label": "4. Policy, security, international norms →",
+              "label": "Policy, security, international norms →",
               "tab": "policy",
               "sub": "norms"
             }
@@ -1352,17 +1352,17 @@
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 튀르키예 →",
+            "label": "해외 동향 · 튀르키예 →",
             "tab": "global",
             "sub": "tr"
           },
           {
-            "label": "6. 주요기종 · 크즐엘마 →",
+            "label": "주요기종 · 크즐엘마 →",
             "tab": "platforms",
             "sub": "tr_kizilelma"
           },
           {
-            "label": "6. 주요기종 · ANKA-III →",
+            "label": "주요기종 · ANKA-III →",
             "tab": "platforms",
             "sub": "tr_anka3"
           }
@@ -1372,7 +1372,7 @@
           "#302"
         ],
         "photo": {
-          "url": "https://www.airforce-technology.com/wp-content/uploads/sites/6/2024/03/Image-2-Bayraktar-Kizilelma-.jpg",
+          "url": "./assets/media/tr_kizilelma.webp",
           "fallback": "https://www.twz.com/wp-content/uploads/2023/12/28/ANKA3-first-flight-drone.jpg?quality=85&w=768",
           "alt": "튀르키예 Bayraktar Kızılelma",
           "cap": "작전운용 선언된 튀르키예 Bayraktar Kızılelma 무인전투기 (#166)"
@@ -1394,17 +1394,17 @@
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 해군 로드맵 →",
+            "label": "K-MUM-T · 해군 로드맵 →",
             "tab": "domains",
             "sub": "navy"
           },
           {
-            "label": "4. 정책·안보 · 거버넌스 →",
+            "label": "정책·안보 · 거버넌스 →",
             "tab": "policy",
             "sub": "gov"
           },
           {
-            "label": "6. 주요기종 · 마라도함 →",
+            "label": "주요기종 · 마라도함 →",
             "tab": "platforms",
             "sub": "kr_marado"
           }
@@ -1413,7 +1413,7 @@
           "#234"
         ],
         "photo": {
-          "url": "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
+          "url": "./assets/media/kr_marado_drone.webp",
           "fallback": "https://i.ytimg.com/vi/xjbrEI7jEAM/hqdefault.jpg",
           "alt": "마라도함 해군 드론 전투실험",
           "cap": "대한민국 정책주간지 K-공감 보도 — 마라도함 해군 드론 전투실험 및 대드론 재정비 (#234)"
@@ -1461,17 +1461,17 @@
           ],
           "links": [
             {
-              "label": "5. Global Trends · Türkiye →",
+              "label": "Global Trends · Türkiye →",
               "tab": "global",
               "sub": "tr"
             },
             {
-              "label": "6. Main models · Kzul Elma →",
+              "label": "Main models · Kzul Elma →",
               "tab": "platforms",
               "sub": "tr_kizilelma"
             },
             {
-              "label": "6. Main models · ANKA-III →",
+              "label": "Main models · ANKA-III →",
               "tab": "platforms",
               "sub": "tr_anka3"
             }
@@ -1481,7 +1481,7 @@
             "#302"
           ],
           "photo": {
-            "url": "https://www.airforce-technology.com/wp-content/uploads/sites/6/2024/03/Image-2-Bayraktar-Kizilelma-.jpg",
+            "url": "./assets/media/tr_kizilelma.webp",
             "fallback": "https://www.twz.com/wp-content/uploads/2023/12/28/ANKA3-first-flight-drone.jpg?quality=85&w=768",
             "alt": "Turkiye Bayraktar Kızılelma",
             "cap": "TURKIYE Bayraktar Kızılelma Uncrewed Combat Aerial Vehicle (UCAV) (#166) declared operational"
@@ -1503,17 +1503,17 @@
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Navy Roadmap →",
+              "label": "K-MUM-T · Navy Roadmap →",
               "tab": "domains",
               "sub": "navy"
             },
             {
-              "label": "4. Policy, security, governance →",
+              "label": "Policy, security, governance →",
               "tab": "policy",
               "sub": "gov"
             },
             {
-              "label": "6. Main types: Marado ship →",
+              "label": "Main types: Marado ship →",
               "tab": "platforms",
               "sub": "kr_marado"
             }
@@ -1522,7 +1522,7 @@
             "#234"
           ],
           "photo": {
-            "url": "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
+            "url": "./assets/media/kr_marado_drone.webp",
             "fallback": "https://i.ytimg.com/vi/xjbrEI7jEAM/hqdefault.jpg",
             "alt": "Maradona ROKN drone combat experiment",
             "cap": "Report from K-Gympathy, a Korean policy weekly magazine — Marado ROKN drone combat experiment and Counter-UAS reorganization (#234)"

@@ -21,9 +21,21 @@ MUMT_KEYWORDS = [
     "cca", "drone", "drones", "uav", "uas", "fpv", "loitering munition", "unmanned",
     "uncrewed", "ucav", "usv", "uuv", "ugv", "autonomous", "v-bat", "x-bat", "hivemind",
     "k-lucas", "k-루카스", "k-dex", "hpx-100", "fanet", "kill web", "swarm", "mq-28",
-    "ghost bat", "kizilelma", "anka-3", "lowus", "yfq-42", "yfq-44", "xq-58", "mq-25",
-    "orca", "magura", "lancet", "stormshroud",
-    "유무인", "유·무인", "무인편대기", "무인기", "무인수상정", "무인차량", "드론"
+    "mq-25", "ghost bat", "kizilelma", "anka-3", "lowus", "yfq-42", "yfq-44", "xq-58",
+    "orca", "magura", "lancet", "stormshroud", "counter-uas", "c-uas", "ghost shark",
+    "유무인", "유·무인", "무인편대기", "무인기", "무인수상정", "무인잠수정", "무인차량", "드론", "대드론"
+]
+
+STRONG_DESC_PHRASES = [
+    "manned-unmanned teaming", "collaborative combat aircraft", "loyal wingman",
+    "loitering munition", "unmanned surface vessel", "unmanned underwater vehicle",
+    "unmanned ground vehicle", "uncrewed combat aerial vehicle", "drone swarm",
+    "autonomous flight", "유·무인 복합체계", "유무인 복합체계", "무인편대기", "무인수상정", "무인잠수정"
+]
+
+EXCLUDE_PATTERNS = [
+    "nasa administrator", "palpatine", "star wars", "sr-71", "blackbird",
+    "museum", "latest posts | page", "movie", "box office", "celebrity", "airshow crash",
 ]
 
 DIRECT_FEEDS = [
@@ -82,6 +94,7 @@ RSS_SEARCH_FEEDS = [
         "category": "해외", "topic": "해외동향",
         "default_domains": ["공군", "합동"], "default_pillars": ["기술개발", "군사전략"],
         "default_tags": ["해외 CCA·동향", "공중전·SEAD"],
+        "require_mumt_filter": True,
     },
     {
         "query": "유무인 복합체계 OR 군용 드론 OR 자폭드론 OR LOWUS OR 아리온스멧 OR 국방드론본부",
@@ -89,6 +102,7 @@ RSS_SEARCH_FEEDS = [
         "category": "뉴스·전문매체", "topic": "국내동향",
         "default_domains": ["합동"], "default_pillars": ["기술개발", "정책·예산"],
         "default_tags": ["MUM-T 개념", "국방AI법·조직"],
+        "require_mumt_filter": True,
     },
     {
         "query": "KF-21 무인편대기 OR 해검 무인수상정 OR 아미타이거",
@@ -96,6 +110,7 @@ RSS_SEARCH_FEEDS = [
         "category": "뉴스·전문매체", "topic": "국내동향",
         "default_domains": ["공군", "육군"], "default_pillars": ["기술개발", "군사전략"],
         "default_tags": ["KF-21", "LOWUS·무인편대기"],
+        "require_mumt_filter": True,
     },
 ]
 
@@ -171,9 +186,23 @@ def translate_text(text: str, sl: str = "ko", tl: str = "en") -> str:
     return pre if tl == "en" else text
 
 
+def _has_keyword(text: str, kw: str) -> bool:
+    if kw.isascii() and len(kw) <= 6:
+        if any(c.isdigit() for c in kw):
+            return bool(re.search(r"\b" + re.escape(kw) + r"[a-z]?\b", text))
+        return bool(re.search(r"\b" + re.escape(kw) + r"\b", text))
+    return kw in text
+
+
 def is_mumt_relevant(title: str, desc: str = "") -> bool:
-    blob = f"{title} {desc}".lower()
-    return any(k in blob for k in MUMT_KEYWORDS)
+    title_l = (title or "").lower()
+    desc_l = (desc or "").lower()
+    blob = f"{title_l} {desc_l}"
+    if any(pat in blob for pat in EXCLUDE_PATTERNS):
+        return False
+    if any(_has_keyword(title_l, k) for k in MUMT_KEYWORDS):
+        return True
+    return any(p in desc_l for p in STRONG_DESC_PHRASES)
 
 
 def infer_meta(title: str, desc: str, feed: dict):
@@ -269,7 +298,7 @@ def main():
         desc = it.get("desc", "")
         if url in existing_urls or title in existing_titles or len(title) < 10:
             return
-        if feed.get("require_mumt_filter") and not is_mumt_relevant(title, desc):
+        if not is_mumt_relevant(title, desc):
             return
 
         org = feed.get("org_override") or it["org"]

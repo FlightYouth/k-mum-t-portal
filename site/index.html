@@ -14,6 +14,8 @@
 :root {
   --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ff-sans: var(--font-sans);
+  --ff-mono: var(--font-mono);
   --bg: #FFFFFF;
   --surface: #FFFFFF;
   --surface-alt: #f6f6f6;
@@ -49,7 +51,7 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--ff-sans);
   font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -1771,37 +1773,6 @@ body.mode-expert .hub-expert-only { display: block; }
 .drawer.collapsed {
   display: none !important;
 }
-.drawer-reopen-tab {
-  position: fixed;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1180;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 14px 10px;
-  background: var(--accent);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 10px 0 0 10px;
-  box-shadow: -4px 6px 18px rgba(17, 24, 39, 0.22);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  letter-spacing: 0.04em;
-  transition: padding-right 0.16s, background 0.16s;
-}
-.drawer-reopen-tab:hover {
-  padding-right: 14px;
-  background: #312E81;
-}
-.drawer-reopen-tab.visible { display: flex; }
-
 .drawer-head-btns {
   display: flex;
   align-items: center;
@@ -2031,9 +2002,7 @@ body.mode-expert .hub-expert-only { display: block; }
     aside.drawer#evidenceDrawer .drawer-body {
       flex: 1; overflow-y: auto; max-height: none !important;
     }
-    /* Original .drawer-reopen-tab design preserved above */
-    .drawer-reopen-tab.hidden-while-open { display: none !important; }
-
+    
     /* === 2. Local [일반인|전문가] Depth Toggle Pill === */
     .local-depth-toggle {
       display: inline-flex; align-items: center; gap: 2px;
@@ -3528,8 +3497,7 @@ body.dark-mode .tech-pillar-btn:hover {
   }
   #archiveOntoCanvas { height: 320px !important; }
   .home-prev-dialog { padding: 18px 16px; }
-  .drawer-reopen-tab { font-size: 11px; padding: 10px 6px; }
-}
+  }
 
 
     /* === WEEKLY ARCHIVE HIGHLIGHT (HYBRID A+B · LIGHT & DARK) === */
@@ -4591,7 +4559,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     .nasa-mega-col:first-child { padding-left: 0; }
     .nasa-mega-col:last-child { border-right: none; padding-right: 0; }
     .nasa-mega-head {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.1em;
       color: #a1a1aa;
@@ -4660,7 +4628,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     }
     .nasa-eyebrow {
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.12em;
       color: #4b5563;
@@ -4839,7 +4807,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     .nasa-hs-col:last-child { border-right: none; }
     .nasa-hs-lbl {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.08em;
       color: #a1a1aa;
@@ -4893,7 +4861,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     .wr-iso-cell:last-child { border-right: none; }
     .wr-iso-cell span {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.06em;
       color: #52525b;
@@ -4928,6 +4896,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     .wr-toc-item {
       background: #FFFFFF !important;
       border: 1px solid #e2e2e7 !important;
+      min-width: 0;
     }
     button.wr-toc-item:hover {
       background: #eef3fb !important;
@@ -4941,6 +4910,14 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     .wr-toc-text {
       font-size: 14.5px !important;
       color: #2e323b !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      word-break: keep-all;
+      line-height: 1.55;
+      min-width: 0;
     }
     .wr-theme-card {
       background: transparent !important;
@@ -5075,6 +5052,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       padding: 28px 24px;
       text-align: left;
       color: #FFFFFF;
+      font-family: var(--ff-sans);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -5087,13 +5065,14 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       background: #1f1f26;
     }
     .nasa-card-idx {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.1em;
       color: #60a5fa;
     }
     .nasa-dark-card h3 {
       margin: 0;
+      font-family: var(--ff-sans);
       font-size: 21px;
       font-weight: 800;
       line-height: 1.28;
@@ -5101,6 +5080,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     }
     .nasa-dark-card p {
       margin: 0;
+      font-family: var(--ff-sans);
       font-size: 14.5px;
       line-height: 1.65;
       color: #d4d4d8;
@@ -5201,7 +5181,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       flex: 1 1 auto;
     }
     .nasa-spot-meta {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.06em;
       color: #52525b;
@@ -5231,7 +5211,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       padding-top: 8px;
     }
     .nasa-spot-specs span {
-      font-size: 11px;
+      font-size: 12px;
       padding: 3px 7px;
       background: #f6f6f6;
       border: 1px solid #d4d4d8;
@@ -5265,7 +5245,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     }
     .band-gray .home-qcard-num {
       color: #0b3d91 !important;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.08em;
     }
@@ -5339,7 +5319,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     .nasa-footer-col h3 {
       margin: 0 0 14px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.1em;
       color: #a1a1aa;
@@ -5483,12 +5463,6 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       background: #FFFFFF !important;
       border-left: 1px solid #0f1115 !important;
     }
-    .drawer-reopen-tab {
-      background: #000000 !important;
-      color: #FFFFFF !important;
-      border: 1px solid #26262c !important;
-      font-family: var(--font-mono) !important;
-    }
     .ref-id, .new-badge, .weekly-new-badge, .pcat-m-tag {
       font-family: var(--font-mono) !important;
     }
@@ -5551,6 +5525,234 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       .nasa-footer { padding: 40px 0 24px; }
       .nasa-footer-grid { grid-template-columns: 1fr; gap: 24px; }
     }
+
+    button, input, select, textarea { font-family: var(--ff-sans); }
+
+    /* === BAND 6 (Deep Slate): #0d131c Strategic Insights === */
+    .band-slate {
+      background: #0d131c;
+      color: #f4f4f5;
+      padding: 72px 0;
+      border-top: 1px solid #243042;
+      scroll-margin-top: 96px;
+    }
+    .band-slate .nasa-sec-head { border-bottom-color: #243042; }
+    .band-slate .nasa-eyebrow { color: #7dd3fc; font-size: 12px; }
+    .band-slate .nasa-sec-title { color: #FFFFFF; }
+    .insight-lead {
+      margin: 10px 0 0;
+      max-width: 72ch;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: #cbd5e1;
+      word-break: keep-all;
+    }
+    .insight-block {
+      padding: 36px 0 0;
+      margin-top: 32px;
+      border-top: 1px solid #243042;
+      scroll-margin-top: 96px;
+    }
+    .insight-block:first-of-type { padding-top: 4px; margin-top: 0; border-top: none; }
+    .insight-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .insight-block-head h3 {
+      margin: 4px 0 0;
+      font-family: var(--ff-sans);
+      font-size: clamp(21px, 2.2vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .insight-block-kicker {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #7dd3fc;
+    }
+    .insight-block-note { font-size: 13px; color: #94a3b8; }
+    .insight-contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid #243042;
+      border-left: 1px solid #243042;
+    }
+    .insight-contrast-col {
+      background: #131c29;
+      padding: 24px 26px;
+      border-right: 1px solid #243042;
+      border-bottom: 1px solid #243042;
+    }
+    .insight-contrast-col.strength { border-top: 2px solid #2dd4bf; }
+    .insight-contrast-col.gap { border-top: 2px solid #f59e0b; }
+    .insight-col-label {
+      display: inline-block;
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .insight-contrast-col.strength .insight-col-label { color: #2dd4bf; }
+    .insight-contrast-col.gap .insight-col-label { color: #fbbf24; }
+    .insight-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+    .insight-list li {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e2a3b;
+      word-break: keep-all;
+    }
+    .insight-list li:last-child { padding-bottom: 0; border-bottom: none; }
+    .insight-list strong { color: #FFFFFF; font-weight: 700; }
+    .insight-subhead {
+      margin: 26px 0 12px;
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+    .insight-axes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid #243042;
+      border-left: 1px solid #243042;
+    }
+    .insight-axis-card {
+      background: #131c29;
+      padding: 18px 16px;
+      border-right: 1px solid #243042;
+      border-bottom: 1px solid #243042;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .insight-axis-idx { font-family: var(--ff-mono); font-size: 12px; color: #7dd3fc; font-weight: 700; }
+    .insight-axis-card h4 { margin: 0; font-family: var(--ff-sans); font-size: 15.5px; font-weight: 800; color: #FFFFFF; line-height: 1.35; }
+    .insight-axis-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #cbd5e1; flex: 1 1 auto; word-break: keep-all; }
+    .insight-dir-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid #243042;
+      border-left: 1px solid #243042;
+    }
+    .insight-dir-card {
+      background: #0f1722;
+      padding: 18px 18px;
+      border-right: 1px solid #243042;
+      border-bottom: 1px solid #243042;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .insight-dir-card h4 { margin: 0; font-family: var(--ff-sans); font-size: 15.5px; font-weight: 800; color: #FFFFFF; }
+    .insight-dir-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #cbd5e1; flex: 1 1 auto; word-break: keep-all; }
+    .insight-q-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .insight-q-card {
+      background: #131c29;
+      border: 1px solid #243042;
+      border-left: 3px solid #7dd3fc;
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .insight-q-tag { font-family: var(--ff-mono); font-size: 12px; font-weight: 700; color: #7dd3fc; }
+    .insight-q-card h4 { margin: 0; font-family: var(--ff-sans); font-size: 15.5px; font-weight: 800; color: #FFFFFF; line-height: 1.4; word-break: keep-all; }
+    .insight-q-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #cbd5e1; flex: 1 1 auto; word-break: keep-all; }
+    .insight-table-wrap { overflow-x: auto; border-top: 1px solid #334155; border-bottom: 1px solid #243042; }
+    table.insight-tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 680px; }
+    table.insight-tbl th {
+      text-align: left;
+      padding: 12px 14px;
+      background: #131c29;
+      color: #e2e8f0;
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid #334155;
+      white-space: nowrap;
+    }
+    table.insight-tbl td {
+      padding: 14px 14px;
+      color: #cbd5e1;
+      border-bottom: 1px solid #1e2a3b;
+      vertical-align: top;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    table.insight-tbl td strong { color: #FFFFFF; font-weight: 700; }
+    table.insight-tbl tr:hover td { background: #131c29; }
+    .insight-cites { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin-left: 4px; }
+    .insight-cite-btn {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #7dd3fc;
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid #334155;
+      padding: 2px 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .insight-cite-btn:hover { background: #7dd3fc; color: #0d131c; border-color: #7dd3fc; }
+
+    /* Strategic Ref Archive Badge & Highlight */
+    .strategic-ref-badge {
+      display: inline-block;
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: #0d131c;
+      color: #7dd3fc;
+      border: 1px solid #1e3a5f;
+    }
+    .ref-card-crosslink {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #0b3d91;
+      background: #eef3fb;
+      border-left: 2px solid #0b3d91;
+      padding: 6px 10px;
+      margin: 4px 0 6px;
+    }
+    .ref-card.is-jump-highlight { outline: 2px solid #0b3d91; background: #eef3fb; }
+    .pill-btn.strategic { border-color: #0d131c; color: #0d131c; }
+    .pill-btn.strategic.active { background: #0d131c; color: #7dd3fc; border-color: #0d131c; }
+    @media (max-width: 1180px) {
+      .insight-axes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .insight-dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1024px) {
+      .insight-contrast-grid { grid-template-columns: 1fr; }
+      .insight-q-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .band-slate { padding: 48px 0; }
+      .insight-axes-grid,
+      .insight-dir-grid,
+      .insight-q-grid,
+      .insight-contrast-grid { grid-template-columns: 1fr; }
+      .insight-contrast-col { padding: 18px 16px; }
+      .insight-cites { margin-left: 0; margin-top: 4px; }
+      table.insight-tbl { min-width: 560px; }
+    }
   </style>
 </head>
 <body>
@@ -5571,9 +5773,10 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
     <nav class="nav-tabs nasa-quick-nav" id="navTabs" aria-label="주요 메뉴">
       <button class="nav-tab active" data-tab="home" type="button">홈</button>
-      <button class="nav-tab" data-tab="domains" type="button">2. K-MUM-T 로드맵</button>
-      <button class="nav-tab" data-tab="platforms" type="button">6. 주요기종</button>
-      <button class="nav-tab" data-tab="archive" type="button" id="navArchiveTab">7. 아카이브 (<span class="js-archive-count">453</span>)</button>
+      <button class="nav-tab" data-tab="domains" type="button">K-MUM-T 로드맵</button>
+      <button class="nav-tab" data-tab="platforms" type="button">주요기종</button>
+      <button class="nav-tab" type="button" id="navInsightTab" data-home-scroll="homeStrategicInsight">전략 제언</button>
+      <button class="nav-tab" data-tab="archive" type="button" id="navArchiveTab">아카이브 (<span class="js-archive-count">468</span>)</button>
     </nav>
 
     <form class="nasa-search-form" id="headerSearchForm" role="search">
@@ -5586,30 +5789,30 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     <div class="nasa-container">
       <div class="nasa-mega-grid">
         <div class="nasa-mega-col">
-          <div class="nasa-mega-head mono">01 · CONCEPT &amp; HOME</div>
+          <div class="nasa-mega-head mono">CONCEPT &amp; HOME</div>
           <button type="button" class="nasa-mega-main" data-mega-go="home:">홈 (브리핑·스포트라이트)</button>
-          <button type="button" class="nasa-mega-main" data-mega-go="concept:c1">1. MUM-T 개념</button>
+          <button type="button" class="nasa-mega-main" data-mega-go="concept:c1">MUM-T 개념</button>
           <div class="nasa-mega-sub">
-            <button type="button" data-mega-go="concept:c1">1-1 정의·원리</button>
-            <button type="button" data-mega-go="concept:c2">1-2 자율등급 (LOI 1~5)</button>
-            <button type="button" data-mega-go="concept:c3">1-3 인간통제모델 (HITL)</button>
-            <button type="button" data-mega-go="concept:c4">1-4 모자익 킬웹 전환</button>
-            <button type="button" data-mega-go="concept:c5">1-5 6대 임무</button>
-            <button type="button" data-mega-go="concept:c6">1-6 실전 운용 사례</button>
-            <button type="button" data-mega-go="concept:c7">1-7 용어 사전 (24)</button>
+            <button type="button" data-mega-go="concept:c1">정의·원리</button>
+            <button type="button" data-mega-go="concept:c2">자율등급 (LOI 1~5)</button>
+            <button type="button" data-mega-go="concept:c3">인간통제모델 (HITL)</button>
+            <button type="button" data-mega-go="concept:c4">모자익 킬웹 전환</button>
+            <button type="button" data-mega-go="concept:c5">6대 임무</button>
+            <button type="button" data-mega-go="concept:c6">실전 운용 사례</button>
+            <button type="button" data-mega-go="concept:c7">용어 사전 (24)</button>
           </div>
         </div>
 
         <div class="nasa-mega-col">
-          <div class="nasa-mega-head mono">02 · ROADMAP &amp; TECH</div>
-          <button type="button" class="nasa-mega-main" data-mega-go="domains:air">2. K-MUM-T 로드맵</button>
+          <div class="nasa-mega-head mono">ROADMAP &amp; TECH</div>
+          <button type="button" class="nasa-mega-main" data-mega-go="domains:air">K-MUM-T 로드맵</button>
           <div class="nasa-mega-sub">
             <button type="button" data-mega-go="domains:air">공군 · 공중 MUM-T</button>
             <button type="button" data-mega-go="domains:army">육군 · 지상·회전익</button>
             <button type="button" data-mega-go="domains:navy">해군 · Sea GHOST</button>
             <button type="button" data-mega-go="domains:joint">합동 · 다영역 통합</button>
           </div>
-          <button type="button" class="nasa-mega-main" data-mega-go="tech:ai">3. 핵심 기술</button>
+          <button type="button" class="nasa-mega-main" data-mega-go="tech:ai">핵심 기술</button>
           <div class="nasa-mega-sub">
             <button type="button" data-mega-go="tech:ai">AI 자율 · HMI</button>
             <button type="button" data-mega-go="tech:link">전술통신 · Ku/LEO</button>
@@ -5618,31 +5821,37 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         </div>
 
         <div class="nasa-mega-col">
-          <div class="nasa-mega-head mono">03 · POLICY &amp; GLOBAL</div>
-          <button type="button" class="nasa-mega-main" data-mega-go="policy:gov">4. 정책·안보</button>
+          <div class="nasa-mega-head mono">POLICY, GLOBAL &amp; INSIGHT</div>
+          <button type="button" class="nasa-mega-main" data-mega-go="policy:gov">정책·안보</button>
           <div class="nasa-mega-sub">
             <button type="button" data-mega-go="policy:gov">국방드론본부 · 거버넌스</button>
             <button type="button" data-mega-go="policy:budget">2027 예산 7,727억</button>
             <button type="button" data-mega-go="policy:manpower">병역절벽 · 대드론</button>
           </div>
-          <button type="button" class="nasa-mega-main" data-mega-go="global:us">5. 해외 동향 (13개국)</button>
+          <button type="button" class="nasa-mega-main" data-mega-go="global:us">해외 동향 (13개국)</button>
           <div class="nasa-mega-sub">
             <button type="button" data-mega-go="global:us">미국 CCA · A-GRA</button>
             <button type="button" data-mega-go="global:ua">러·우전 전구 지도</button>
             <button type="button" data-mega-go="global:au">호주 MQ-28A · Ghost Shark</button>
           </div>
+          <button type="button" class="nasa-mega-main" data-mega-go="home:insight">전략 제언 (인사이트)</button>
+          <div class="nasa-mega-sub">
+            <button type="button" data-mega-go="home:insight-1">현주소 대조</button>
+            <button type="button" data-mega-go="home:insight-2">핵심 제언 · 열린 질문</button>
+            <button type="button" data-mega-go="home:insight-3">기관 정합성 · 5대 보완</button>
+          </div>
         </div>
 
         <div class="nasa-mega-col">
-          <div class="nasa-mega-head mono">04 · PLATFORMS &amp; ARCHIVE</div>
-          <button type="button" class="nasa-mega-main" data-mega-go="platforms:">6. MUM-T 주요기종 (40종)</button>
+          <div class="nasa-mega-head mono">PLATFORMS &amp; ARCHIVE</div>
+          <button type="button" class="nasa-mega-main" data-mega-go="platforms:">MUM-T 주요기종 (40종)</button>
           <div class="nasa-mega-sub">
             <button type="button" data-mega-go="platforms:kr_lowus">LOWUS 무인편대기</button>
             <button type="button" data-mega-go="platforms:kr_arion">아리온스멧 UGV</button>
             <button type="button" data-mega-go="platforms:kr_haegum">해검-X USV</button>
             <button type="button" data-mega-go="platforms:us_yfq44">YFQ-44A Fury</button>
           </div>
-          <button type="button" class="nasa-mega-main" data-mega-go="archive:weekly">7. 아카이브 (<span class="js-archive-count">453</span>건)</button>
+          <button type="button" class="nasa-mega-main" data-mega-go="archive:weekly">아카이브 (<span class="js-archive-count">468</span>건)</button>
           <div class="nasa-mega-sub">
             <button type="button" data-mega-go="archive:weekly">위클리 아카이브</button>
             <button type="button" data-mega-go="archive:db">전체 검증 DB</button>
@@ -5667,16 +5876,16 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           <div class="nasa-hero-scrim" aria-hidden="true"></div>
           <div class="nasa-container nasa-hero-inner">
             <div class="nasa-hero-content">
-              <span class="home-kicker nasa-kicker mono" id="homeSnapshotBadge">TRI-DOMAIN K-MUM-T · 2026-12 · 453건 실시간 검증</span>
+              <span class="home-kicker nasa-kicker mono" id="homeSnapshotBadge">TRI-DOMAIN K-MUM-T · 2026-12 · 468건 실시간 검증</span>
               <h1 class="nasa-display-h1">한국형 유·무인 복합체계</h1>
-              <p class="nasa-hero-lead">공중·해상·지상 전 영역의 MUM-T 작전개념, 20년 전력 로드맵, 핵심 자율·통신 기술, 해외 13개국 동향과 40종 주요기종, 그리고 <strong class="mono"><span class="js-archive-count">453</span>건</strong> 검증 아카이브를 통합 제공합니다.</p>
+              <p class="nasa-hero-lead">공중·해상·지상 전 영역의 MUM-T 작전개념, 20년 전력 로드맵, 핵심 자율·통신 기술, 해외 13개국 동향과 40종 주요기종, 그리고 <strong class="mono"><span class="js-archive-count">468</span>건</strong> 검증 아카이브를 통합 제공합니다.</p>
               <div class="nasa-hero-actions">
-                <button type="button" class="nasa-cta-primary" data-home-nav="domains:air">2. K-MUM-T 로드맵 보기 →</button>
-                <button type="button" class="nasa-cta-secondary" data-home-nav="archive:db">전체 검증 DB (<span class="js-archive-count">453</span>건)</button>
+                <button type="button" class="nasa-cta-primary" data-home-nav="domains:air">K-MUM-T 로드맵 보기 →</button>
+                <button type="button" class="nasa-cta-secondary" data-home-nav="archive:db">전체 검증 DB (<span class="js-archive-count">468</span>건)</button>
               </div>
             </div>
             <div class="nasa-hero-stats mono">
-              <div class="nasa-hs-col"><span class="nasa-hs-lbl">검증 아카이브</span><strong class="nasa-hs-val" id="teleArchiveCount">453건</strong></div>
+              <div class="nasa-hs-col"><span class="nasa-hs-lbl">검증 아카이브</span><strong class="nasa-hs-val" id="teleArchiveCount">468건</strong></div>
               <div class="nasa-hs-col"><span class="nasa-hs-lbl">MUM-T 주요기종</span><strong class="nasa-hs-val">40종</strong></div>
               <div class="nasa-hs-col"><span class="nasa-hs-lbl">글로벌 동향</span><strong class="nasa-hs-val">13개국</strong></div>
               <div class="nasa-hs-col"><span class="nasa-hs-lbl">최신 ISO 주차</span><strong class="nasa-hs-val" id="teleLatestWeek">2026-W52</strong></div>
@@ -5700,7 +5909,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
               <span class="nasa-eyebrow mono">TRI-DOMAIN ROADMAP &amp; CORE TECH</span>
               <h2 class="nasa-sec-title">3군 전력 로드맵 · 핵심 기술</h2>
             </div>
-            <button type="button" class="nasa-ghost-btn dark" data-home-nav="domains:air">2. K-MUM-T 로드맵 →</button>
+            <button type="button" class="nasa-ghost-btn dark" data-home-nav="domains:air">K-MUM-T 로드맵 →</button>
           </div>
 
           <div class="nasa-grid-4 nasa-domain-grid">
@@ -5754,7 +5963,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
               <span class="nasa-eyebrow mono">PLATFORM SPOTLIGHT · 40 SYSTEMS</span>
               <h2 class="nasa-sec-title">주요 기종 스포트라이트</h2>
             </div>
-            <button type="button" class="nasa-ghost-btn" data-home-nav="platforms:">6. MUM-T 주요기종 40종 →</button>
+            <button type="button" class="nasa-ghost-btn" data-home-nav="platforms:">MUM-T 주요기종 40종 →</button>
           </div>
           <div class="nasa-grid-4 nasa-spot-grid" id="homePlatformSpotlight"></div>
         </div>
@@ -5768,13 +5977,13 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
               <span class="nasa-eyebrow mono">POLICY, SECURITY &amp; GLOBAL STRATEGY</span>
               <h2 class="nasa-sec-title">정책·안보 &amp; 해외 13개국 동향</h2>
             </div>
-            <button type="button" class="nasa-ghost-btn" data-home-nav="global:us">5. 해외 동향 세계지도 →</button>
+            <button type="button" class="nasa-ghost-btn" data-home-nav="global:us">해외 동향 세계지도 →</button>
           </div>
 
           <div class="home-qnav-grid nasa-qnav-grid">
             <div class="home-qcard">
-              <div class="home-qcard-top"><span class="home-qcard-num mono">1. CONCEPT</span><span class="home-qcard-stat mono">7개 세부탭</span></div>
-              <h3 class="home-qcard-title" data-nav-go="concept:c1">1. MUM-T 개념</h3>
+              <div class="home-qcard-top"><span class="home-qcard-num mono">CONCEPT</span><span class="home-qcard-stat mono">7개 세부탭</span></div>
+              <h3 class="home-qcard-title" data-nav-go="concept:c1">MUM-T 개념</h3>
               <p class="home-qcard-desc">정의·원리, LOI 1~5, 인간통제(HITL), 모자익 킬웹, 6대 임무, 실전사례 및 24개 용어사전.</p>
               <div class="home-qchips">
                 <button type="button" class="home-qchip" data-nav-go="concept:c2">LOI 1~5</button>
@@ -5784,8 +5993,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </div>
 
             <div class="home-qcard">
-              <div class="home-qcard-top"><span class="home-qcard-num mono">4. POLICY &amp; SECURITY</span><span class="home-qcard-stat mono">정책 · 법제</span></div>
-              <h3 class="home-qcard-title" data-nav-go="policy:gov">4. 정책·안보</h3>
+              <div class="home-qcard-top"><span class="home-qcard-num mono">POLICY &amp; SECURITY</span><span class="home-qcard-stat mono">정책 · 법제</span></div>
+              <h3 class="home-qcard-title" data-nav-go="policy:gov">정책·안보</h3>
               <p class="home-qcard-desc">국방드론본부, 2027 국방예산 7,727억(+55.5%), 병역절벽 대응, REAIM·LAWS 및 천광 대드론.</p>
               <div class="home-qchips">
                 <button type="button" class="home-qchip" data-nav-go="policy:gov">드론본부</button>
@@ -5795,8 +6004,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </div>
 
             <div class="home-qcard">
-              <div class="home-qcard-top"><span class="home-qcard-num mono">5. GLOBAL TRENDS</span><span class="home-qcard-stat mono">13개국</span></div>
-              <h3 class="home-qcard-title" data-nav-go="global:us">5. 해외 동향</h3>
+              <div class="home-qcard-top"><span class="home-qcard-num mono">GLOBAL TRENDS</span><span class="home-qcard-stat mono">13개국</span></div>
+              <h3 class="home-qcard-title" data-nav-go="global:us">해외 동향</h3>
               <p class="home-qcard-desc">세계지도 핀 팝업, 13개국 개별 로드맵 및 우크라이나·러시아 전구 지도 5대 전선 실전 분석.</p>
               <div class="home-qchips">
                 <button type="button" class="home-qchip" data-nav-go="global:us">🇺🇸 미국</button>
@@ -5806,9 +6015,9 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </div>
 
             <div class="home-qcard">
-              <div class="home-qcard-top"><span class="home-qcard-num mono">7. VERIFIED ARCHIVE</span><span class="home-qcard-stat mono" id="homeQArchStat">453건 검증</span></div>
-              <h3 class="home-qcard-title" data-nav-go="archive:">7. 통합 검증 아카이브 &amp; 온톨로지</h3>
-              <p class="home-qcard-desc"><span class="js-archive-count">453</span>건 1차·2차 검증 사료 기반 22개 엔티티 관계망 탐색 및 CSV 내보내기.</p>
+              <div class="home-qcard-top"><span class="home-qcard-num mono">VERIFIED ARCHIVE</span><span class="home-qcard-stat mono" id="homeQArchStat">468건 검증</span></div>
+              <h3 class="home-qcard-title" data-nav-go="archive:">통합 검증 아카이브 &amp; 온톨로지</h3>
+              <p class="home-qcard-desc"><span class="js-archive-count">468</span>건 1차·2차 검증 사료 기반 22개 엔티티 관계망 탐색 및 CSV 내보내기.</p>
               <div class="home-qchips">
                 <button type="button" class="home-qchip" data-nav-go="archive:">온톨로지 그래프</button>
                 <button type="button" class="home-qchip" data-nav-go="archive:lowus">LOWUS 노드</button>
@@ -5820,26 +6029,214 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           <span id="expCntGlobal" hidden></span>
         </div>
       </div>
+
+      <!-- BAND 6: #0d131c Deep Slate — K-MUM-T Strategic Insights -->
+      <div class="nasa-band band-slate" id="homeStrategicInsight" aria-label="K-MUM-T 전략 제언">
+        <div class="nasa-container">
+          <div class="nasa-sec-head dark">
+            <div>
+              <span class="nasa-eyebrow mono">STRATEGIC INSIGHTS · RESEARCH PROPOSAL</span>
+              <h2 class="nasa-sec-title">K-MUM-T 전략 제언</h2>
+              <p class="insight-lead">국내외 국가위원회·국방 연구기관·안보 씽크탱크·다자 연구기구의 공개 검증 자료 18건을 종합해 현주소의 강점과 보완 과제를 대조하고, 단정적 처방이 아닌 군·연·산이 함께 검토할 수 있는 방향성을 제시한다.</p>
+            </div>
+            <button type="button" class="nasa-ghost-btn dark" id="btnInsightArchiveAll">전략제언 참조 18건 아카이브 →</button>
+          </div>
+
+          <div class="insight-block" id="insightBand1">
+            <div class="insight-block-head">
+              <div>
+                <span class="insight-block-kicker">ASSESSMENT · STRENGTHS VS GAPS</span>
+                <h3>현주소 대조: 강점과 보완 필요 영역</h3>
+              </div>
+              <span class="insight-block-note">각 모노 각주 클릭 시 아카이브 원문 카드로 즉시 이동</span>
+            </div>
+            <div class="insight-contrast-grid">
+              <div class="insight-contrast-col strength">
+                <span class="insight-col-label">STRENGTHS · 강점</span>
+                <ul class="insight-list">
+                  <li><strong>유인 플랫폼 제조 역량</strong> — 전투기·헬기·함정·장갑차 등 주요 유인 플랫폼의 독자 설계·양산 기반을 보유해 유·무인 통합의 모체 전력을 안정적으로 확보할 수 있는 것으로 볼 수 있다. <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#54" title="아카이브 #54 원문 카드로 이동">#54</button><button type="button" class="insight-cite-btn" data-archive-jump="#457" title="아카이브 #457 원문 카드로 이동">#457</button></span></li>
+                  <li><strong>시제 개발 속도</strong> — 핵심기술 과제 공모와 방산기업 주도 실증 사업을 통해 이종 무인기 편대비행·시제기 출고까지 짧은 주기로 검증하는 실행력을 갖추고 있다고 평가할 수 있다. <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#456" title="아카이브 #456 원문 카드로 이동">#456</button><button type="button" class="insight-cite-btn" data-archive-jump="#457" title="아카이브 #457 원문 카드로 이동">#457</button></span></li>
+                  <li><strong>민간 ICT · 통신 기반</strong> — AI 기본계획(2026~2028) 및 국방 AX 거점 추진과 맞물려 반도체·통신·클라우드·피지컬 AI 분야의 민간 산업 생태계를 국방 전환에 활용할 여지가 크다고 볼 수 있다. <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#453" title="아카이브 #453 원문 카드로 이동">#453</button><button type="button" class="insight-cite-btn" data-archive-jump="#455" title="아카이브 #455 원문 카드로 이동">#455</button></span></li>
+                </ul>
+              </div>
+              <div class="insight-contrast-col gap">
+                <span class="insight-col-label">GAPS · 보완점</span>
+                <ul class="insight-list">
+                  <li><strong>군별 ROC · 정의 분절</strong> — 육·해·공군과 획득·연구기관 간 MUM-T 개념 정의 및 작전요구성능(ROC)이 분절되어 중복 투자와 합동 연동 지연을 유발할 가능성이 제기된다. <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#54" title="아카이브 #54 원문 카드로 이동">#54</button><button type="button" class="insight-cite-btn" data-archive-jump="#457" title="아카이브 #457 원문 카드로 이동">#457</button></span></li>
+                  <li><strong>데이터 표준 부재</strong> — NATO STANAG 4586(LOI 1~5)과 미 CJADC2 데이터 통합 계층(DIL) 수준에 상응하는 공통 데이터 스키마·중장기 표준화 로드맵 보강 검토가 필요하다. <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#54" title="아카이브 #54 원문 카드로 이동">#54</button><button type="button" class="insight-cite-btn" data-archive-jump="#468" title="아카이브 #468 원문 카드로 이동">#468</button></span></li>
+                  <li><strong>SW 지속 배포(CI/CD) 한계</strong> — 하드웨어 중심 획득 체계에서 벗어나 민간 상용 검증 체계를 대량 조달·지속 SW 업데이트 경로로 연결하는 제도 설계가 필요하다고 볼 수 있다. <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#462" title="아카이브 #462 원문 카드로 이동">#462</button><button type="button" class="insight-cite-btn" data-archive-jump="#467" title="아카이브 #467 원문 카드로 이동">#467</button></span></li>
+                  <li><strong>합동 CONOPS 미성숙</strong> — 중앙집중형 지휘와 분산 지휘 간 권한 배분, 조종석(로열 윙맨) 대 지휘소(CAOC) 통제 교리 정립에 관한 추가 검증이 요구된다. <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#459" title="아카이브 #459 원문 카드로 이동">#459</button><button type="button" class="insight-cite-btn" data-archive-jump="#463" title="아카이브 #463 원문 카드로 이동">#463</button></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-block" id="insightBand2">
+            <div class="insight-block-head">
+              <div>
+                <span class="insight-block-kicker">CORE PROPOSALS · TECH AXES, DIRECTIONS &amp; QUESTIONS</span>
+                <h3>핵심 제언: 5대 핵심기술 축 · 4대 전략 방향 · 열린 질문</h3>
+              </div>
+              <span class="insight-block-note">제안형 연구 검토 과제</span>
+            </div>
+
+            <div class="insight-subhead">5대 핵심기술 축 (Five Core Technology Axes)</div>
+            <div class="insight-axes-grid">
+              <article class="insight-axis-card">
+                <span class="insight-axis-idx">AXIS · MOSA</span>
+                <h4>MOSA / 데이터링크</h4>
+                <p>개방형 모듈 아키텍처와 STANAG 4586 호환 단절 없는 데이터링크를 공통 기반으로 검토할 필요가 있다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#54" title="아카이브 #54 원문 카드로 이동">#54</button><button type="button" class="insight-cite-btn" data-archive-jump="#466" title="아카이브 #466 원문 카드로 이동">#466</button></span>
+              </article>
+              <article class="insight-axis-card">
+                <span class="insight-axis-idx">AXIS · ATTRITABLE</span>
+                <h4>저비용 소모성 플랫폼</h4>
+                <p>고가 유인기와 소모성·기만 무인 전력의 혼합(High-Low Mix) 및 경쟁 양산 구조 도입을 제시한다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#213" title="아카이브 #213 원문 카드로 이동">#213</button><button type="button" class="insight-cite-btn" data-archive-jump="#462" title="아카이브 #462 원문 카드로 이동">#462</button><button type="button" class="insight-cite-btn" data-archive-jump="#459" title="아카이브 #459 원문 카드로 이동">#459</button></span>
+              </article>
+              <article class="insight-axis-card">
+                <span class="insight-axis-idx">AXIS · EDGE AI</span>
+                <h4>엣지 AI / 자율 협업</h4>
+                <p>이종·다중 무인체계 협업 알고리즘과 통신 제약 환경에서 작동하는 온보드 자율 역량 고도화가 요구된다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#456" title="아카이브 #456 원문 카드로 이동">#456</button><button type="button" class="insight-cite-btn" data-archive-jump="#460" title="아카이브 #460 원문 카드로 이동">#460</button><button type="button" class="insight-cite-btn" data-archive-jump="#461" title="아카이브 #461 원문 카드로 이동">#461</button></span>
+              </article>
+              <article class="insight-axis-card">
+                <span class="insight-axis-idx">AXIS · EW / C-UAS</span>
+                <h4>항재밍·인지전자전 / C-UAS</h4>
+                <p>북한 AI 무인기 등 군집 위협 보편화에 대비해 전자전·기만·다층 대드론 방호의 병행 강화를 제시한다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#213" title="아카이브 #213 원문 카드로 이동">#213</button><button type="button" class="insight-cite-btn" data-archive-jump="#459" title="아카이브 #459 원문 카드로 이동">#459</button></span>
+              </article>
+              <article class="insight-axis-card">
+                <span class="insight-axis-idx">AXIS · M&amp;S</span>
+                <h4>합동 디지털 트윈 / M&amp;S</h4>
+                <p>다영역 작전 M&amp;S 기반 AI 임무 오케스트레이션으로 실비행 이전 검증과 상호운용성 확보를 앞당길 수 있다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#466" title="아카이브 #466 원문 카드로 이동">#466</button><button type="button" class="insight-cite-btn" data-archive-jump="#465" title="아카이브 #465 원문 카드로 이동">#465</button></span>
+              </article>
+            </div>
+
+            <div class="insight-subhead">4대 전략 방향 (Four Strategic Directions)</div>
+            <div class="insight-dir-grid">
+              <article class="insight-dir-card">
+                <h4>합동 거버넌스 · 데이터 통합</h4>
+                <p>국방AI위원회·데이터 통합 계층 연계를 통해 소버린 AI 역량과 합동 예산 우선순위를 정렬하는 방안을 검토할 수 있다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#454" title="아카이브 #454 원문 카드로 이동">#454</button><button type="button" class="insight-cite-btn" data-archive-jump="#455" title="아카이브 #455 원문 카드로 이동">#455</button><button type="button" class="insight-cite-btn" data-archive-jump="#468" title="아카이브 #468 원문 카드로 이동">#468</button></span>
+              </article>
+              <article class="insight-dir-card">
+                <h4>SW 중심 신속획득 · 스케일업</h4>
+                <p>Blue UAS의 DCMA 이관 사례처럼 신속시범을 대규모 조달·지속 SW 개선으로 잇는 사다리형 획득 경로가 검토 대상이 된다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#462" title="아카이브 #462 원문 카드로 이동">#462</button><button type="button" class="insight-cite-btn" data-archive-jump="#467" title="아카이브 #467 원문 카드로 이동">#467</button></span>
+              </article>
+              <article class="insight-dir-card">
+                <h4>민·군 · 중소벤처 생태계</h4>
+                <p>대기업·국책연 중심 구조에 더해 민간 AI·부품 기업과 중소·벤처가 개방형 표준으로 참여할 유인 설계가 필요하다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#54" title="아카이브 #54 원문 카드로 이동">#54</button><button type="button" class="insight-cite-btn" data-archive-jump="#453" title="아카이브 #453 원문 카드로 이동">#453</button><button type="button" class="insight-cite-btn" data-archive-jump="#462" title="아카이브 #462 원문 카드로 이동">#462</button></span>
+              </article>
+              <article class="insight-dir-card">
+                <h4>감항·안전·AI 보증 균형</h4>
+                <p>함정 운항안전성 인증 연구와 NATO AI 보증 체계를 참고해 안전 검증과 전력화 속도의 균형점을 찾을 수 있다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#458" title="아카이브 #458 원문 카드로 이동">#458</button><button type="button" class="insight-cite-btn" data-archive-jump="#465" title="아카이브 #465 원문 카드로 이동">#465</button></span>
+              </article>
+            </div>
+
+            <div class="insight-subhead">군·연·산이 함께 검토할 열린 질문 3개</div>
+            <div class="insight-q-grid">
+              <article class="insight-q-card">
+                <span class="insight-q-tag">OPEN QUESTION A</span>
+                <h4>다수 무인기의 지휘통제 권한은 조종석에 둘 것인가, 지휘소에 둘 것인가?</h4>
+                <p>통신 지연·재밍 환경에서의 생존성과 광역 전장 통합 효율 사이의 트레이드오프를 임무 단계별로 구분해 검증하는 논의가 필요하다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#463" title="아카이브 #463 원문 카드로 이동">#463</button><button type="button" class="insight-cite-btn" data-archive-jump="#459" title="아카이브 #459 원문 카드로 이동">#459</button></span>
+              </article>
+              <article class="insight-q-card">
+                <span class="insight-q-tag">OPEN QUESTION B</span>
+                <h4>소버린 AI 독자성과 동맹 연합 상호운용성을 어떤 계층에서 조화시킬 것인가?</h4>
+                <p>핵심 모델·데이터 주권은 독자 통제하되, 전술 인터페이스·보증 표준은 연합 작전과 호환되도록 분리 설계하는 방안을 검토할 수 있다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#454" title="아카이브 #454 원문 카드로 이동">#454</button><button type="button" class="insight-cite-btn" data-archive-jump="#468" title="아카이브 #468 원문 카드로 이동">#468</button><button type="button" class="insight-cite-btn" data-archive-jump="#465" title="아카이브 #465 원문 카드로 이동">#465</button></span>
+              </article>
+              <article class="insight-q-card">
+                <span class="insight-q-tag">OPEN QUESTION C</span>
+                <h4>차등 감항·AI 보안 인증과 신속 전력화 사이의 적정 기준은 무엇인가?</h4>
+                <p>고위험 무장·유인탑승 체계와 저비용 소모성 무인기에 동일한 인증 절차를 적용할지, 위험도 기반 차등 인증을 도입할지 검토가 필요하다.</p>
+                <span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#458" title="아카이브 #458 원문 카드로 이동">#458</button><button type="button" class="insight-cite-btn" data-archive-jump="#465" title="아카이브 #465 원문 카드로 이동">#465</button><button type="button" class="insight-cite-btn" data-archive-jump="#467" title="아카이브 #467 원문 카드로 이동">#467</button></span>
+              </article>
+            </div>
+          </div>
+
+          <div class="insight-block" id="insightBand3">
+            <div class="insight-block-head">
+              <div>
+                <span class="insight-block-kicker">INSTITUTIONAL ALIGNMENT · 2025–2026 CHECKLIST</span>
+                <h3>주요 기관 정합성 및 2025~2026 보완 포인트</h3>
+              </div>
+              <span class="insight-block-note">국내외 위원회 · 연구소 · 씽크탱크 비교 도출 5대 보완 항목</span>
+            </div>
+            <div class="insight-table-wrap">
+              <table class="insight-tbl">
+                <thead>
+                  <tr>
+                    <th style="width:24%;">보완 항목</th>
+                    <th style="width:30%;">국내외 기관 비교 시사점</th>
+                    <th style="width:30%;">2025~2026 검토 방향 (제안)</th>
+                    <th style="width:16%;">근거 문헌</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>국방통합AI데이터센터 · GPU 인프라</strong></td>
+                    <td>AI 기본계획의 컴퓨팅 확충과 GPU 1만~5만 장(2030 목표) 국방통합AI데이터센터 계획이 미 CDAO 데이터 통합 투자 흐름과 맞물린다.</td>
+                    <td>플랫폼별 개별 데이터 축적보다 합동 학습·검증용 GPU 배분 및 데이터 파이프라인 표준 우선순위를 검토할 필요가 있다.</td>
+                    <td><span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#453" title="아카이브 #453 원문 카드로 이동">#453</button><button type="button" class="insight-cite-btn" data-archive-jump="#455" title="아카이브 #455 원문 카드로 이동">#455</button><button type="button" class="insight-cite-btn" data-archive-jump="#468" title="아카이브 #468 원문 카드로 이동">#468</button></span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>국방 AX 거점 · 전문인력</strong></td>
+                    <td>2026년 국방 AX 거점 5개소 구축 계획과 군 간부 AI 학위과정·경력단절 해소 방안이 병행 제시되고 있다.</td>
+                    <td>단기 실증 중심 인력 운용을 넘어 SW·자율 모델 유지보수를 전담할 장기 전문인력 경력 경로 정비를 검토할 수 있다.</td>
+                    <td><span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#453" title="아카이브 #453 원문 카드로 이동">#453</button><button type="button" class="insight-cite-btn" data-archive-jump="#455" title="아카이브 #455 원문 카드로 이동">#455</button></span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>피지컬 AI 보안 · AI 레드티밍</strong></td>
+                    <td>INSS의 피지컬 AI 보안 위협 분석, 세종연구소(RAND 인용)의 상시 레드팀, NATO STO AI 보증 연구가 공통적으로 보안 검증 강화를 강조한다.</td>
+                    <td>자율 기체의 모델 탈취·센서 기만·공급망 취약점을 상시 점검하는 국방 AI 레드티밍 및 보증(Assurance) 절차를 병행 검토할 필요가 있다.</td>
+                    <td><span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#460" title="아카이브 #460 원문 카드로 이동">#460</button><button type="button" class="insight-cite-btn" data-archive-jump="#459" title="아카이브 #459 원문 카드로 이동">#459</button><button type="button" class="insight-cite-btn" data-archive-jump="#465" title="아카이브 #465 원문 카드로 이동">#465</button></span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>동맹 연합 상호운용성</strong></td>
+                    <td>국내 소버린 AI 비전과 주변국(PLA)의 MUM-T 추격 구도 속에서 NATO/미 연합 표준과의 연결 고리가 중요해지고 있다.</td>
+                    <td>독자 AI 코어와 STANAG 4586·CJADC2 호환 연동 계층을 명확히 구분한 연합 상호운용성 시험 계획을 검토할 수 있다.</td>
+                    <td><span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#454" title="아카이브 #454 원문 카드로 이동">#454</button><button type="button" class="insight-cite-btn" data-archive-jump="#461" title="아카이브 #461 원문 카드로 이동">#461</button><button type="button" class="insight-cite-btn" data-archive-jump="#468" title="아카이브 #468 원문 카드로 이동">#468</button><button type="button" class="insight-cite-btn" data-archive-jump="#54" title="아카이브 #54 원문 카드로 이동">#54</button></span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>지속지원 / MRO</strong></td>
+                    <td>CNAS의 에이전틱 AI 기반 군수·정비·작전계획 보고서와 DIU 상용 인증목록 이관 사례는 전력화 이후 대규모 운용 유지의 비중을 부각한다.</td>
+                    <td>대량 무인체계 도입 시 배터리·예비부품·SW 패치·정비 예지(MRO)를 포함한 전수명주기 AI 지속지원 체계 검토가 필요하다.</td>
+                    <td><span class="insight-cites"><button type="button" class="insight-cite-btn" data-archive-jump="#464" title="아카이브 #464 원문 카드로 이동">#464</button><button type="button" class="insight-cite-btn" data-archive-jump="#467" title="아카이브 #467 원문 카드로 이동">#467</button></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
 
-    <!-- TAB 1: CONCEPT (Gate 4-1 Complete — 7 Interactive Sub-categories) -->
+    <!-- TAB: CONCEPT (7 Interactive Sub-categories) -->
     <section class="view-panel" id="panel-concept">
       <div class="sec-head">
         <div>
-          <h2>1. MUM-T 개념</h2>
+          <h2>MUM-T 개념</h2>
           <p class="sec-sub">7개 하위 카테고리의 인터랙티브 도식을 클릭해 MUM-T의 원리부터 실전 운용 사례까지 차근차근 탐색하세요.</p>
         </div>
         <button class="drawer-trigger-btn" data-drawer-tag="MUM-T 개념" type="button">개념 문헌 전체 보기</button>
       </div>
 
       <div class="subnav-bar" id="conceptSubnav" role="tablist">
-        <button class="subnav-btn active" data-sub="c1" type="button">1-1 정의·원리</button>
-        <button class="subnav-btn" data-sub="c2" type="button">1-2 자율등급(LOI)</button>
-        <button class="subnav-btn" data-sub="c3" type="button">1-3 인간통제모델</button>
-        <button class="subnav-btn" data-sub="c4" type="button">1-4 현대전장 패러다임 전환</button>
-        <button class="subnav-btn" data-sub="c5" type="button">1-5 6대 임무</button>
-        <button class="subnav-btn" data-sub="c6" type="button">1-6 실전 운용 사례</button>
-        <button class="subnav-btn" data-sub="c7" type="button">1-7 용어 사전</button>
+        <button class="subnav-btn active" data-sub="c1" type="button">정의·원리</button>
+        <button class="subnav-btn" data-sub="c2" type="button">자율등급(LOI)</button>
+        <button class="subnav-btn" data-sub="c3" type="button">인간통제모델</button>
+        <button class="subnav-btn" data-sub="c4" type="button">현대전장 패러다임 전환</button>
+        <button class="subnav-btn" data-sub="c5" type="button">6대 임무</button>
+        <button class="subnav-btn" data-sub="c6" type="button">실전 운용 사례</button>
+        <button class="subnav-btn" data-sub="c7" type="button">용어 사전</button>
       </div>
 
                   <!-- 1-1 정의·원리 (보완 완료: 3단계 진화 실사진 + 클릭 연동 상세/사진/영상 통합) -->
@@ -5856,7 +6253,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           <div class="evo-grid">
             <div class="evo-card">
               <div class="evo-thumb">
-                <img referrerpolicy="no-referrer" src="https://api.army.mil/e2/c/images/2018/01/19/504194/original.jpg" alt="1단계 1:1 원격연동 아파치-무인기 실전">
+                <img referrerpolicy="no-referrer" src="./assets/media/apache_mumt.webp" alt="1단계 1:1 원격연동 아파치-무인기 실전">
               </div>
               <span class="evo-step-tag">1단계 · 1:1 원격연동</span>
               <h4>단일 유인기 ↔ 무인기 1대</h4>
@@ -5865,7 +6262,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </div>
             <div class="evo-card">
               <div class="evo-thumb">
-                <img referrerpolicy="no-referrer" src="https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG" alt="2단계 1:N 편대협업 F-22·F-35A와 XQ-58A 무인편대기 실비행">
+                <img referrerpolicy="no-referrer" src="./assets/media/xq58_formation.webp" alt="2단계 1:N 편대협업 F-22·F-35A와 XQ-58A 무인편대기 실비행">
               </div>
               <span class="evo-step-tag">2단계 · 1:N 편대협업</span>
               <h4>유인 통제기 1대 ↔ 무인기 다수</h4>
@@ -5874,7 +6271,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </div>
             <div class="evo-card">
               <div class="evo-thumb">
-                <img referrerpolicy="no-referrer" src="https://www.armyupress.army.mil/portals/7/military-review/Archives/English/ND-21/images/Ryder-Domain-Awareness-img1.jpg" alt="3단계 M:N 육·해·공·우주·사이버 다영역 통합 협업">
+                <img referrerpolicy="no-referrer" src="./assets/media/jadc2_ops_center.webp" alt="3단계 M:N 육·해·공·우주·사이버 다영역 통합 협업">
               </div>
               <span class="evo-step-tag">3단계 · M:N 다영역 킬웹</span>
               <h4>육·해·공 유인·무인 통합 협업</h4>
@@ -5999,7 +6396,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
               </div>
               <div class="loi-next-cta">
                 <span style="font-size:13px; color:var(--ink); font-weight:700;">그렇다면 AI가 스스로 판단할 때 인간은 어디까지 통제할까요?</span>
-                <button type="button" class="cite-chip" id="btnJumpHitl" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">1-3 인간통제모델 바로 보기 →</button>
+                <button type="button" class="cite-chip" id="btnJumpHitl" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">인간통제모델 바로 보기 →</button>
               </div>
             </div>
 
@@ -6107,7 +6504,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </div>
             <div class="loi-next-cta">
               <span style="font-size:13px; color:var(--ink); font-weight:700;">그렇다면 각국은 왜 이러한 유·무인 복합체계와 모자익전을 앞다퉈 도입할까요?</span>
-              <button type="button" class="cite-chip" id="btnJumpMosaic" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">1-4 현대전장 패러다임 전환 바로 보기 →</button>
+              <button type="button" class="cite-chip" id="btnJumpMosaic" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">현대전장 패러다임 전환 바로 보기 →</button>
             </div>
           </div>
 
@@ -6225,7 +6622,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </div>
             <div class="loi-next-cta">
               <span style="font-size:13px; color:var(--ink); font-weight:700;">그렇다면 이렇게 조립된 유·무인 복합체계는 실제 전장에서 어떤 6가지 임무를 수행할까요?</span>
-              <button type="button" class="cite-chip" id="btnJumpMission" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">1-5 6대 임무 바로 보기 →</button>
+              <button type="button" class="cite-chip" id="btnJumpMission" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">6대 임무 바로 보기 →</button>
             </div>
           </div>
 
@@ -6294,7 +6691,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
               <h4>2. 방공망 제압·전자전 (SEAD)</h4><p>소모성 전자전·교란 무인기가 적 레이더를 교란·유인해 유인기 생존성 극대화</p>
             </button>
             <button class="click-card" data-mission="escort" type="button">
-              <img referrerpolicy="no-referrer" class="mission-card-thumb" src="https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG" alt="공중 호위 미사일 트럭 YFQ-44A">
+              <img referrerpolicy="no-referrer" class="mission-card-thumb" src="./assets/media/yfq44_fury_cca.webp" alt="공중 호위 미사일 트럭 YFQ-44A">
               <h4>3. 공중 호위·미사일 트럭</h4><p>무인편대기가 추가 공대공 미사일을 탑재하고 유인기 지시로 원거리 발사</p>
             </button>
             <button class="click-card" data-mission="strike" type="button">
@@ -6347,7 +6744,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </div>
             <div class="loi-next-cta">
               <span style="font-size:13px; color:var(--ink); font-weight:700;">이 6가지 임무는 실제 전장과 최신 훈련에서 어떻게 입증되고 있을까요?</span>
-              <button type="button" class="cite-chip" id="btnJumpCombat" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">1-6 실전 운용 사례 바로 보기 →</button>
+              <button type="button" class="cite-chip" id="btnJumpCombat" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">실전 운용 사례 바로 보기 →</button>
             </div>
           </div>
 
@@ -6393,7 +6790,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           </div>
           <div class="quad-grid" id="combatGrid">
             <button class="click-card active" data-combat="iraq" type="button">
-              <img referrerpolicy="no-referrer" class="combat-card-thumb" src="https://api.army.mil/e2/c/images/2018/01/19/504194/original.jpg" alt="미 육군 아파치 MUM-T 실전">
+              <img referrerpolicy="no-referrer" class="combat-card-thumb" src="./assets/media/apache_mumt.webp" alt="미 육군 아파치 MUM-T 실전">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:4px;">
                 <span style="font-size:11px; font-weight:800; color:#991B1B; background:#FEE2E2; padding:1px 7px; border-radius:999px;">실전 입증</span>
                 <span style="font-size:10.5px; color:var(--muted);">2010s~2025</span>
@@ -6435,7 +6832,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
           <div class="loi-next-cta" style="margin-top:14px;">
             <span style="font-size:13px; color:var(--ink); font-weight:700;">지금까지 나온 MUM-T 핵심 약어와 전문 용어를 한눈에 정리해 볼까요?</span>
-            <button type="button" class="cite-chip" id="btnJumpGlossary" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">1-7 용어 사전 바로 보기 →</button>
+            <button type="button" class="cite-chip" id="btnJumpGlossary" style="background:var(--indigo); color:#fff; border-color:var(--indigo);">용어 사전 바로 보기 →</button>
           </div>
         </div>
         <div class="bottom-video-shelf" id="combatVideoShelf"></div>
@@ -6472,7 +6869,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     <section class="view-panel" id="panel-domains">
       <div class="sec-head">
         <div>
-          <h2>2. K-MUM-T 로드맵</h2>
+          <h2>K-MUM-T 로드맵</h2>
           <p class="sec-sub">공군 → 육군 → 해군 순으로 스크롤하며 개별 20년(2016–2036) 로드맵을 탐색하고, 관심 체계를 선택해 해외 유사등급 MUM-T와 비교하세요.</p>
         </div>
       </div>
@@ -6572,7 +6969,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     <section class="view-panel" id="panel-tech">
       <div class="panel-head">
         <div>
-          <h2>3. 핵심 기술 — 융합 아키텍처 &amp; 육·해·공 연계</h2>
+          <h2>핵심 기술 — 융합 아키텍처 &amp; 육·해·공 연계</h2>
           <p class="panel-sub">5대 핵심 기술이 어떻게 공중·지상·해양·합동 전력으로 융합되는지 시각적 아키텍처, 통신 재밍 페일오버 시뮬레이터, 2026~2036+ 로드맵 매트릭스로 탐색하세요.</p>
         </div>
       </div>
@@ -6655,7 +7052,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     <section class="view-panel" id="panel-policy">
       <div class="panel-head">
         <div>
-          <h2>4. 정책·안보 — 거버넌스·예산·규범·대드론 방호</h2>
+          <h2>정책·안보 — 거버넌스·예산·규범·대드론 방호</h2>
           <p class="panel-sub">국방드론본부 창설, AI·유무인복합 예산·신속획득 법제, 병역자원 감소 대응, REAIM·UN LAWS 국제규범 및 한반도 다층 대드론(C-UAS) 방호 체계를 탐색하세요.</p>
         </div>
       </div>
@@ -6718,7 +7115,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     <section class="view-panel" id="panel-global">
       <div class="panel-head">
         <div>
-          <h2>5. 해외 동향 — 13개국 개별 심층 분석 &amp; 로드맵</h2>
+          <h2>해외 동향 — 13개국 개별 심층 분석 &amp; 로드맵</h2>
           <p class="panel-sub">최상단 세계지도 핀 또는 아래 13개국 국기 카드를 클릭해 국가별 MUM-T 전략, 대표 기종, 전용 로드맵(2012~2035+) 및 한국군 시사점을 확인하세요.</p>
         </div>
       </div>
@@ -6788,7 +7185,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     <section class="view-panel" id="panel-platforms">
       <div class="panel-head">
         <div>
-          <h2>6. MUM-T 주요기종 통합 카탈로그 &amp; 비교실</h2>
+          <h2>MUM-T 주요기종 통합 카탈로그 &amp; 비교실</h2>
           <p class="panel-sub">지금까지 조사·검증된 국내외 공중·지상·해양 MUM-T 주요 기종 40종을 실물 사진, 제원, 자율수준(LOI), 6대 임무 및 아카이브 근거로 탐색하고 최대 4종을 나란히 비교하세요.</p>
         </div>
       </div>
@@ -6864,7 +7261,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     <section class="view-panel" id="panel-archive">
       <div class="sec-head">
         <div>
-          <h2 id="archiveHeading">7. 통합 검증 아카이브 (<span class="js-archive-count">453</span>건)</h2>
+          <h2 id="archiveHeading">통합 검증 아카이브 (<span class="js-archive-count">468</span>건)</h2>
           <p class="sec-sub">검증 DB 필터·검색, 주차별 위클리 아카이브(스크롤 요약→상세 펼침), 온톨로지 관계망을 탐색합니다.</p>
         </div>
         <div style="display:flex; gap:8px;" id="archDbActionBtns">
@@ -6876,7 +7273,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       <!-- 7번 아카이브 하위 카테고리 탭 (위클리 > 전체 검증 DB > 온톨로지) -->
       <div class="arch-subtabs" id="archiveSubtabs" role="tablist" aria-label="아카이브 하위 카테고리">
         <button class="arch-subtab active" type="button" data-arch-sub="weekly" id="archTabWeekly">📰 위클리 아카이브</button>
-        <button class="arch-subtab" type="button" data-arch-sub="db" id="archTabDb">📚 전체 검증 DB (<span class="js-archive-count">453</span>건)</button>
+        <button class="arch-subtab" type="button" data-arch-sub="db" id="archTabDb">📚 전체 검증 DB (<span class="js-archive-count">468</span>건)</button>
         <button class="arch-subtab" type="button" data-arch-sub="onto" id="archTabOnto">🕸️ 온톨로지 관계망</button>
       </div>
 
@@ -6888,7 +7285,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <div>
             <strong style="font-size:16px; color:var(--indigo);">🕸️ K-MUM-T 온톨로지 관계망 (엔티티 클릭 시 하단 연관 아카이브 자동 열거)</strong>
-            <div style="font-size:12.5px; color:var(--ink2); margin-top:2px;"><span class="js-archive-count">453</span>건 아카이브에서 추출한 플랫폼·기관·핵심기술·정책·해외사례 간 동시 언급(Co-occurrence) 그래프입니다.</div>
+            <div style="font-size:12.5px; color:var(--ink2); margin-top:2px;"><span class="js-archive-count">468</span>건 아카이브에서 추출한 플랫폼·기관·핵심기술·정책·해외사례 간 동시 언급(Co-occurrence) 그래프입니다.</div>
           </div>
           <div style="display:flex; gap:6px;">
             <button type="button" class="pcat-pill" id="ontoRelayoutBtn" style="font-size:12px;">다시 배치</button>
@@ -6899,7 +7296,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         <div class="onto-kpi-grid">
           <div class="onto-kpi-card"><span>엔티티 유형</span><strong>5종</strong></div>
           <div class="onto-kpi-card"><span>핵심 엔티티(노드)</span><strong id="ontoKpiNodes">-</strong></div>
-          <div class="onto-kpi-card"><span>연결 아카이브</span><strong id="ontoKpiDocs"><span class="js-archive-count">453</span>건</strong></div>
+          <div class="onto-kpi-card"><span>연결 아카이브</span><strong id="ontoKpiDocs"><span class="js-archive-count">468</span>건</strong></div>
           <div class="onto-kpi-card"><span>동시 언급 관계(링크)</span><strong id="ontoKpiEdges">-</strong></div>
         </div>
 
@@ -6970,6 +7367,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           <button class="pill-btn weekly" id="btnNewWeekly" type="button">이번 주 작성 (12)</button>
           <button class="pill-btn" id="btnWeeklyBackfill" type="button">이번 주 보강 (+43)</button>
           <button class="pill-btn teal" id="btnNewMonth" type="button">NEW 2026-12</button>
+          <button class="pill-btn strategic" id="btnStrategicRef" type="button">전략제언 참조 (18)</button>
           <span id="activeTagIndicator" style="font-size:12.5px; color:var(--accent-text); font-weight:700;"></span>
         </div>
       </div>
@@ -6999,7 +7397,6 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 </div>
 
 
-<button class="drawer-reopen-tab" id="drawerReopenTab" type="button" aria-label="연동 아카이브 드로어 열기">◂ 아카이브 (<span class="js-archive-count">453</span>건)</button>
 
 <!-- Centered Video Popup Player Modal -->
 <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
@@ -7009,9 +7406,9 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       <button class="video-modal-close" id="videoModalClose" type="button" aria-label="영상 닫기">닫기 ✕</button>
     </div>
     <div class="video-frame-wrap">
-      <iframe id="videoModalFrame" src="" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+      <iframe id="videoModalFrame" src="about:blank" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
       <div id="videoFallbackOverlay" style="display:none; position:absolute; inset:0; background:#0F172A; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:24px;">
-        <img referrerpolicy="no-referrer" id="videoFallbackThumb" src="" alt="YouTube 썸네일" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.32;">
+        <div id="videoFallbackThumbWrap" style="position:absolute; inset:0; overflow:hidden; pointer-events:none;"></div>
         <div style="position:relative; z-index:2; max-width:520px;">
           <a id="videoFallbackPlayBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px; background:#DC2626; color:#FFFFFF; font-size:15px; font-weight:800; padding:13px 26px; border-radius:999px; box-shadow:0 10px 25px rgba(0,0,0,0.4); margin-bottom:14px;">▶ YouTube에서 바로 재생 ↗</a>
           <p style="margin:0; font-size:13px; color:#E5E7EB; line-height:1.58;">현재 미리보기 샌드박스(로컬/Canvas)는 브라우저 출처(HTTP Referer)가 없어 YouTube 보안 정책(오류 153)이 인라인 재생을 제한합니다.<br><strong>GitHub Pages(https://) 배포 시 이 팝업 창에서 바로 재생됩니다.</strong></p>
@@ -7052,6 +7449,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     tag: "",
     onlyWeekly: false,
     onlyBackfill: false,
+    onlyStrategic: false,
     weeklyReportOpen: true,
     archiveSubTab: "weekly",
     activeReportWeek: "2026-W52",
@@ -7145,22 +7543,22 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 미국 →",
+            "label": "해외 동향 · 미국 →",
             "tab": "global",
             "sub": "us"
           },
           {
-            "label": "6. 주요기종 · YFQ-44A Fury →",
+            "label": "주요기종 · YFQ-44A Fury →",
             "tab": "platforms",
             "sub": "us_yfq44a"
           },
           {
-            "label": "6. 주요기종 · YFQ-42A Vengeance →",
+            "label": "주요기종 · YFQ-42A Vengeance →",
             "tab": "platforms",
             "sub": "us_yfq42a"
           },
           {
-            "label": "3. 핵심 기술 · 조종석 HMI →",
+            "label": "핵심 기술 · 조종석 HMI →",
             "tab": "tech",
             "sub": "hmi"
           }
@@ -7171,8 +7569,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           "#370"
         ],
         "photo": {
-          "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
-          "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+          "url": "./assets/media/cca_flight_ops.webp",
+          "fallback": "./assets/media/multidomain_f35_cca.webp",
           "alt": "Emerald Flag 참가 미 공군 YFQ-44A Fury",
           "cap": "2026년 12월 틴들 공군기지 Emerald Flag 훈련에 전개된 미 공군 YFQ-44A Fury (#370)"
         }
@@ -7187,22 +7585,22 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 공군 로드맵 →",
+            "label": "K-MUM-T · 공군 로드맵 →",
             "tab": "domains",
             "sub": "air"
           },
           {
-            "label": "3. 핵심 기술 · AI 자율 →",
+            "label": "핵심 기술 · AI 자율 →",
             "tab": "tech",
             "sub": "ai"
           },
           {
-            "label": "6. 주요기종 · KF-21 보라매 →",
+            "label": "주요기종 · KF-21 보라매 →",
             "tab": "platforms",
             "sub": "kr_kf21"
           },
           {
-            "label": "6. 주요기종 · AAP-150 →",
+            "label": "주요기종 · AAP-150 →",
             "tab": "platforms",
             "sub": "kr_aap150"
           }
@@ -7228,17 +7626,17 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 육군 로드맵 →",
+            "label": "K-MUM-T · 육군 로드맵 →",
             "tab": "domains",
             "sub": "army"
           },
           {
-            "label": "2. K-MUM-T · 해군 로드맵 →",
+            "label": "K-MUM-T · 해군 로드맵 →",
             "tab": "domains",
             "sub": "navy"
           },
           {
-            "label": "5. 해외 동향 · 미국 →",
+            "label": "해외 동향 · 미국 →",
             "tab": "global",
             "sub": "us"
           }
@@ -7250,8 +7648,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           "#367"
         ],
         "photo": {
-          "url": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
-          "fallback": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+          "url": "./assets/media/multidomain_f35_cca.webp",
+          "fallback": "./assets/media/cca_flight_ops.webp",
           "alt": "F-15EX·F-16과 YFQ-42A 편대 비행",
           "cap": "Emerald Flag 훈련 중 미 공군 유인전투기 편대와 합동 비행 중인 YFQ-42A Vengeance (#370)"
         }
@@ -7302,22 +7700,22 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "5. Global Trends · United States →",
+              "label": "Global Trends · United States →",
               "tab": "global",
               "sub": "us"
             },
             {
-              "label": "6. Key Platforms · YFQ-44A Fury →",
+              "label": "Key Platforms · YFQ-44A Fury →",
               "tab": "platforms",
               "sub": "us_yfq44a"
             },
             {
-              "label": "6. Key Platforms · YFQ-42A Vengeance →",
+              "label": "Key Platforms · YFQ-42A Vengeance →",
               "tab": "platforms",
               "sub": "us_yfq42a"
             },
             {
-              "label": "3. Core Tech · Cockpit HMI →",
+              "label": "Core Tech · Cockpit HMI →",
               "tab": "tech",
               "sub": "hmi"
             }
@@ -7328,8 +7726,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             "#370"
           ],
           "photo": {
-            "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
-            "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+            "url": "./assets/media/cca_flight_ops.webp",
+            "fallback": "./assets/media/multidomain_f35_cca.webp",
             "alt": "USAF YFQ-44A Fury at Emerald Flag",
             "cap": "USAF YFQ-44A Fury deployed at Tyndall AFB for Exercise Emerald Flag, Dec 2026 (#370)"
           }
@@ -7344,22 +7742,22 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Air Force Roadmap →",
+              "label": "K-MUM-T · Air Force Roadmap →",
               "tab": "domains",
               "sub": "air"
             },
             {
-              "label": "3. Core Tech · AI Autonomy →",
+              "label": "Core Tech · AI Autonomy →",
               "tab": "tech",
               "sub": "ai"
             },
             {
-              "label": "6. Key Platforms · KF-21 Boramae →",
+              "label": "Key Platforms · KF-21 Boramae →",
               "tab": "platforms",
               "sub": "kr_kf21"
             },
             {
-              "label": "6. Key Platforms · AAP-150 →",
+              "label": "Key Platforms · AAP-150 →",
               "tab": "platforms",
               "sub": "kr_aap150"
             }
@@ -7385,17 +7783,17 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Army Roadmap →",
+              "label": "K-MUM-T · Army Roadmap →",
               "tab": "domains",
               "sub": "army"
             },
             {
-              "label": "2. K-MUM-T · Navy Roadmap →",
+              "label": "K-MUM-T · Navy Roadmap →",
               "tab": "domains",
               "sub": "navy"
             },
             {
-              "label": "5. Global Trends · United States →",
+              "label": "Global Trends · United States →",
               "tab": "global",
               "sub": "us"
             }
@@ -7407,8 +7805,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             "#367"
           ],
           "photo": {
-            "url": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
-            "fallback": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
+            "url": "./assets/media/multidomain_f35_cca.webp",
+            "fallback": "./assets/media/cca_flight_ops.webp",
             "alt": "F-15EX, F-16 and YFQ-42A formation",
             "cap": "USAF F-15EX, F-16, and YFQ-42A Vengeance flying in formation at Emerald Flag (#370)"
           }
@@ -7463,27 +7861,27 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 3군 로드맵 →",
+            "label": "K-MUM-T · 3군 로드맵 →",
             "tab": "domains",
             "sub": "air"
           },
           {
-            "label": "3. 핵심 기술 · AI/항재밍 →",
+            "label": "핵심 기술 · AI/항재밍 →",
             "tab": "tech",
             "sub": "ai"
           },
           {
-            "label": "4. 정책·안보 · 대드론(C-UAS) →",
+            "label": "정책·안보 · 대드론(C-UAS) →",
             "tab": "policy",
             "sub": "cuas"
           },
           {
-            "label": "6. 주요기종 · K-루카스 →",
+            "label": "주요기종 · K-루카스 →",
             "tab": "platforms",
             "sub": "kr_klucas"
           },
           {
-            "label": "6. 주요기종 · 모하비 STOL →",
+            "label": "주요기종 · 모하비 STOL →",
             "tab": "platforms",
             "sub": "kr_mojave_hpx"
           }
@@ -7521,22 +7919,22 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 중국 로드맵 →",
+            "label": "해외 동향 · 중국 로드맵 →",
             "tab": "global",
             "sub": "cn"
           },
           {
-            "label": "6. 주요기종 · 076형 쓰촨함 →",
+            "label": "주요기종 · 076형 쓰촨함 →",
             "tab": "platforms",
             "sub": "cn_076"
           },
           {
-            "label": "6. 주요기종 · J-20S·LDMF →",
+            "label": "주요기종 · J-20S·LDMF →",
             "tab": "platforms",
             "sub": "cn_j20s"
           },
           {
-            "label": "3. 핵심 기술 · AI 자율 →",
+            "label": "핵심 기술 · AI 자율 →",
             "tab": "tech",
             "sub": "ai"
           }
@@ -7547,7 +7945,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           "#354"
         ],
         "photo": {
-          "url": "https://www.naval-technology.com/wp-content/uploads/sites/15/2025/11/Sichuan-lead.jpg",
+          "url": "./assets/media/cn_type076_sichuan.webp",
           "fallback": "https://i.ytimg.com/vi/iSUNk_d9FgQ/hqdefault.jpg",
           "alt": "중국 076형 쓰촨함",
           "cap": "전자기사출기(EMALS) 탑재 중국 076형 드론 강습상륙함 쓰촨함 (#354)"
@@ -7569,22 +7967,22 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 미국 →",
+            "label": "해외 동향 · 미국 →",
             "tab": "global",
             "sub": "us"
           },
           {
-            "label": "3. 핵심 기술 · 조종석 HMI →",
+            "label": "핵심 기술 · 조종석 HMI →",
             "tab": "tech",
             "sub": "hmi"
           },
           {
-            "label": "6. 주요기종 · Shield AI X-BAT →",
+            "label": "주요기종 · Shield AI X-BAT →",
             "tab": "platforms",
             "sub": "us_xbat"
           },
           {
-            "label": "6. 주요기종 · MQ-35 V-BAT →",
+            "label": "주요기종 · MQ-35 V-BAT →",
             "tab": "platforms",
             "sub": "us_vbat"
           }
@@ -7653,27 +8051,27 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Tri-Domain Roadmap →",
+              "label": "K-MUM-T · Tri-Domain Roadmap →",
               "tab": "domains",
               "sub": "air"
             },
             {
-              "label": "3. Core Tech · AI / Anti-Jamming →",
+              "label": "Core Tech · AI / Anti-Jamming →",
               "tab": "tech",
               "sub": "ai"
             },
             {
-              "label": "4. Policy & Security · C-UAS →",
+              "label": "Policy & Security · C-UAS →",
               "tab": "policy",
               "sub": "cuas"
             },
             {
-              "label": "6. Key Platforms · K-LUCAS →",
+              "label": "Key Platforms · K-LUCAS →",
               "tab": "platforms",
               "sub": "kr_klucas"
             },
             {
-              "label": "6. Key Platforms · Mojave STOL →",
+              "label": "Key Platforms · Mojave STOL →",
               "tab": "platforms",
               "sub": "kr_mojave_hpx"
             }
@@ -7711,22 +8109,22 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "5. Global Trends · China Roadmap →",
+              "label": "Global Trends · China Roadmap →",
               "tab": "global",
               "sub": "cn"
             },
             {
-              "label": "6. Key Platforms · Type 076 Sichuan →",
+              "label": "Key Platforms · Type 076 Sichuan →",
               "tab": "platforms",
               "sub": "cn_076"
             },
             {
-              "label": "6. Key Platforms · J-20S / LDMF →",
+              "label": "Key Platforms · J-20S / LDMF →",
               "tab": "platforms",
               "sub": "cn_j20s"
             },
             {
-              "label": "3. Core Tech · AI Autonomy →",
+              "label": "Core Tech · AI Autonomy →",
               "tab": "tech",
               "sub": "ai"
             }
@@ -7737,7 +8135,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             "#354"
           ],
           "photo": {
-            "url": "https://www.naval-technology.com/wp-content/uploads/sites/15/2025/11/Sichuan-lead.jpg",
+            "url": "./assets/media/cn_type076_sichuan.webp",
             "fallback": "https://i.ytimg.com/vi/iSUNk_d9FgQ/hqdefault.jpg",
             "alt": "Chinese Type 076 Sichuan",
             "cap": "Chinese Type 076 drone amphibious assault ship Sichuan (#354) equipped with EMALS"
@@ -7759,22 +8157,22 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "5. Global Trends · United States →",
+              "label": "Global Trends · United States →",
               "tab": "global",
               "sub": "us"
             },
             {
-              "label": "3. Core Tech · Cockpit HMI →",
+              "label": "Core Tech · Cockpit HMI →",
               "tab": "tech",
               "sub": "hmi"
             },
             {
-              "label": "6. Key Platforms · Shield AI X-BAT →",
+              "label": "Key Platforms · Shield AI X-BAT →",
               "tab": "platforms",
               "sub": "us_xbat"
             },
             {
-              "label": "6. Key Platforms · MQ-35 V-BAT →",
+              "label": "Key Platforms · MQ-35 V-BAT →",
               "tab": "platforms",
               "sub": "us_vbat"
             }
@@ -7845,17 +8243,17 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 미국 →",
+            "label": "해외 동향 · 미국 →",
             "tab": "global",
             "sub": "us"
           },
           {
-            "label": "6. 주요기종 · YFQ-42A →",
+            "label": "주요기종 · YFQ-42A →",
             "tab": "platforms",
             "sub": "us_yfq42"
           },
           {
-            "label": "6. 주요기종 · YFQ-44A →",
+            "label": "주요기종 · YFQ-44A →",
             "tab": "platforms",
             "sub": "us_yfq44"
           }
@@ -7865,7 +8263,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           "#309"
         ],
         "photo": {
-          "url": "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
+          "url": "./assets/media/yfq44_fury_cca.webp",
           "fallback": "https://i.ytimg.com/vi/zmUrEP0ET6w/hqdefault.jpg",
           "alt": "미 공군 CCA 비행 실증",
           "cap": "미 공군 CCA 무장 통합 및 유·무인 편대 협업 비행 실증 (#309)"
@@ -7887,12 +8285,12 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 호주 →",
+            "label": "해외 동향 · 호주 →",
             "tab": "global",
             "sub": "au"
           },
           {
-            "label": "6. 주요기종 · MQ-28A 고스트 배트 →",
+            "label": "주요기종 · MQ-28A 고스트 배트 →",
             "tab": "platforms",
             "sub": "au_mq28"
           }
@@ -7903,7 +8301,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "photo": {
           "url": "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
-          "fallback": "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
+          "fallback": "./assets/media/mq28_ghost_bat.webp",
           "alt": "호주 보잉 MQ-28A 고스트 배트 SDB 투하",
           "cap": "공대지 GBU-39 SDB 정밀폭탄 자율 투하를 수행한 호주 MQ-28A 고스트 배트 (#310)"
         },
@@ -7924,12 +8322,12 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "4. 정책·안보 · 거버넌스 →",
+            "label": "정책·안보 · 거버넌스 →",
             "tab": "policy",
             "sub": "gov"
           },
           {
-            "label": "4. 정책·안보 · 국제규범 →",
+            "label": "정책·안보 · 국제규범 →",
             "tab": "policy",
             "sub": "norms"
           }
@@ -7992,17 +8390,17 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "5. Global Trends · United States →",
+              "label": "Global Trends · United States →",
               "tab": "global",
               "sub": "us"
             },
             {
-              "label": "6. Main models · YFQ-42A →",
+              "label": "Main models · YFQ-42A →",
               "tab": "platforms",
               "sub": "us_yfq42"
             },
             {
-              "label": "6. Main model · YFQ-44A →",
+              "label": "Main model · YFQ-44A →",
               "tab": "platforms",
               "sub": "us_yfq44"
             }
@@ -8012,7 +8410,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             "#309"
           ],
           "photo": {
-            "url": "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
+            "url": "./assets/media/yfq44_fury_cca.webp",
             "fallback": "https://i.ytimg.com/vi/zmUrEP0ET6w/hqdefault.jpg",
             "alt": "US ROKAF CCA flight demonstration",
             "cap": "Demonstration of U.S. ROKAF CCA weapons integration and Manned-Unmanned formation collaboration flight (#309)"
@@ -8034,12 +8432,12 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "5. Global Trends · Australia →",
+              "label": "Global Trends · Australia →",
               "tab": "global",
               "sub": "au"
             },
             {
-              "label": "6. Main models · MQ-28A Ghost Bat →",
+              "label": "Main models · MQ-28A Ghost Bat →",
               "tab": "platforms",
               "sub": "au_mq28"
             }
@@ -8050,7 +8448,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "photo": {
             "url": "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
-            "fallback": "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
+            "fallback": "./assets/media/mq28_ghost_bat.webp",
             "alt": "Australian Boeing MQ-28A Ghost Bat SDB drop",
             "cap": "Australian MQ-28A Ghost Bat performing autonomous air-to-ground GBU-39 SDB precision bomb delivery (#310)"
           },
@@ -8071,12 +8469,12 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "4. Policy, security, governance →",
+              "label": "Policy, security, governance →",
               "tab": "policy",
               "sub": "gov"
             },
             {
-              "label": "4. Policy, security, international norms →",
+              "label": "Policy, security, international norms →",
               "tab": "policy",
               "sub": "norms"
             }
@@ -8137,17 +8535,17 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "5. 해외 동향 · 튀르키예 →",
+            "label": "해외 동향 · 튀르키예 →",
             "tab": "global",
             "sub": "tr"
           },
           {
-            "label": "6. 주요기종 · 크즐엘마 →",
+            "label": "주요기종 · 크즐엘마 →",
             "tab": "platforms",
             "sub": "tr_kizilelma"
           },
           {
-            "label": "6. 주요기종 · ANKA-III →",
+            "label": "주요기종 · ANKA-III →",
             "tab": "platforms",
             "sub": "tr_anka3"
           }
@@ -8157,7 +8555,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           "#302"
         ],
         "photo": {
-          "url": "https://www.airforce-technology.com/wp-content/uploads/sites/6/2024/03/Image-2-Bayraktar-Kizilelma-.jpg",
+          "url": "./assets/media/tr_kizilelma.webp",
           "fallback": "https://www.twz.com/wp-content/uploads/2023/12/28/ANKA3-first-flight-drone.jpg?quality=85&w=768",
           "alt": "튀르키예 Bayraktar Kızılelma",
           "cap": "작전운용 선언된 튀르키예 Bayraktar Kızılelma 무인전투기 (#166)"
@@ -8179,17 +8577,17 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         "links": [
           {
-            "label": "2. K-MUM-T · 해군 로드맵 →",
+            "label": "K-MUM-T · 해군 로드맵 →",
             "tab": "domains",
             "sub": "navy"
           },
           {
-            "label": "4. 정책·안보 · 거버넌스 →",
+            "label": "정책·안보 · 거버넌스 →",
             "tab": "policy",
             "sub": "gov"
           },
           {
-            "label": "6. 주요기종 · 마라도함 →",
+            "label": "주요기종 · 마라도함 →",
             "tab": "platforms",
             "sub": "kr_marado"
           }
@@ -8198,7 +8596,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           "#234"
         ],
         "photo": {
-          "url": "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
+          "url": "./assets/media/kr_marado_drone.webp",
           "fallback": "https://i.ytimg.com/vi/xjbrEI7jEAM/hqdefault.jpg",
           "alt": "마라도함 해군 드론 전투실험",
           "cap": "대한민국 정책주간지 K-공감 보도 — 마라도함 해군 드론 전투실험 및 대드론 재정비 (#234)"
@@ -8246,17 +8644,17 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "5. Global Trends · Türkiye →",
+              "label": "Global Trends · Türkiye →",
               "tab": "global",
               "sub": "tr"
             },
             {
-              "label": "6. Main models · Kzul Elma →",
+              "label": "Main models · Kzul Elma →",
               "tab": "platforms",
               "sub": "tr_kizilelma"
             },
             {
-              "label": "6. Main models · ANKA-III →",
+              "label": "Main models · ANKA-III →",
               "tab": "platforms",
               "sub": "tr_anka3"
             }
@@ -8266,7 +8664,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             "#302"
           ],
           "photo": {
-            "url": "https://www.airforce-technology.com/wp-content/uploads/sites/6/2024/03/Image-2-Bayraktar-Kizilelma-.jpg",
+            "url": "./assets/media/tr_kizilelma.webp",
             "fallback": "https://www.twz.com/wp-content/uploads/2023/12/28/ANKA3-first-flight-drone.jpg?quality=85&w=768",
             "alt": "Turkiye Bayraktar Kızılelma",
             "cap": "TURKIYE Bayraktar Kızılelma Uncrewed Combat Aerial Vehicle (UCAV) (#166) declared operational"
@@ -8288,17 +8686,17 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           "links": [
             {
-              "label": "2. K-MUM-T · Navy Roadmap →",
+              "label": "K-MUM-T · Navy Roadmap →",
               "tab": "domains",
               "sub": "navy"
             },
             {
-              "label": "4. Policy, security, governance →",
+              "label": "Policy, security, governance →",
               "tab": "policy",
               "sub": "gov"
             },
             {
-              "label": "6. Main types: Marado ship →",
+              "label": "Main types: Marado ship →",
               "tab": "platforms",
               "sub": "kr_marado"
             }
@@ -8307,7 +8705,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             "#234"
           ],
           "photo": {
-            "url": "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
+            "url": "./assets/media/kr_marado_drone.webp",
             "fallback": "https://i.ytimg.com/vi/xjbrEI7jEAM/hqdefault.jpg",
             "alt": "Maradona ROKN drone combat experiment",
             "cap": "Report from K-Gympathy, a Korean policy weekly magazine — Marado ROKN drone combat experiment and Counter-UAS reorganization (#234)"
@@ -8771,13 +9169,22 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       ? `<a class="ext-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>`
       : `<span class="ext-link" style="color:var(--mute);">${escapeHtml(item.verified)}</span>`;
 
-    const tagsHtml = (item.tags || []).map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("");
+    const isStrategic = !!item.strategic_ref;
+    const tagsHtml = (item.tags || []).map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("")
+      + ((item.source_tags || []).map(t => `<span class="mini-tag" style="background:#eef3fb; color:#0b3d91; border-color:#c7d9f7;">${escapeHtml(t)}</span>`).join(""));
+    const crossHtml = isStrategic && item.cross_link
+      ? `<div class="ref-card-crosslink">${escapeHtml(item.source_category ? `[${item.source_category}] ` : "")}${escapeHtml(item.cross_link)}</div>`
+      : "";
+    const pdfHtml = item.pdf_url && item.pdf_url.startsWith("http")
+      ? `<a class="ext-link" href="${escapeHtml(item.pdf_url)}" target="_blank" rel="noopener noreferrer" style="margin-right:8px;">PDF ↗</a>`
+      : "";
 
     return `
-      <article class="ref-card${isWeeklyNew ? " is-weekly-new" : ""}" tabindex="0">
+      <article class="ref-card${isWeeklyNew ? " is-weekly-new" : ""}" data-card-id="${escapeHtml(item.id)}" tabindex="0">
         <div class="ref-meta">
           <div class="ref-meta-left">
             <span class="cat-badge ${catBadgeClass(item.category)}">${escapeHtml(item.category)}</span>
+            ${isStrategic ? `<span class="strategic-ref-badge">전략제언 참조</span>` : ""}
             ${isWeeklyNew ? `<span class="weekly-new-badge">WEEKLY NEW</span>` : (isNew ? `<span class="new-badge">NEW ${escapeHtml(item.added_month)}</span>` : "")}
             <span style="color:var(--mute);">${escapeHtml(item.date)}</span>
           </div>
@@ -8797,11 +9204,11 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </div>
           </div>
         `}
+        ${crossHtml}
         <div class="ref-foot">
           <div class="tag-row">${compact ? "" : tagsHtml}</div>
           <div class="card-actions">
-            
-            ${urlHtml}
+            ${pdfHtml}${urlHtml}
           </div>
         </div>
       </article>
@@ -8844,15 +9251,21 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       el.textContent = String(total);
     });
     const navTab = document.getElementById("navArchiveTab");
-    if (navTab) navTab.textContent = `7. 아카이브 (${total})`;
+    if (navTab) navTab.textContent = `아카이브 (${total})`;
     const archH = document.getElementById("archiveHeading");
-    if (archH) archH.textContent = `7. 통합 검증 아카이브 (${total}건)`;
+    if (archH) archH.textContent = `통합 검증 아카이브 (${total}건)`;
     const archDb = document.getElementById("archTabDb");
     if (archDb) archDb.textContent = `📚 전체 검증 DB (${total}건)`;
     const ontoDocs = document.getElementById("ontoKpiDocs");
     if (ontoDocs) ontoDocs.textContent = `${total}건`;
-    const reopen = document.getElementById("drawerReopenTab");
-    if (reopen) reopen.textContent = `◂ 아카이브 (${total}건)`;
+    const stratCnt = (state.archive || []).filter(x => x.strategic_ref).length;
+    const stratBtn = document.getElementById("btnStrategicRef");
+    if (stratBtn) {
+      stratBtn.textContent = `전략제언 참조 (${stratCnt})`;
+      stratBtn.classList.toggle("active", !!state.onlyStrategic);
+    }
+    const insAllBtn = document.getElementById("btnInsightArchiveAll");
+    if (insAllBtn) insAllBtn.textContent = `전략제언 참조 ${stratCnt}건 아카이브 →`;
     const qStat = document.getElementById("homeQArchStat");
     if (qStat) qStat.textContent = `${total}건 검증`;
     const teleArc = document.getElementById("teleArchiveCount");
@@ -9014,8 +9427,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     drawer.classList.add("open");
     const bd = document.getElementById("drawerBackdrop");
     if (bd) bd.classList.add("visible");
-    const rt = document.getElementById("drawerReopenTab");
-    if (rt) rt.classList.add("hidden-while-open");
+
   }
 
   function getFilteredArchive() {
@@ -9031,10 +9443,15 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       if (state.tag && !(x.tags || []).includes(state.tag)) return false;
       if (state.onlyWeekly && !getWeeklyArchiveMeta().idSet.has(x.id)) return false;
       if (state.onlyBackfill && !getWeeklyArchiveMeta().backfillIdSet.has(x.id)) return false;
+      if (state.onlyStrategic && !x.strategic_ref) return false;
       if (state.onlyNewMonth && x.added_month !== latestMonth) return false;
       if (q) {
-        const hay = `${x.id} ${x.title} ${x.org} ${x.summary} ${x.summary_easy} ${(x.tags || []).join(" ")}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        if (/^#\d+$/.test(q)) {
+          if (String(x.id).toLowerCase() !== q) return false;
+        } else {
+          const hay = `${x.id} ${x.title} ${x.org} ${x.summary} ${x.summary_easy} ${(x.tags || []).join(" ")} ${x.strategic_ref ? "전략제언 참조" : ""} ${x.source_category || ""} ${(x.source_tags || []).join(" ")} ${x.cross_link || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
       }
       return true;
     });
@@ -9391,31 +9808,31 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
   }
 
   const HOME_PREVIEWS = {
-    "concept:c1": { badge: "1. MUM-T 개념", title: "MUM-T 정의·원리 & 7대 개념 모듈", desc: "유인 통제기와 다수 무인체계가 하나의 팀으로 임무를 분담·협업하는 작동 원리와 6노드 전술 네트워크를 탐색합니다.", bullets: ["1-1 정의·원리 & 1-2 NATO LOI 1~5 자율등급", "1-3 인간통제모델(HITL/HOTL/HOOTL) & OODA 루프", "1-4 모자익 킬웹 시뮬레이터 & 1-7 용어사전 24종"], tags: ["LOI 1~5", "HITL", "모자익전"] },
-    "concept:c2": { badge: "1-2 자율등급(LOI)", title: "NATO STANAG 4586 상호운용성 1~5단계", desc: "단순 영상 수신(LOI 1~2)부터 페이로드 제어(3), 비행경로 지휘(4), 이착륙 포함 완전자율(5)까지 자율차 비교와 함께 살펴봅니다.", bullets: ["LOI 1~5 인터랙티브 단계 선택기", "일반인: 자율주행차 Lv.1~5 직관 비교", "전문가: NATO STANAG 4586/4677/4817 표준"], tags: ["LOI 1~5", "STANAG 4586"] },
-    "concept:c4": { badge: "1-4 현대전장 패러다임", title: "선형 킬체인 → 모자익 킬웹 시뮬레이터", desc: "재밍·타격 발생 시 우회 재결합하는 모자익 킬웹 시뮬레이터와 KIDA 병역자원 절벽·비용 비대칭(190:1) 차트를 확인합니다.", bullets: ["노드 피격·재밍 시 킬웹 우회 재구성 시뮬레이션", "2020~2045 병역자원 감소 & 2040 상비 27만 차트", "DARPA ACK 교차영역 킬웹 & 비용비대칭 분석"], tags: ["모자익전", "병역절벽", "190:1 비용비대칭"] },
-    "concept:c7": { badge: "1-7 용어 사전", title: "K-MUM-T 핵심 용어 24선 (검색·카드 인라인)", desc: "MUM-T, LOI, HITL, LOWUS, CCA, K-JADC2 등 24개 핵심 용어를 실시간 검색하고 클릭 아래 즉시 해설을 펼칩니다.", bullets: ["4대 분야 필터 & 실시간 키워드 검색", "[일반인 | 전문가] 맞춤 용어 해설 전환", "연관 #NNN 아카이브 드로어 즉시 호출"], tags: ["24개 용어", "실시간 검색"] },
-    "domains:air": { badge: "2. K-MUM-T · 공군", title: "공군·공중 MUM-T 20년 로드맵 & KF-21/LOWUS/AAP", desc: "2016년 선행연구부터 2025~26년 LOWUS·FA-50 편대실증, 2027년 Block-II Ku링크, 2036년 Block-III 1:N 편대까지 추적합니다.", bullets: ["2016~2026 [사실] 6단계 + 2027~2036 [계획] 6단계", "마우스 휠 가로 스크롤 & 2026 현재 기준선", "KF-21 · LOWUS · AAP 해외 유사기종 바로 비교"], tags: ["KF-21", "LOWUS", "AAP-150"] },
-    "domains:army": { badge: "2. K-MUM-T · 육군", title: "육군·지상/회전익 20년 로드맵 & 아미타이거+", desc: "KR1 EOD 로봇 배치, 아리온스멧 군 최초 양산, LAH 미르온, 2029 K9/천무 무인화 및 2040 아미타이거+ 전환 계획을 확인합니다.", bullets: ["아리온스멧(2026.9 양산) · HR-셰르파 · KR1", "2027(2부대) → 2030(9부대) → 2040 아미타이거+", "2029년 K9 자주포·천무 무인포탑 기술 확보"], tags: ["아리온스멧", "아미타이거+", "KR1"] },
-    "domains:navy": { badge: "2. K-MUM-T · 해군", title: "해군·해양 20년 로드맵 & Navy Sea GHOST", desc: "옹진함 AI 기뢰전, 마라도함 함상 드론·천광 레이저·10척 군집 USV 실증에서 2030년대 무인전력지휘통제함까지 연결됩니다.", bullets: ["해검-X 전투용 USV · 옹진함 AI 소나 기뢰전", "마라도함 천광(국산화 90%, 1~2초 요격) 실증", "2030년대 무인전력지휘통제함 전력화 목표"], tags: ["Sea GHOST", "해검-X", "마라도함"] },
-    "domains:joint": { badge: "2. K-MUM-T · 합동", title: "합동·다영역 통합 (국방드론본부·초소형위성·K-JADC2)", desc: "국방AI센터(2024)와 국방드론본부(2026.11), 425사업·초소형 정찰위성 50~60기(2030) 및 K-JADC2 3단계 전략을 봅니다.", bullets: ["2026.11 국방부 직할 국방드론본부 출범", "2030년 초소형 정찰위성 50~60기(30분 재방문)", "K-JADC2 · KCCS 육·해·공·우주 실시간 지휘"], tags: ["국방드론본부", "K-JADC2", "초소형위성"] },
-    "platforms:": { badge: "6. MUM-T 주요기종", title: "국내외 40종 주요기종 통합 카탈로그 & 비교실", desc: "한국 13종·미국 9종·호주/유럽 4종·튀르키예/우크라/중/러 4종 기종의 실물 사진과 제원을 6대 임무 인덱스로 탐색·비교합니다.", bullets: ["영역·국가·개발단계·6대 임무 다중 필터 & 정렬", "최대 4종 비교함 & 상세 내 유사기종 1:1 즉시 비교", "100% 검증된 실물 사진 + #NNN 아카이브 연동"], tags: ["28종 기종", "6대 임무 정렬", "4종 비교"] },
-    "platforms:kr_lowus": { badge: "6. 주요기종 · 공중", title: "LOWUS 저피탐 무인편대기 상세 바로보기", desc: "대한항공-ADD가 공동 개발해 2025년 시제 1호기를 출고한 전장 10m급 한국형 스텔스 무인편대기 상세 화면으로 이동합니다.", bullets: ["KF-21 유인 통제기 연동 호위·선행 정찰/타격", "2027년 KF-21 복합비행 실증 추진", "미국 YFQ-44A · 호주 MQ-28A와 즉시 비교 가능"], tags: ["LOWUS", "스텔스", "#237"] },
-    "platforms:kr_arion": { badge: "6. 주요기종 · 지상", title: "아리온스멧 (Arion-SMET) 상세 바로보기", desc: "미 국방부 FCT 시험 통과 후 2026년 9월 한국군 최초로 양산 계약을 체결한 6륜 다목적무인차량 상세 화면입니다.", bullets: ["국산화 98%+ · 적재 450kg · AI RCWS 탑재", "2027년 육군·해병대 납품 개시", "야지 자율주행 및 병사 추종주행 지원"], tags: ["아리온스멧", "최초 양산", "#270"] },
-    "platforms:us_yfq44": { badge: "6. 주요기종 · 미국", title: "YFQ-44A Fury (Anduril) 미 공군 CCA", desc: "2026년 7월 미 에글린 공군기지 실비행이 공개된 안두릴의 개방형 Lattice AI 탑재 협업전투기 상세 화면입니다.", bullets: ["소프트웨어 중심 설계로 단기간 실비행 진입", "F-35A · F-22 · NGAD 연동 양산 경쟁", "국내 LOWUS·AAP와 나란히 1:1 비교 지원"], tags: ["YFQ-44A", "Lattice AI", "#261"] },
-    "tech:ai": { badge: "3. 핵심 기술", title: "5대 핵심 기술 융합 아키텍처 & 피지컬 AI", desc: "AI 자율·HMI·데이터링크·항재밍·감항인증 5대 기술이 육·해·공·합동 전력으로 융합되는 SVG 연결망과 로드맵을 확인합니다.", bullets: ["TECH 01~05 융합 연결망 SVG 인터랙티브 탐색", "기술별 좌우 스크롤 로드맵 & 해외·기종 연동", "K-AILOT · 자연어 이종로봇 관제(#292) 수록"], tags: ["피지컬 AI", "국방AI센터", "#292"] },
-    "tech:link": { badge: "3. 핵심 기술 · 통신", title: "전술 데이터링크(Link-K·Ku) & 저궤도 위성(LEO)", desc: "2027년 KF-21 Block-II Ku 대역 지향성 링크 통합과 2030년 초소형 정찰위성 50~60기(30분 주기) 연결 구조를 살펴봅니다.", bullets: ["AFRL GatewayONE 이기종 링크 변환 사례", "초소형 정찰위성 50~60기 × K-JADC2 연동", "가시선/초수평선 다중 경로 통신 아키텍처"], tags: ["Ku 지향성", "LEO 위성", "#283"] },
-    "tech:sec": { badge: "3. 핵심 기술 · 항재밍", title: "전장 통신 재밍 · 다중링크 페일오버 시뮬레이터", desc: "정상 작전 → 적 EW 재밍 발생 → 위성·가시선 완전 단절 3단계 시나리오별 링크 생존율(92%+)과 AI 자율 전환을 체험합니다.", bullets: ["FHSS + HAPS/LEO 자동 페일오버 경로 시각화", "통신 지연(ms)·링크 생존율·조종사 부하 실시간 변화", "천광 레이저·안티탬퍼링·자율복귀(Fail-safe)"], tags: ["항재밍 시뮬레이터", "LRR 92%+", "안티탬퍼"] },
-    "policy:gov": { badge: "4. 정책·안보", title: "국방드론본부(2026.11) & 전군 AI 거버넌스", desc: "드론작전사 이관 및 국방부 직할 국방드론본부·총리실 전략추진단 출범과 한반도 다층 대드론(C-UAS) 방호 체계를 봅니다.", bullets: ["POLICY 01~04별 전용 좌우 스크롤 로드맵", "한반도 소형 군집·샛별형·해상 USV vs 천광 대응", "2030년 소모성 드론 2만 대·K-루카스 전력화"], tags: ["국방드론본부", "천광", "#295"] },
-    "policy:budget": { badge: "4. 정책·안보 · 예산", title: "2027 국방예산 7,727억(+55.5%) & 신속획득·감항특례", desc: "역대 최대 73.3조 국방예산 중 AI·유무인복합 7,727억과 드론·대드론 8,061억 증액 내역 및 감항법제 개선을 확인합니다.", bullets: ["AI·유무인 55.5% 증액 & 드론·대드론 8,061억", "K-Blue UAS 공급망 · 자폭기 감항제외 추진", "EASA 범주화 & PILS 군집 사전검증(#297)"], tags: ["7,727억", "K-Blue UAS", "#294"] },
-    "policy:manpower": { badge: "4. 정책·안보 · 인구", title: "병역절벽(33.4만→12.7만) & 2040 상비 27만 전망", desc: "KIDA 병역자원 감소 추이 차트와 육군 아미타이거+ 전환, 상비예비군 7,000명 확대 정책을 상세히 탐색합니다.", bullets: ["2020년 33.4만 → 2045년 12.7만(-62%) 차트", "2040년 상비병력 27만 명 전망 대비 유무인 전환", "상비예비군 3,700→7,000명 & 민간인력 시범(#294)"], tags: ["병역절벽", "아미타이거+", "#256"] },
-    "global:us": { badge: "5. 해외 동향 · 13개국", title: "글로벌 13개국 세계지도 & 국가별 심층 분석", desc: "생성된 세계지도 위 13개국 국기 핀을 클릭해 미국 CCA, 호주 MQ-28A, 영국 StormShroud, 프랑스·독일·일본·인도·이스라엘 등을 비교합니다.", bullets: ["13개국 인터랙티브 세계지도 + 팝업 카드", "13개국 개별 국기 카드 & 국가별 전용 로드맵", "13개국 전략 vs 한국 K-MUM-T 시사점 비교표"], tags: ["13개국", "세계지도", "국가별 로드맵"] },
-    "global:ua": { badge: "5. 해외 동향 · 러우전", title: "러·우 전쟁 우크라이나 전구 지도 & 실전 MUM-T 분석", desc: "우크라이나·흑해 지도 위 5대 실제 작전 전선(흑해·포크로우스크·하르키우·자포리자·콘스탄티노프카)을 클릭해 전황 변화를 봅니다.", bullets: ["우크라 USF·모함-FPV·UGV 6.6만회·Magura USV", "러시아 ZALA-란셋·루비콘·광섬유 FPV·S-70 피격", "전선별 전황 변화 & 연관 아카이브(#303, #304)"], tags: ["우크라 전구지도", "러우전", "#303", "#304"] },
-    "global:au": { badge: "5. 해외 동향 · 호주", title: "호주 MQ-28A 고스트 배트 & Ghost Shark XL-AUV", desc: "조기경보기 E-7A 통제 하 실사격을 입증한 MQ-28A와 3년 만에 해군에 인도된 심해 무인잠수정 Ghost Shark를 살펴봅니다.", bullets: ["E-7A + MQ-28A SDB/AMRAAM 실사격 성공", "안두릴 공동개발 Ghost Shark 3년 내 조기 인도", "AUKUS Pillar II 인태 동맹 상호운용성 로드맵"], tags: ["MQ-28A", "Ghost Shark", "#262"] },
-    "archive:": { badge: "7. 통합 아카이브", title: "통합 검증 아카이브 & 온톨로지 관계망", desc: "1차·2차 검증 사료에서 추출한 22개 엔티티의 동시 언급 지식 그래프와 카드 목록으로 이동합니다.", bullets: ["Force-Directed Canvas 22개 엔티티 관계망", "노드 클릭 시 하단 카드 자동 필터링", "CSV 내보내기로 연구 데이터 즉시 활용"], tags: ["검증 DB", "온톨로지", "CSV"] },
-    "archive:lowus": { badge: "7. 온톨로지 · 기체", title: "온톨로지 'LOWUS 무인편대기' 노드 즉시 탐색", desc: "검증 아카이브 중 LOWUS·저피탐 무인편대기와 연결된 모든 문헌과 동시 언급 기관·기술 관계를 바로 엽니다.", bullets: ["LOWUS 연관 문헌 카드 자동 추출", "ADD · 대한항공 · KF-21 · 감항인증 연결고리 확인", "원문 딥링크 & 요약 해설 제공"], tags: ["LOWUS", "온톨로지 필터"] },
-    "archive:ru_ua": { badge: "7. 온톨로지 · 실전", title: "온톨로지 '러·우 전쟁' 노드 즉시 탐색", desc: "Magura V5/V7, 란셋-ZALA, 광섬유 FPV, S-70 오호트니크, Kropyva 등 러·우전 실전 사료를 한데 모아 봅니다.", bullets: ["CSIS · ISW · RUSI · EPIK 검증 사료 일괄 추출", "비용비대칭 · 항재밍 · UGV 보급혁명 문헌 연결", "관련 기술·기종 노드 간 교차 탐색"], tags: ["러·우 전쟁", "온톨로지 필터"] },
-    "archive:budget_law": { badge: "7. 온톨로지 · 정책", title: "온톨로지 '예산·신속획득·법제' 노드 즉시 탐색", desc: "2027 국방예산 7,727억(+55.5%), 국방인공지능법안, 신속시범획득 관련 공식 1차 문헌을 모아 확인합니다.", bullets: ["국회 예결위·방사청 예산·법안 사료 자동 열거", "검증 아카이브 중 정책·예산 핵심 문헌 집중 분석", "CSV 내보내기로 연구 데이터 즉시 활용"], tags: ["예산·법제", "온톨로지 필터"] }
+    "concept:c1": { badge: "MUM-T 개념", title: "MUM-T 정의·원리 & 7대 개념 모듈", desc: "유인 통제기와 다수 무인체계가 하나의 팀으로 임무를 분담·협업하는 작동 원리와 6노드 전술 네트워크를 탐색합니다.", bullets: ["정의·원리 & NATO LOI 1~5 자율등급", "인간통제모델(HITL/HOTL/HOOTL) & OODA 루프", "모자익 킬웹 시뮬레이터 & 용어사전 24종"], tags: ["LOI 1~5", "HITL", "모자익전"] },
+    "concept:c2": { badge: "자율등급(LOI)", title: "NATO STANAG 4586 상호운용성 1~5단계", desc: "단순 영상 수신(LOI 1~2)부터 페이로드 제어(3), 비행경로 지휘(4), 이착륙 포함 완전자율(5)까지 자율차 비교와 함께 살펴봅니다.", bullets: ["LOI 1~5 인터랙티브 단계 선택기", "일반인: 자율주행차 Lv.1~5 직관 비교", "전문가: NATO STANAG 4586/4677/4817 표준"], tags: ["LOI 1~5", "STANAG 4586"] },
+    "concept:c4": { badge: "현대전장 패러다임", title: "선형 킬체인 → 모자익 킬웹 시뮬레이터", desc: "재밍·타격 발생 시 우회 재결합하는 모자익 킬웹 시뮬레이터와 KIDA 병역자원 절벽·비용 비대칭(190:1) 차트를 확인합니다.", bullets: ["노드 피격·재밍 시 킬웹 우회 재구성 시뮬레이션", "2020~2045 병역자원 감소 & 2040 상비 27만 차트", "DARPA ACK 교차영역 킬웹 & 비용비대칭 분석"], tags: ["모자익전", "병역절벽", "190:1 비용비대칭"] },
+    "concept:c7": { badge: "용어 사전", title: "K-MUM-T 핵심 용어 24선 (검색·카드 인라인)", desc: "MUM-T, LOI, HITL, LOWUS, CCA, K-JADC2 등 24개 핵심 용어를 실시간 검색하고 클릭 아래 즉시 해설을 펼칩니다.", bullets: ["4대 분야 필터 & 실시간 키워드 검색", "[일반인 | 전문가] 맞춤 용어 해설 전환", "연관 #NNN 아카이브 드로어 즉시 호출"], tags: ["24개 용어", "실시간 검색"] },
+    "domains:air": { badge: "K-MUM-T · 공군", title: "공군·공중 MUM-T 20년 로드맵 & KF-21/LOWUS/AAP", desc: "2016년 선행연구부터 2025~26년 LOWUS·FA-50 편대실증, 2027년 Block-II Ku링크, 2036년 Block-III 1:N 편대까지 추적합니다.", bullets: ["2016~2026 [사실] 6단계 + 2027~2036 [계획] 6단계", "마우스 휠 가로 스크롤 & 2026 현재 기준선", "KF-21 · LOWUS · AAP 해외 유사기종 바로 비교"], tags: ["KF-21", "LOWUS", "AAP-150"] },
+    "domains:army": { badge: "K-MUM-T · 육군", title: "육군·지상/회전익 20년 로드맵 & 아미타이거+", desc: "KR1 EOD 로봇 배치, 아리온스멧 군 최초 양산, LAH 미르온, 2029 K9/천무 무인화 및 2040 아미타이거+ 전환 계획을 확인합니다.", bullets: ["아리온스멧(2026.9 양산) · HR-셰르파 · KR1", "2027(2부대) → 2030(9부대) → 2040 아미타이거+", "2029년 K9 자주포·천무 무인포탑 기술 확보"], tags: ["아리온스멧", "아미타이거+", "KR1"] },
+    "domains:navy": { badge: "K-MUM-T · 해군", title: "해군·해양 20년 로드맵 & Navy Sea GHOST", desc: "옹진함 AI 기뢰전, 마라도함 함상 드론·천광 레이저·10척 군집 USV 실증에서 2030년대 무인전력지휘통제함까지 연결됩니다.", bullets: ["해검-X 전투용 USV · 옹진함 AI 소나 기뢰전", "마라도함 천광(국산화 90%, 1~2초 요격) 실증", "2030년대 무인전력지휘통제함 전력화 목표"], tags: ["Sea GHOST", "해검-X", "마라도함"] },
+    "domains:joint": { badge: "K-MUM-T · 합동", title: "합동·다영역 통합 (국방드론본부·초소형위성·K-JADC2)", desc: "국방AI센터(2024)와 국방드론본부(2026.11), 425사업·초소형 정찰위성 50~60기(2030) 및 K-JADC2 3단계 전략을 봅니다.", bullets: ["2026.11 국방부 직할 국방드론본부 출범", "2030년 초소형 정찰위성 50~60기(30분 재방문)", "K-JADC2 · KCCS 육·해·공·우주 실시간 지휘"], tags: ["국방드론본부", "K-JADC2", "초소형위성"] },
+    "platforms:": { badge: "MUM-T 주요기종", title: "국내외 40종 주요기종 통합 카탈로그 & 비교실", desc: "한국 13종·미국 9종·호주/유럽 4종·튀르키예/우크라/중/러 4종 기종의 실물 사진과 제원을 6대 임무 인덱스로 탐색·비교합니다.", bullets: ["영역·국가·개발단계·6대 임무 다중 필터 & 정렬", "최대 4종 비교함 & 상세 내 유사기종 1:1 즉시 비교", "100% 검증된 실물 사진 + #NNN 아카이브 연동"], tags: ["28종 기종", "6대 임무 정렬", "4종 비교"] },
+    "platforms:kr_lowus": { badge: "주요기종 · 공중", title: "LOWUS 저피탐 무인편대기 상세 바로보기", desc: "대한항공-ADD가 공동 개발해 2025년 시제 1호기를 출고한 전장 10m급 한국형 스텔스 무인편대기 상세 화면으로 이동합니다.", bullets: ["KF-21 유인 통제기 연동 호위·선행 정찰/타격", "2027년 KF-21 복합비행 실증 추진", "미국 YFQ-44A · 호주 MQ-28A와 즉시 비교 가능"], tags: ["LOWUS", "스텔스", "#237"] },
+    "platforms:kr_arion": { badge: "주요기종 · 지상", title: "아리온스멧 (Arion-SMET) 상세 바로보기", desc: "미 국방부 FCT 시험 통과 후 2026년 9월 한국군 최초로 양산 계약을 체결한 6륜 다목적무인차량 상세 화면입니다.", bullets: ["국산화 98%+ · 적재 450kg · AI RCWS 탑재", "2027년 육군·해병대 납품 개시", "야지 자율주행 및 병사 추종주행 지원"], tags: ["아리온스멧", "최초 양산", "#270"] },
+    "platforms:us_yfq44": { badge: "주요기종 · 미국", title: "YFQ-44A Fury (Anduril) 미 공군 CCA", desc: "2026년 7월 미 에글린 공군기지 실비행이 공개된 안두릴의 개방형 Lattice AI 탑재 협업전투기 상세 화면입니다.", bullets: ["소프트웨어 중심 설계로 단기간 실비행 진입", "F-35A · F-22 · NGAD 연동 양산 경쟁", "국내 LOWUS·AAP와 나란히 1:1 비교 지원"], tags: ["YFQ-44A", "Lattice AI", "#261"] },
+    "tech:ai": { badge: "핵심 기술", title: "5대 핵심 기술 융합 아키텍처 & 피지컬 AI", desc: "AI 자율·HMI·데이터링크·항재밍·감항인증 5대 기술이 육·해·공·합동 전력으로 융합되는 SVG 연결망과 로드맵을 확인합니다.", bullets: ["TECH 01~05 융합 연결망 SVG 인터랙티브 탐색", "기술별 좌우 스크롤 로드맵 & 해외·기종 연동", "K-AILOT · 자연어 이종로봇 관제(#292) 수록"], tags: ["피지컬 AI", "국방AI센터", "#292"] },
+    "tech:link": { badge: "핵심 기술 · 통신", title: "전술 데이터링크(Link-K·Ku) & 저궤도 위성(LEO)", desc: "2027년 KF-21 Block-II Ku 대역 지향성 링크 통합과 2030년 초소형 정찰위성 50~60기(30분 주기) 연결 구조를 살펴봅니다.", bullets: ["AFRL GatewayONE 이기종 링크 변환 사례", "초소형 정찰위성 50~60기 × K-JADC2 연동", "가시선/초수평선 다중 경로 통신 아키텍처"], tags: ["Ku 지향성", "LEO 위성", "#283"] },
+    "tech:sec": { badge: "핵심 기술 · 항재밍", title: "전장 통신 재밍 · 다중링크 페일오버 시뮬레이터", desc: "정상 작전 → 적 EW 재밍 발생 → 위성·가시선 완전 단절 3단계 시나리오별 링크 생존율(92%+)과 AI 자율 전환을 체험합니다.", bullets: ["FHSS + HAPS/LEO 자동 페일오버 경로 시각화", "통신 지연(ms)·링크 생존율·조종사 부하 실시간 변화", "천광 레이저·안티탬퍼링·자율복귀(Fail-safe)"], tags: ["항재밍 시뮬레이터", "LRR 92%+", "안티탬퍼"] },
+    "policy:gov": { badge: "정책·안보", title: "국방드론본부(2026.11) & 전군 AI 거버넌스", desc: "드론작전사 이관 및 국방부 직할 국방드론본부·총리실 전략추진단 출범과 한반도 다층 대드론(C-UAS) 방호 체계를 봅니다.", bullets: ["POLICY 01~04별 전용 좌우 스크롤 로드맵", "한반도 소형 군집·샛별형·해상 USV vs 천광 대응", "2030년 소모성 드론 2만 대·K-루카스 전력화"], tags: ["국방드론본부", "천광", "#295"] },
+    "policy:budget": { badge: "정책·안보 · 예산", title: "2027 국방예산 7,727억(+55.5%) & 신속획득·감항특례", desc: "역대 최대 73.3조 국방예산 중 AI·유무인복합 7,727억과 드론·대드론 8,061억 증액 내역 및 감항법제 개선을 확인합니다.", bullets: ["AI·유무인 55.5% 증액 & 드론·대드론 8,061억", "K-Blue UAS 공급망 · 자폭기 감항제외 추진", "EASA 범주화 & PILS 군집 사전검증(#297)"], tags: ["7,727억", "K-Blue UAS", "#294"] },
+    "policy:manpower": { badge: "정책·안보 · 인구", title: "병역절벽(33.4만→12.7만) & 2040 상비 27만 전망", desc: "KIDA 병역자원 감소 추이 차트와 육군 아미타이거+ 전환, 상비예비군 7,000명 확대 정책을 상세히 탐색합니다.", bullets: ["2020년 33.4만 → 2045년 12.7만(-62%) 차트", "2040년 상비병력 27만 명 전망 대비 유무인 전환", "상비예비군 3,700→7,000명 & 민간인력 시범(#294)"], tags: ["병역절벽", "아미타이거+", "#256"] },
+    "global:us": { badge: "해외 동향 · 13개국", title: "글로벌 13개국 세계지도 & 국가별 심층 분석", desc: "생성된 세계지도 위 13개국 국기 핀을 클릭해 미국 CCA, 호주 MQ-28A, 영국 StormShroud, 프랑스·독일·일본·인도·이스라엘 등을 비교합니다.", bullets: ["13개국 인터랙티브 세계지도 + 팝업 카드", "13개국 개별 국기 카드 & 국가별 전용 로드맵", "13개국 전략 vs 한국 K-MUM-T 시사점 비교표"], tags: ["13개국", "세계지도", "국가별 로드맵"] },
+    "global:ua": { badge: "해외 동향 · 러우전", title: "러·우 전쟁 우크라이나 전구 지도 & 실전 MUM-T 분석", desc: "우크라이나·흑해 지도 위 5대 실제 작전 전선(흑해·포크로우스크·하르키우·자포리자·콘스탄티노프카)을 클릭해 전황 변화를 봅니다.", bullets: ["우크라 USF·모함-FPV·UGV 6.6만회·Magura USV", "러시아 ZALA-란셋·루비콘·광섬유 FPV·S-70 피격", "전선별 전황 변화 & 연관 아카이브(#303, #304)"], tags: ["우크라 전구지도", "러우전", "#303", "#304"] },
+    "global:au": { badge: "해외 동향 · 호주", title: "호주 MQ-28A 고스트 배트 & Ghost Shark XL-AUV", desc: "조기경보기 E-7A 통제 하 실사격을 입증한 MQ-28A와 3년 만에 해군에 인도된 심해 무인잠수정 Ghost Shark를 살펴봅니다.", bullets: ["E-7A + MQ-28A SDB/AMRAAM 실사격 성공", "안두릴 공동개발 Ghost Shark 3년 내 조기 인도", "AUKUS Pillar II 인태 동맹 상호운용성 로드맵"], tags: ["MQ-28A", "Ghost Shark", "#262"] },
+    "archive:": { badge: "통합 아카이브", title: "통합 검증 아카이브 & 온톨로지 관계망", desc: "1차·2차 검증 사료에서 추출한 22개 엔티티의 동시 언급 지식 그래프와 카드 목록으로 이동합니다.", bullets: ["Force-Directed Canvas 22개 엔티티 관계망", "노드 클릭 시 하단 카드 자동 필터링", "CSV 내보내기로 연구 데이터 즉시 활용"], tags: ["검증 DB", "온톨로지", "CSV"] },
+    "archive:lowus": { badge: "온톨로지 · 기체", title: "온톨로지 'LOWUS 무인편대기' 노드 즉시 탐색", desc: "검증 아카이브 중 LOWUS·저피탐 무인편대기와 연결된 모든 문헌과 동시 언급 기관·기술 관계를 바로 엽니다.", bullets: ["LOWUS 연관 문헌 카드 자동 추출", "ADD · 대한항공 · KF-21 · 감항인증 연결고리 확인", "원문 딥링크 & 요약 해설 제공"], tags: ["LOWUS", "온톨로지 필터"] },
+    "archive:ru_ua": { badge: "온톨로지 · 실전", title: "온톨로지 '러·우 전쟁' 노드 즉시 탐색", desc: "Magura V5/V7, 란셋-ZALA, 광섬유 FPV, S-70 오호트니크, Kropyva 등 러·우전 실전 사료를 한데 모아 봅니다.", bullets: ["CSIS · ISW · RUSI · EPIK 검증 사료 일괄 추출", "비용비대칭 · 항재밍 · UGV 보급혁명 문헌 연결", "관련 기술·기종 노드 간 교차 탐색"], tags: ["러·우 전쟁", "온톨로지 필터"] },
+    "archive:budget_law": { badge: "온톨로지 · 정책", title: "온톨로지 '예산·신속획득·법제' 노드 즉시 탐색", desc: "2027 국방예산 7,727억(+55.5%), 국방인공지능법안, 신속시범획득 관련 공식 1차 문헌을 모아 확인합니다.", bullets: ["국회 예결위·방사청 예산·법안 사료 자동 열거", "검증 아카이브 중 정책·예산 핵심 문헌 집중 분석", "CSV 내보내기로 연구 데이터 즉시 활용"], tags: ["예산·법제", "온톨로지 필터"] }
   };
 
   function openHomePreview(tab, sub = "") {
@@ -9533,6 +9950,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       state.tag = "";
       state.onlyWeekly = false;
       state.onlyBackfill = false;
+      state.onlyStrategic = false;
       state.onlyNewMonth = false;
       const arcSearch = document.getElementById("archiveSearch");
       if (arcSearch) arcSearch.value = q;
@@ -9554,13 +9972,90 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         navigateTo(t, s || "");
       });
     });
+    document.getElementById("navInsightTab")?.addEventListener("click", () => {
+      navigateTo("home", "insight");
+    });
+    document.getElementById("btnInsightArchiveAll")?.addEventListener("click", () => {
+      openStrategicArchiveView();
+    });
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".insight-cite-btn[data-archive-jump]");
+      if (!btn) return;
+      jumpToArchiveItem(btn.dataset.archiveJump);
+    });
     document.getElementById("footerBackToTop")?.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
+  function clearArchiveSubFilters() {
+    state.domain = "전체";
+    state.category = "전체";
+    state.pillar = "전체";
+    state.tag = "";
+    state.onlyWeekly = false;
+    state.onlyBackfill = false;
+    state.onlyStrategic = false;
+    state.onlyNewMonth = false;
+    ontoSelectedId = null;
+    document.getElementById("btnNewWeekly")?.classList.remove("active");
+    document.getElementById("btnWeeklyBackfill")?.classList.remove("active");
+    document.getElementById("btnNewMonth")?.classList.remove("active");
+    document.getElementById("btnStrategicRef")?.classList.remove("active");
+    document.querySelectorAll("#catFilterRow .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "전체"));
+    document.querySelectorAll("#pillarFilterRow .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.pillar === "전체"));
+  }
+
+  function jumpToArchiveItem(cid) {
+    if (!cid) return;
+    clearArchiveSubFilters();
+    state.search = cid;
+    const sIn = document.getElementById("archiveSearch");
+    if (sIn) sIn.value = cid;
+    switchTab("archive");
+    switchArchiveSubTab("db");
+    setTimeout(() => {
+      const card = document.querySelector(`.ref-card[data-card-id="${cid}"]`) || document.querySelector("#archiveGrid .ref-card");
+      if (card) {
+        card.classList.add("is-jump-highlight");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => card.classList.remove("is-jump-highlight"), 2800);
+      }
+    }, 100);
+  }
+  window.jumpToArchiveItem = jumpToArchiveItem;
+
+  function openStrategicArchiveView() {
+    clearArchiveSubFilters();
+    state.onlyStrategic = true;
+    state.search = "";
+    const sIn = document.getElementById("archiveSearch");
+    if (sIn) sIn.value = "";
+    document.getElementById("btnStrategicRef")?.classList.add("active");
+    switchTab("archive");
+    switchArchiveSubTab("db");
+    setTimeout(() => {
+      document.getElementById("tagFilterRow")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 120);
+  }
+  window.openStrategicArchiveView = openStrategicArchiveView;
+
   function navigateTo(tab, sub = "") {
     if (!tab) return;
+    if (tab === "home" && sub && sub.startsWith("insight")) {
+      switchTab("home", true);
+      const map = {
+        "insight": "homeStrategicInsight",
+        "insight-1": "insightBand1",
+        "insight-2": "insightBand2",
+        "insight-3": "insightBand3",
+      };
+      const targetId = map[sub] || "homeStrategicInsight";
+      setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      return;
+    }
     switchTab(tab);
     if (!sub) return;
     setTimeout(() => {
@@ -9601,7 +10096,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
   }
   window.navigateTo = navigateTo;
 
-  function switchTab(tabName) {
+  function switchTab(tabName, skipScroll) {
     state.tab = tabName;
     document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
     const target = document.getElementById(`panel-${tabName}`);
@@ -9616,7 +10111,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     if (mt) mt.setAttribute("aria-expanded", "false");
 
     if (tabName === "archive") switchArchiveSubTab(state.archiveSubTab || "weekly");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function exportCsv() {
@@ -9713,33 +10208,18 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     });
 
     const drawerEl = document.getElementById("evidenceDrawer");
-    const reopenTab = document.getElementById("drawerReopenTab");
     const backdropEl = document.getElementById("drawerBackdrop");
 
-    function slideDrawerOut(keepTab) {
+    function slideDrawerOut() {
       drawerEl.classList.remove("open");
       drawerEl.classList.add("collapsed");
       if (backdropEl) backdropEl.classList.remove("visible");
-      const cnt = (state.drawerItems && state.drawerItems.length) ? state.drawerItems.length : state.archive.length;
-      reopenTab.textContent = `◂ 아카이브 (${cnt}건)`;
-      reopenTab.classList.remove("hidden-while-open");
     }
 
-    document.getElementById("drawerCollapse").addEventListener("click", () => slideDrawerOut(true));
-    if (backdropEl) backdropEl.addEventListener("click", () => slideDrawerOut(true));
+    document.getElementById("drawerCollapse").addEventListener("click", () => slideDrawerOut());
+    if (backdropEl) backdropEl.addEventListener("click", () => slideDrawerOut());
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawerEl.classList.contains("open")) slideDrawerOut(true);
-    });
-
-    reopenTab.addEventListener("click", () => {
-      if (!state.drawerItems || state.drawerItems.length === 0) {
-        renderDrawer("최신 검증 아카이브 (전체)", state.archive.slice().reverse());
-      } else {
-        drawerEl.classList.remove("collapsed");
-        drawerEl.classList.add("open");
-        if (backdropEl) backdropEl.classList.add("visible");
-        reopenTab.classList.add("hidden-while-open");
-      }
+      if (e.key === "Escape" && drawerEl.classList.contains("open")) slideDrawerOut();
     });
 
     document.getElementById("drawerClose").addEventListener("click", () => slideDrawerOut(false));
@@ -9779,8 +10259,10 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       if (state.onlyWeekly) {
         state.onlyNewMonth = false;
         state.onlyBackfill = false;
+        state.onlyStrategic = false;
         document.getElementById("btnNewMonth").classList.remove("active");
         document.getElementById("btnWeeklyBackfill")?.classList.remove("active");
+        document.getElementById("btnStrategicRef")?.classList.remove("active");
       }
       e.currentTarget.classList.toggle("active", state.onlyWeekly);
       renderArchive();
@@ -9790,8 +10272,10 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       if (state.onlyBackfill) {
         state.onlyWeekly = false;
         state.onlyNewMonth = false;
+        state.onlyStrategic = false;
         document.getElementById("btnNewWeekly")?.classList.remove("active");
         document.getElementById("btnNewMonth")?.classList.remove("active");
+        document.getElementById("btnStrategicRef")?.classList.remove("active");
       }
       e.currentTarget.classList.toggle("active", state.onlyBackfill);
       renderArchive();
@@ -9802,10 +10286,25 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       if (state.onlyNewMonth) {
         state.onlyWeekly = false;
         state.onlyBackfill = false;
+        state.onlyStrategic = false;
         document.getElementById("btnNewWeekly").classList.remove("active");
         document.getElementById("btnWeeklyBackfill")?.classList.remove("active");
+        document.getElementById("btnStrategicRef")?.classList.remove("active");
       }
       e.currentTarget.classList.toggle("active", state.onlyNewMonth);
+      renderArchive();
+    });
+    document.getElementById("btnStrategicRef")?.addEventListener("click", (e) => {
+      state.onlyStrategic = !state.onlyStrategic;
+      if (state.onlyStrategic) {
+        state.onlyWeekly = false;
+        state.onlyBackfill = false;
+        state.onlyNewMonth = false;
+        document.getElementById("btnNewWeekly")?.classList.remove("active");
+        document.getElementById("btnWeeklyBackfill")?.classList.remove("active");
+        document.getElementById("btnNewMonth")?.classList.remove("active");
+      }
+      e.currentTarget.classList.toggle("active", state.onlyStrategic);
       renderArchive();
     });
 
@@ -9822,11 +10321,13 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       state.tag = "";
       state.onlyWeekly = false;
       state.onlyBackfill = false;
+      state.onlyStrategic = false;
       state.onlyNewMonth = false;
       state.search = "";
       document.getElementById("archiveSearch").value = "";
       document.getElementById("btnNewWeekly").classList.remove("active");
       document.getElementById("btnWeeklyBackfill")?.classList.remove("active");
+      document.getElementById("btnStrategicRef")?.classList.remove("active");
       document.getElementById("btnNewMonth").classList.remove("active");
       document.querySelectorAll("#catFilterRow .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "전체"));
       document.querySelectorAll("#pillarFilterRow .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.pillar === "전체"));
@@ -9941,7 +10442,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       land: {
         title: "유인 지휘차량 · 지상 기동부대 (아미타이거+)",
-        photo: "https://breakingdefense.com/wp-content/uploads/sites/13/2024/10/DSC04595-scaled.jpg",
+        photo: "./assets/media/ugv_smet_infantry.webp",
         caption: "보병 분대와 다목적무인차량(S-MET)이 야지에서 합동 작전을 수행하는 모습 (#225)",
         easy: "보병과 지휘차량이 전방의 위험한 건물·지뢰지대·오염구역에 직접 들어가지 않고, 차륜형 지휘통제체계에서 드론·무인차량·로봇을 먼저 투입해 작전을 지휘합니다.",
         expert: "육군 25사단 아미타이거+ 시범여단(#194·#196)이 K877 차륜형 지휘소와 한미연합 전술망으로 드론·UGV·4족로봇·포병 화력을 통합 지휘하며 2040년 전 육군 전환을 추진합니다.",
@@ -9958,7 +10459,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       ugv: {
         title: "다목적 무인차량 · 군용로봇 (아리온스멧 · EOD)",
-        photo: "https://breakingdefense.com/wp-content/uploads/sites/13/2024/07/rcv-3-scaled-e1721333341906-1024x577.jpg",
+        photo: "./assets/media/ugv_rcv_ground.webp",
         caption: "야지 기동시험 중인 지상 무인전투차량(RCV) 실물 사진 (#224)",
         easy: "병사 대신 무거운 탄약을 싣고 험지를 달리거나(아리온스멧·HR-셰르파), 지뢰와 폭발물을 X선·로봇팔로 안전하게 제거하는 지상 무인 파트너입니다.",
         expert: "2026년 9월 군 최초 양산계약에 돌입한 아리온스멧(국산화율 98%+, #199), 2,700억 원 규모 EOD 로봇(2027 전군 전력화 #200), 대테러 다족보행로봇(#201)이 실전 배치를 앞두고 있습니다.",
@@ -9975,7 +10476,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       sea: {
         title: "유인 함정 · 3만 톤급 유·무인 전력지휘함",
-        photo: "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
+        photo: "./assets/media/kr_marado_drone.webp",
         caption: "부산 남방해역 마라도함 해군 자폭용 드론 해상운용 검증 전투실험 이륙 장면 (사진 공동취재 · K-공감 #234)",
         easy: "구축함과 3만 톤급 유·무인 전력지휘함이 바다 위 이동 기지 역할을 하며 공중 드론, 무인수상정(USV), 무인잠수정(UUV)을 한꺼번에 지휘·중계합니다.",
         expert: "해군은 7조 원대 경항모(CVX) 대신 2030년대 후반 3만 톤급 한국형 유·무인 전력지휘함(MuM-T Carrier, #185)을 확보하고 독도·마라도함과 3개 기동함대 해양 MUM-T 지휘체계를 구축합니다.",
@@ -9992,7 +10493,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       usv: {
         title: "무인수상정 · 무인잠수정 (해검 · MR-X)",
-        photo: "https://breakingdefense.com/wp-content/uploads/sites/13/2025/09/RAN_Ghost_Shark_XL-AUV_20250910ADF8654564_7428-e1757518856388.jpg",
+        photo: "./assets/media/au_ghost_shark_auv.webp",
         caption: "초대형 자율무인잠수정(XL-AUV) 실물 공개 사진 — 한국 ADD MR-X와 동일 체급 (#226)",
         easy: "사람이 타지 않는 고속 무인수상정과 바닷속에서 45일간 작전하는 초대형 무인잠수정이 기뢰를 제거하고 전방 해역을 24시간 감시·방어합니다.",
         expert: "LIG넥스원 정찰 USV(399억 #186)·전투 USV 기본전략(6,094억 #34)·핵심패키지(490억 #188), 한화 30톤 USV·해령 AI 대기뢰전(#190), ADD 50톤급 XLUUV 'MR-X'(#189)가 동시 추진 중입니다.",
@@ -10080,7 +10581,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       "1": {
         human: 90, ai: 10,
         title: "LOI 1 · 간접 수신 (Indirect Receipt)",
-        photo: "https://media.defense.gov/2021/Nov/16/2002893795/1200/1200/0/191217-F-UA265-0125.JPG",
+        photo: "./assets/media/mq9_reaper.webp",
         caption: "지상통제소(GCS)와 위성통신을 경유해 정찰 영상을 전파하는 미 공군 MQ-9 리퍼 원격운용 체계 (#238)",
         latency: "보통 (수 초 지연 허용)",
         controlMode: "지상통제소(GCS) 전담 · HITL",
@@ -10101,7 +10602,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       "2": {
         human: 75, ai: 25,
         title: "LOI 2 · 직접 수신 (Direct Receipt)",
-        photo: "https://api.army.mil/e2/c/images/2018/01/19/504194/original.jpg",
+        photo: "./assets/media/apache_mumt.webp",
         caption: "조종석에서 무인기 실시간 영상을 직접 수신하며 작전하는 미 육군 아파치 공격헬기 MUM-T 초기 실전 (#218)",
         latency: "낮음 (실시간 FMV 영상)",
         controlMode: "조종석 직접 수신 · HITL",
@@ -10143,7 +10644,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       "4": {
         human: 35, ai: 65,
         title: "LOI 4 · 비행체 경로 통제 (이착륙 제외)",
-        photo: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
+        photo: "./assets/media/xq58_formation.webp",
         caption: "미 공군 F-22·F-35A 5세대 유인 전투기와 XQ-58A 발키리 무인편대기의 공중 복합 편대비행 실증 (#235)",
         latency: "극저지연·항재밍 필수",
         controlMode: "경로·전술 지시 · HOTL 전환",
@@ -10164,7 +10665,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       "5": {
         human: 15, ai: 85,
         title: "LOI 5 · 이착륙 포함 전권 자율협업",
-        photo: "https://media.defense.gov/2026/Jul/16/2003961977/1200/1200/0/260626-F-OC707-3003.JPG",
+        photo: "./assets/media/f16_venom_vista.webp",
         caption: "실제 F-16 기체에 AI 자율비행 에이전트를 탑재해 전권 자율기동을 검증하는 미 공군 VENOM 시험기 (#239)",
         latency: "통신 단절 시에도 온보드 자율 복구",
         controlMode: "목표 위임·인간 감독(HOTL) + 교전 최종승인",
@@ -10311,7 +10812,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         gateClass: "ooda-gate-hotl",
         gateTitle: "인간 실시간 감독 · 비상중단",
         gateSub: "AI 자율 실행 중 이상 시 즉시 개입(Abort)",
-        photo: "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
+        photo: "./assets/media/mq28_ghost_bat.webp",
         caption: "호주 공군(RAAF) MQ-28A 고스트 배트 자율협업 전투기 운용 지휘관과 실물 기체 (#240)",
         approver: "사전 위임 + 인간 실시간 거부권(Veto)",
         jamming: "사전 승인된 구역 내 자율 임무 지속·이탈 시 복귀",
@@ -10335,7 +10836,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         gateClass: "ooda-gate-hootl",
         gateTitle: "사전 규칙 자동 실행 (인간 비개입)",
         gateSub: "초단시간 자동 방어 vs 공격 시 엄격 규제",
-        photo: "https://www.armyupress.army.mil/portals/7/military-review/Archives/English/March-2024/Enduring-Threats-and-Enduring-Presence/img1.jpg",
+        photo: "./assets/media/cuas_air_defense.webp",
         caption: "인간 반응속도를 초과하는 미사일·드론 위협에 자동 대응하는 통합 방공·미사일 방어체계 (#246 연계)",
         approver: "교전 순간 인간 비개입 (배치 전 규칙·구역 설정)",
         jamming: "완전 통신 두절(D2E) 시에도 온보드 자율 수행",
@@ -10511,7 +11012,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             ${isHit ? '<text x="520" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#DC2626">✕</text>' : ''}
             <g>
               <rect x="32" y="18" width="196" height="154" rx="11" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
-              <image href="https://media.defense.gov/2021/Nov/16/2002893795/1200/1200/0/191217-F-UA265-0125.JPG" x="38" y="24" width="184" height="86" preserveAspectRatio="xMidYMid slice" clip-path="url(#legC1)"/>
+              <image href="./assets/media/mq9_reaper.webp" x="38" y="24" width="184" height="86" preserveAspectRatio="xMidYMid slice" clip-path="url(#legC1)"/>
               <text x="130" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">고가 유인·단독 정찰기</text>
               <text x="130" y="152" text-anchor="middle" font-size="11" fill="#475569">단독 센서·고위험 공역 진입</text>
             </g>
@@ -10523,7 +11024,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </g>
             <g opacity="${isHit ? '0.45' : '1'}">
               <rect x="552" y="18" width="196" height="154" rx="11" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
-              <image href="https://media.defense.gov/2026/Jul/16/2003961977/1200/1200/0/260626-F-OC707-3003.JPG" x="558" y="24" width="184" height="86" preserveAspectRatio="xMidYMid slice" clip-path="url(#legC3)"/>
+              <image href="./assets/media/f16_venom_vista.webp" x="558" y="24" width="184" height="86" preserveAspectRatio="xMidYMid slice" clip-path="url(#legC3)"/>
               <text x="650" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">고가 유인 타격기</text>
               <text x="650" y="152" text-anchor="middle" font-size="11" fill="#475569">${isHit ? '표적 정보 단절·대기' : '단일 경로 표적 교전'}</text>
             </g>
@@ -10565,19 +11066,19 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </g>
             <g>
               <rect x="20" y="136" width="178" height="104" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
-              <image href="https://breakingdefense.com/wp-content/uploads/sites/13/2025/09/RAN_Ghost_Shark_XL-AUV_20250910ADF8654564_7428-e1757518856388.jpg" x="26" y="142" width="166" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#mosC2)"/>
+              <image href="./assets/media/au_ghost_shark_auv.webp" x="26" y="142" width="166" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#mosC2)"/>
               <text x="109" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">무인수상정·잠수정 #2</text>
               <text x="109" y="231" text-anchor="middle" font-size="10" fill="#475569">${isHit ? '✓ 대체 센서 즉시 승계' : '해상·수중 분산 센서'}</text>
             </g>
             <g>
               <rect x="301" y="16" width="178" height="104" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
-              <image href="https://media.defense.gov/2023/Jan/23/2003148314/1200/1200/0/230123-X-XX999-1001.JPG" x="307" y="22" width="166" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#mosC3)"/>
+              <image href="./assets/media/leo_sat_relay.webp" x="307" y="22" width="166" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#mosC3)"/>
               <text x="390" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3730A3">저궤도 위성(LEO)·HAPS</text>
               <text x="390" y="111" text-anchor="middle" font-size="10" fill="#4338CA">우주·성층권 다중 우회중계</text>
             </g>
             <g>
               <rect x="301" y="136" width="178" height="104" rx="10" fill="#312E81" stroke="#312E81" stroke-width="2"/>
-              <image href="https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG" x="307" y="142" width="166" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#mosC4)"/>
+              <image href="./assets/media/xq58_formation.webp" x="307" y="142" width="166" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#mosC4)"/>
               <text x="390" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">AI 킬웹·유인 통제기</text>
               <text x="390" y="231" text-anchor="middle" font-size="10" fill="#C7D2FE">실시간 최적 자산 재조합</text>
             </g>
@@ -10589,7 +11090,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             </g>
             <g>
               <rect x="582" y="136" width="178" height="104" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
-              <image href="https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main" x="588" y="142" width="166" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#mosC6)"/>
+              <image href="./assets/media/kr_marado_drone.webp" x="588" y="142" width="166" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#mosC6)"/>
               <text x="671" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">함정·유인 화력 자산</text>
               <text x="671" y="231" text-anchor="middle" font-size="10" fill="#475569">다영역 교차 타격 수행</text>
             </g>
@@ -10939,9 +11440,9 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             { flag: "🇰🇷", country: "대한민국 · KAI", name: "LAH + 공중발사무인기(ALE·NI-100VT)", status: "개발 중", year: "2026 시연 · 2030 실전 전력화 목표", photo: "https://upload.wikimedia.org/wikipedia/commons/a/a3/KAI_LAH-1_Miron_Armed_Helicopter_-_1.jpg", specs: "헬기 사출형 15kg ALE · 회전익 수직이착륙 정찰 연동", autonomy: "LOI 2~4 · 헬기 조종석 통제", highlight: "산악·은폐 표적 선행 탐지·표적지시", cite: "#273" }
           ],
           intl: [
-            { flag: "🇺🇸", country: "미국 · General Atomics", name: "MQ-9 Reaper", status: "실전 배치", year: "2007 실전 배치 · 지속 개량 운용 중", photo: "https://media.defense.gov/2021/Nov/16/2002893795/1200/1200/0/191217-F-UA265-0125.JPG", specs: "다중스펙트럼 표적센서(MTS-B) / 27시간+ 체공 / 위성 분리운용", autonomy: "LOI 1~3 · GCS·위성 연동", highlight: "전 세계 최다 실전 검증 중고도 ISR", cite: "#238" },
-            { flag: "🇺🇸", country: "미국 · Boeing/GA-ASI", name: "AH-64E + MQ-1C Gray Eagle", status: "실전 배치", year: "2010s 실전 · 2025 MUMT-X 이라크 운용", photo: "https://api.army.mil/e2/c/images/2018/01/19/504194/original.jpg", specs: "로터 마스트 MUMT-X 데이터링크 / 조종석 직접 센서·경로 제어", autonomy: "LOI 2~4 · 조종석 직통제", highlight: "공격헬기-무인기 실전 정찰 협업 표준", cite: "#218" },
-            { flag: "🇦🇺", country: "호주 · Boeing Australia", name: "MQ-28A Ghost Bat (ISR 모듈)", status: "개발 중", year: "2025~26 실증 · 2028 작전배치 목표", photo: "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV", specs: "교체형 기수 ISR/IRST 모듈 / E-7A 조기경보기 연동", autonomy: "LOI 4~5 · 온보드 AI 협업", highlight: "임무별 기수 센서 신속 교체형 CCA", cite: "#240" }
+            { flag: "🇺🇸", country: "미국 · General Atomics", name: "MQ-9 Reaper", status: "실전 배치", year: "2007 실전 배치 · 지속 개량 운용 중", photo: "./assets/media/mq9_reaper.webp", specs: "다중스펙트럼 표적센서(MTS-B) / 27시간+ 체공 / 위성 분리운용", autonomy: "LOI 1~3 · GCS·위성 연동", highlight: "전 세계 최다 실전 검증 중고도 ISR", cite: "#238" },
+            { flag: "🇺🇸", country: "미국 · Boeing/GA-ASI", name: "AH-64E + MQ-1C Gray Eagle", status: "실전 배치", year: "2010s 실전 · 2025 MUMT-X 이라크 운용", photo: "./assets/media/apache_mumt.webp", specs: "로터 마스트 MUMT-X 데이터링크 / 조종석 직접 센서·경로 제어", autonomy: "LOI 2~4 · 조종석 직통제", highlight: "공격헬기-무인기 실전 정찰 협업 표준", cite: "#218" },
+            { flag: "🇦🇺", country: "호주 · Boeing Australia", name: "MQ-28A Ghost Bat (ISR 모듈)", status: "개발 중", year: "2025~26 실증 · 2028 작전배치 목표", photo: "./assets/media/mq28_ghost_bat.webp", specs: "교체형 기수 ISR/IRST 모듈 / E-7A 조기경보기 연동", autonomy: "LOI 4~5 · 온보드 AI 협업", highlight: "임무별 기수 센서 신속 교체형 CCA", cite: "#240" }
           ]
         },
         videos: [
@@ -10976,8 +11477,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           intl: [
             { flag: "🇬🇧", country: "영국 · RAF / Tekever / Leonardo", name: "StormShroud (ACP 1호)", status: "실전 배치", year: "2025.5 실전 전력화 완료 (1년 신속)", photo: "https://www.raf.mod.uk/sites/raf-beta/assets/ACP_Announcement/OFFICIAL-StormShroud_Announcement_Image.jpg", specs: "TEKEVER AR3 + 2.5kg BriteStorm 디지털 재머", autonomy: "HOTL · F-35B/타이푼 지원", highlight: "우크라 전훈 반영 최단기간 실전 배치", cite: "#157" },
-            { flag: "🇺🇸", country: "미국 · Kratos / AFRL", name: "XQ-58A Valkyrie (EW 구성)", status: "개발 중", year: "2020 F-35 편대비행 · 2024 해병대 시험", photo: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG", specs: "저비용 소모성 스텔스 기체 / 전자전·통신중계 탑재", autonomy: "LOI 4~5 · F-35B/F-22 연동", highlight: "미 공군·해병대 소모성 전자전 선도기", cite: "#235" },
-            { flag: "🇺🇸", country: "미국 · DoD Replicator (ADA2)", name: "저비용 소모성 교란·자폭 군집", status: "양산·배치", year: "2024~2026 수천 대 신속 배치 추진", photo: "https://media.defense.gov/2023/Jun/07/2003237387/825/780/0/230515-D-PM193-1762C.JPG", specs: "비전통 방산기업 75% 참여 / 대량 저비용 포화 교란", autonomy: "HOTL · 군집 자율 투입", highlight: "적 방공미사일 소모 유도(비용 비대칭)", cite: "#252" }
+            { flag: "🇺🇸", country: "미국 · Kratos / AFRL", name: "XQ-58A Valkyrie (EW 구성)", status: "개발 중", year: "2020 F-35 편대비행 · 2024 해병대 시험", photo: "./assets/media/xq58_formation.webp", specs: "저비용 소모성 스텔스 기체 / 전자전·통신중계 탑재", autonomy: "LOI 4~5 · F-35B/F-22 연동", highlight: "미 공군·해병대 소모성 전자전 선도기", cite: "#235" },
+            { flag: "🇺🇸", country: "미국 · DoD Replicator (ADA2)", name: "저비용 소모성 교란·자폭 군집", status: "양산·배치", year: "2024~2026 수천 대 신속 배치 추진", photo: "./assets/media/replicator_swarm.webp", specs: "비전통 방산기업 75% 참여 / 대량 저비용 포화 교란", autonomy: "HOTL · 군집 자율 투입", highlight: "적 방공미사일 소모 유도(비용 비대칭)", cite: "#252" }
           ]
         },
         videos: [
@@ -10991,7 +11492,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         mannedRole: "표적 식별·교전 최종 승인(HITL)",
         linkRole: "표적 좌표·사격 통제 데이터링크 공유",
         unmannedRole: "전방 호위·추가 공대공 미사일 발사",
-        photo: "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
+        photo: "./assets/media/yfq44_fury_cca.webp",
         caption: "미 공군 크리치 기지에서 실무장 장착 및 전술 운용시험을 수행 중인 YFQ-44A Fury 협업전투기 (#261)",
         svc: "공군",
         loi: "LOI 4 ~ 5",
@@ -11011,9 +11512,9 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             { flag: "🇰🇷", country: "대한민국 · KAI", name: "AAP-220 (KF-21 연동형)", status: "개발 중", year: "2026 드론쇼 코리아 공개", photo: "https://cdn.defensetoday.kr/news/photo/202510/9619_22819_379.jpg", specs: "KF-21 편대 보조 소형 무인기 / 전방 표적 유인·분산 교전", autonomy: "LOI 4 · 다수 편대 협업", highlight: "저비용 대량 호위·분산 전력", cite: "#273" }
           ],
           intl: [
-            { flag: "🇺🇸", country: "미국 · Anduril (USAF CCA)", name: "YFQ-44A Fury", status: "개발 중", year: "2026.7 AMRAAM 실사격 · 양산 발주", photo: "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG", specs: "미 공군 CCA Inc 1 복수 선정 / 크리치 기지 실무장 전술시험", autonomy: "LOI 5 지향 · A-GRA 개방형 SW", highlight: "미 공군 주력 공중전 미사일 트럭", cite: "#261" },
+            { flag: "🇺🇸", country: "미국 · Anduril (USAF CCA)", name: "YFQ-44A Fury", status: "개발 중", year: "2026.7 AMRAAM 실사격 · 양산 발주", photo: "./assets/media/yfq44_fury_cca.webp", specs: "미 공군 CCA Inc 1 복수 선정 / 크리치 기지 실무장 전술시험", autonomy: "LOI 5 지향 · A-GRA 개방형 SW", highlight: "미 공군 주력 공중전 미사일 트럭", cite: "#261" },
             { flag: "🇦🇺", country: "호주 · Boeing Australia", name: "MQ-28A Ghost Bat", status: "개발 중", year: "2025.12 AMRAAM 격추 · 2028 배치 목표", photo: "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85", specs: "E-7A·F/A-18F 연동 AMRAAM 실사격 격추·SDB 공대지 투하", autonomy: "HOTL · 단 4회 상위명령 교전", highlight: "동맹국 최초 공대공 실사격 격추 입증", cite: "#262" },
-            { flag: "🇺🇸", country: "미국 · General Atomics (CCA)", name: "YFQ-42A Vengeance", status: "개발 중", year: "2026.12 내부무장창 AMRAAM 최초 실사격", photo: "https://media.defense.gov/2026/Jul/16/2003961977/1200/1200/0/260626-F-OC707-3003.JPG", specs: "CCA 세계 최초 내부무장창 공대공 미사일 실사격 성공", autonomy: "LOI 5 지향 · VENOM 자율성 연계", highlight: "저피탐 내부무장창 공중전 최초 검증", cite: "#262" }
+            { flag: "🇺🇸", country: "미국 · General Atomics (CCA)", name: "YFQ-42A Vengeance", status: "개발 중", year: "2026.12 내부무장창 AMRAAM 최초 실사격", photo: "./assets/media/f16_venom_vista.webp", specs: "CCA 세계 최초 내부무장창 공대공 미사일 실사격 성공", autonomy: "LOI 5 지향 · VENOM 자율성 연계", highlight: "저피탐 내부무장창 공중전 최초 검증", cite: "#262" }
           ]
         },
         videos: [
@@ -11042,7 +11543,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         cites: ["#263", "#262", "#267", "#275"],
         platforms: {
           kr: [
-            { flag: "🇰🇷", country: "대한민국 · 국방부/방사청", name: "한국형 장거리 자폭무인기 (K-LUCAS)", status: "개발 중", year: "2026 정책 발표 · 2030 이전 전력화 목표", photo: "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main", specs: "장거리 종심 표적 정밀 자폭 타격 / 대량 신속 확보 추진", autonomy: "HITL 승인 · 자율 항법", highlight: "적 종심 핵심표적 저비용 대량 타격", cite: "#234" },
+            { flag: "🇰🇷", country: "대한민국 · 국방부/방사청", name: "한국형 장거리 자폭무인기 (K-LUCAS)", status: "개발 중", year: "2026 정책 발표 · 2030 이전 전력화 목표", photo: "./assets/media/kr_marado_drone.webp", specs: "장거리 종심 표적 정밀 자폭 타격 / 대량 신속 확보 추진", autonomy: "HITL 승인 · 자율 항법", highlight: "적 종심 핵심표적 저비용 대량 타격", cite: "#234" },
             { flag: "🇰🇷", country: "대한민국 · 대한항공/ADD", name: "저피탐 무인편대기 (LOWUS 타격형)", status: "개발 중", year: "2025 출고 · 2027 복합비행시험 목표", photo: "https://cdn.defensetoday.kr/news/photo/202502/8779_20668_939.jpg", specs: "매립형 내부무장창 정밀유도무장 탑재 / 스텔스 침투", autonomy: "LOI 4~5 · HITL 무장승인", highlight: "KF-21 연동 스텔스 정밀타격", cite: "#237" },
             { flag: "🇰🇷", country: "대한민국 · KAI", name: "KAI MUCCA / CMMAV 자폭드론", status: "개발 중", year: "2026 사천에어쇼 공개", photo: "https://cdn.defensetoday.kr/news/photo/202610/11008_32776_655.jpg", specs: "스텔스 UCAV 및 소형 모듈형 자폭드론 다층 타격 라인업", autonomy: "LOI 4~5 · 유인기 통제", highlight: "고·저비용 다층 정밀타격 조합", cite: "#274" }
           ],
@@ -11083,9 +11584,9 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             { flag: "🇰🇷", country: "대한민국 · LIG넥스원", name: "해검-X (전투·정찰 USV 계열)", status: "개발 중", year: "2025.12 490억 핵심기술 착수 · 2030 목표", photo: "https://cdn.defensetoday.kr/news/photo/202512/9801_23041_2155.jpg", specs: "스텔스 선체 / 20mm RCWS·비궁·모듈형 대잠/기뢰 임무", autonomy: "LOI 4 · 통합제어·군집 자율", highlight: "해군 네이비 씨 고스트 핵심 USV 플랫폼", cite: "#272" }
           ],
           intl: [
-            { flag: "🇦🇺", country: "호주 · Anduril Australia", name: "Ghost Shark XL-AUV", status: "양산·배치", year: "2025.11 양산 1호기 출고 · A$1.7B 계약", photo: "https://breakingdefense.com/wp-content/uploads/sites/13/2025/09/RAN_Ghost_Shark_XL-AUV_20250910ADF8654564_7428-e1757518856388.jpg", specs: "초대형 자율무인잠수정 / 기뢰 12발 부설·수중 정찰 모듈", autonomy: "LOI 5 지향 · 수중 장기 자율", highlight: "AUKUS Pillar II 핵심 수중 무인전력", cite: "#226" },
-            { flag: "🇺🇸", country: "미국 · U.S. Army (UGCRV)", name: "로봇전투·수색차량 (RCV / UGCRV)", status: "개발 중", year: "2025.8 65만 달러 상한 저비용 개편", photo: "https://breakingdefense.com/wp-content/uploads/sites/13/2024/07/rcv-3-scaled-e1721333341906-1024x577.jpg", specs: "기갑여단 선행 수색·1톤급 모듈 탑재 / 상용 기반 저비용화", autonomy: "LOI 3~4 · 유인 장갑차 통제", highlight: "위험 전방 수색·통로 개척 무인화", cite: "#224" },
-            { flag: "🇺🇸", country: "미국 · U.S. Army (PEO GCS)", name: "S-MET 다목적 무인차량", status: "실전 배치", year: "101공수사단 등 실전 부대 운용 중", photo: "https://breakingdefense.com/wp-content/uploads/sites/13/2024/10/DSC04595-scaled.jpg", specs: "보병분대 수색·장비 운반·모듈형 지뢰/C-UAS 장비 확장", autonomy: "원격·추종·자율 주행", highlight: "미 육군 보병분대 표준 무인 동반체계", cite: "#225" }
+            { flag: "🇦🇺", country: "호주 · Anduril Australia", name: "Ghost Shark XL-AUV", status: "양산·배치", year: "2025.11 양산 1호기 출고 · A$1.7B 계약", photo: "./assets/media/au_ghost_shark_auv.webp", specs: "초대형 자율무인잠수정 / 기뢰 12발 부설·수중 정찰 모듈", autonomy: "LOI 5 지향 · 수중 장기 자율", highlight: "AUKUS Pillar II 핵심 수중 무인전력", cite: "#226" },
+            { flag: "🇺🇸", country: "미국 · U.S. Army (UGCRV)", name: "로봇전투·수색차량 (RCV / UGCRV)", status: "개발 중", year: "2025.8 65만 달러 상한 저비용 개편", photo: "./assets/media/ugv_rcv_ground.webp", specs: "기갑여단 선행 수색·1톤급 모듈 탑재 / 상용 기반 저비용화", autonomy: "LOI 3~4 · 유인 장갑차 통제", highlight: "위험 전방 수색·통로 개척 무인화", cite: "#224" },
+            { flag: "🇺🇸", country: "미국 · U.S. Army (PEO GCS)", name: "S-MET 다목적 무인차량", status: "실전 배치", year: "101공수사단 등 실전 부대 운용 중", photo: "./assets/media/ugv_smet_infantry.webp", specs: "보병분대 수색·장비 운반·모듈형 지뢰/C-UAS 장비 확장", autonomy: "원격·추종·자율 주행", highlight: "미 육군 보병분대 표준 무인 동반체계", cite: "#225" }
           ]
         },
         videos: [
@@ -11120,8 +11621,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           ],
           intl: [
             { flag: "🇺🇸", country: "미국 · U.S. Army / BAE", name: "TRV-150 전술 군수 보급 드론", status: "실전 배치", year: "2025~2026 야전 평가 및 부대 통합", photo: "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2505/9044310/1000w_q95.jpg", specs: "최대 68kg(150파운드) 탑재 / 혈액·탄약·식수 라스트마일 수송", autonomy: "경로점 자율 비행 · 야전 운용", highlight: "고위험 전방 부대 무인 공중 보급 표준", cite: "#265" },
-            { flag: "🇺🇸", country: "미국 · U.S. Space Force (SDA)", name: "PWSA 저궤도(LEO) 위성 그물망", status: "양산·배치", year: "2025.9 Tranche 1 위성 발사 개시", photo: "https://media.defense.gov/2023/Jan/23/2003148314/1200/1200/0/230123-X-XX999-1001.JPG", specs: "수백 기 소형 LEO 위성 광통신 그물망 / 우주-전술기 Link-16 직결", autonomy: "우주 분산 자동 라우팅", highlight: "전 세계 다영역 MUM-T 통신 백본", cite: "#260" },
-            { flag: "🇺🇸", country: "미국 · U.S. Army", name: "S-MET 분대 군수수송 UGV", status: "실전 배치", year: "실전 보병사단 야전 배치 운용 중", photo: "https://breakingdefense.com/wp-content/uploads/sites/13/2024/10/DSC04595-scaled.jpg", specs: "보병분대 450kg 군장·탄약·배터리 충전 지원 무인차량", autonomy: "원격·추종 자율 주행", highlight: "보병 전투 피로도 저감·지속능력 확보", cite: "#225" }
+            { flag: "🇺🇸", country: "미국 · U.S. Space Force (SDA)", name: "PWSA 저궤도(LEO) 위성 그물망", status: "양산·배치", year: "2025.9 Tranche 1 위성 발사 개시", photo: "./assets/media/leo_sat_relay.webp", specs: "수백 기 소형 LEO 위성 광통신 그물망 / 우주-전술기 Link-16 직결", autonomy: "우주 분산 자동 라우팅", highlight: "전 세계 다영역 MUM-T 통신 백본", cite: "#260" },
+            { flag: "🇺🇸", country: "미국 · U.S. Army", name: "S-MET 분대 군수수송 UGV", status: "실전 배치", year: "실전 보병사단 야전 배치 운용 중", photo: "./assets/media/ugv_smet_infantry.webp", specs: "보병분대 450kg 군장·탄약·배터리 충전 지원 무인차량", autonomy: "원격·추종 자율 주행", highlight: "보병 전투 피로도 저감·지속능력 확보", cite: "#225" }
           ]
         },
         videos: [
@@ -11322,8 +11823,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         ],
         platforms: [
           { flag: "🇺🇸", name: "AH-64E v6 아파치 (MUMT-X)", role: "유인 통제기 · 로터 마스트 링크로 LOI 2~4 직통제", missions: [{key:"isr",label:"1. 선행 ISR"},{key:"strike",label:"4. 종심 타격"}], photo: "https://www.twz.com/wp-content/uploads/2023/09/07/MUMTX-APACHE.jpg", cite: "#219" },
-          { flag: "🇺🇸", name: "아파치-무인기 편대 실전", role: "산악·시가지 은폐 표적 선행 탐지 및 표적지시", missions: [{key:"isr",label:"1. 선행 ISR"}], photo: "https://api.army.mil/e2/c/images/2018/01/19/504194/original.jpg", cite: "#218" },
-          { flag: "🇺🇸", name: "MQ-9 / 중고도 정찰무인기", role: "장시간 고고도 감시정찰(ISR) 및 영상 실시간 연동", missions: [{key:"isr",label:"1. 선행 ISR"},{key:"relay",label:"6. 통신 중계"}], photo: "https://media.defense.gov/2021/Nov/16/2002893795/1200/1200/0/191217-F-UA265-0125.JPG", cite: "#238" }
+          { flag: "🇺🇸", name: "아파치-무인기 편대 실전", role: "산악·시가지 은폐 표적 선행 탐지 및 표적지시", missions: [{key:"isr",label:"1. 선행 ISR"}], photo: "./assets/media/apache_mumt.webp", cite: "#218" },
+          { flag: "🇺🇸", name: "MQ-9 / 중고도 정찰무인기", role: "장시간 고고도 감시정찰(ISR) 및 영상 실시간 연동", missions: [{key:"isr",label:"1. 선행 ISR"},{key:"relay",label:"6. 통신 중계"}], photo: "./assets/media/mq9_reaper.webp", cite: "#238" }
         ],
         impactChartTitle: "이라크·아프간 아파치 MUM-T 실전 검증 핵심 지표",
         impactChartSvg: `
@@ -11374,7 +11875,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         platforms: [
           { flag: "🇺🇦", name: "Magura-7 (AIM-9 탑재 USV)", role: "사상 최초 흑해 러 Su-30 전투기 2대 격추", missions: [{key:"escort",label:"3. 호위·대공"},{key:"strike",label:"4. 종심 타격"}], photo: "https://www.twz.com/wp-content/uploads/2025/05/Magura-7-New-View-copy.jpg?quality=85", cite: "#276" },
           { flag: "🇺🇦", name: "Magura V5 자폭·정찰 USV", role: "흑해함대 약 1/3 격침·무력화 및 세바스토폴 퇴각 유도", missions: [{key:"isr",label:"1. 선행 ISR"},{key:"strike",label:"4. 종심 타격"}], photo: "https://www.twz.com/wp-content/uploads/2023/11/22/MAGURA-V-Captured.jpg?quality=85&w=768", cite: "#277" },
-          { flag: "🇺🇸", name: "저궤도 위성(LEO) 원격 중계", role: "수백 km 원거리 무인수상정 실시간 통제 백본 개념", missions: [{key:"relay",label:"6. 통신 중계"}], photo: "https://media.defense.gov/2023/Jan/23/2003148314/1200/1200/0/230123-X-XX999-1001.JPG", cite: "#260" }
+          { flag: "🇺🇸", name: "저궤도 위성(LEO) 원격 중계", role: "수백 km 원거리 무인수상정 실시간 통제 백본 개념", missions: [{key:"relay",label:"6. 통신 중계"}], photo: "./assets/media/leo_sat_relay.webp", cite: "#260" }
         ],
         impactChartTitle: "우크라이나 전장(지상·흑해) 실전 검증 정량 효과 (CSIS·RUSI)",
         impactChartSvg: `
@@ -11426,7 +11927,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         platforms: [
           { flag: "🇬🇧", name: "영국 RAF 스톰슈라우드", role: "1년 신속 실전 배치 · F-35B 지원 전자전 재밍", missions: [{key:"sead",label:"2. 방공망 제압(SEAD)"}], photo: "https://www.raf.mod.uk/sites/raf-beta/assets/ACP_Announcement/OFFICIAL-StormShroud_Announcement_Image.jpg", cite: "#157" },
           { flag: "🇦🇺", name: "호주 MQ-28A 고스트 배트", role: "단 4회 명령 AMRAAM 격추 · SDB 공대지 투하", missions: [{key:"escort",label:"3. 공중 호위"},{key:"strike",label:"4. 종심 타격"}], photo: "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85", cite: "#262" },
-          { flag: "🇺🇸", name: "미국 YFQ-44A Fury (CCA)", role: "크리치 기지 실무장 전술시험 · 공중전 미사일 트럭", missions: [{key:"escort",label:"3. 공중 호위·미사일 트럭"}], photo: "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG", cite: "#261" }
+          { flag: "🇺🇸", name: "미국 YFQ-44A Fury (CCA)", role: "크리치 기지 실무장 전술시험 · 공중전 미사일 트럭", missions: [{key:"escort",label:"3. 공중 호위·미사일 트럭"}], photo: "./assets/media/yfq44_fury_cca.webp", cite: "#261" }
         ],
         impactChartTitle: "2025~2026 글로벌 공중 MUM-T 실전·실사격 핵심 지표",
         impactChartSvg: `
@@ -11479,7 +11980,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           { flag: "🇰🇷", name: "KR1 폭발물탐지제거로봇", role: "2026.3 일선 부대 실전 배치 · DMZ 지뢰·EOD 대체", missions: [{key:"mcm",label:"5. 대기뢰·EOD 수색"}], photo: "https://www.korea.kr/newsWeb/resources/attaches/2026.06/05/0605-9.jpg", cite: "#271" },
           { flag: "🇰🇷", name: "옹진함 + AI 기뢰전 USV/AUV", role: "2026.8 LLM AI 임무계획·무인 소해 전투실험", missions: [{key:"mcm",label:"5. 대기뢰·EOD 수색"}], photo: "https://cdn.defensetoday.kr/news/photo/202608/10474_31995_3629.jpg", cite: "#264" },
           { flag: "🇰🇷", name: "아리온스멧 (Arion-SMET)", role: "2026.9 군 최초 UGV 양산계약 (국산화율 98%+)", missions: [{key:"mcm",label:"5. 지상 수색"},{key:"relay",label:"6. 군수 보급"}], photo: "https://cdn.defensetoday.kr/news/photo/202609/10649_32321_5940.jpg", cite: "#270" },
-          { flag: "🇰🇷", name: "마라도함 해군 자폭드론 실험", role: "2026.8 대형수송함 해상 무인타격 전투실험", missions: [{key:"isr",label:"1. 선행 ISR"},{key:"strike",label:"4. 종심 타격"}], photo: "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main", cite: "#234" }
+          { flag: "🇰🇷", name: "마라도함 해군 자폭드론 실험", role: "2026.8 대형수송함 해상 무인타격 전투실험", missions: [{key:"isr",label:"1. 선행 ISR"},{key:"strike",label:"4. 종심 타격"}], photo: "./assets/media/kr_marado_drone.webp", cite: "#234" }
         ],
         impactChartTitle: "대한민국 군 2025~2026 실전 배치·야전 실증 핵심 지표",
         impactChartSvg: `
@@ -11536,7 +12037,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             <div class="case-plat-name">${p.flag} ${escapeHtml(p.name)}</div>
             <div class="case-plat-role">${escapeHtml(p.role)}</div>
             <div class="plat-mission-badges">
-              ${(p.missions || []).map(pm => `<button type="button" class="plat-m-badge" data-jump-mission="${pm.key}" title="1-5 ${escapeHtml(pm.label)} 임무 상세 보기">${escapeHtml(pm.label)}</button>`).join("")}
+              ${(p.missions || []).map(pm => `<button type="button" class="plat-m-badge" data-jump-mission="${pm.key}" title="${escapeHtml(pm.label)} 임무 상세 보기">${escapeHtml(pm.label)}</button>`).join("")}
             </div>
             <div style="margin-top:6px;"><button class="cite-chip" data-cite-id="${p.cite}" type="button">${p.cite}</button></div>
           </div>
@@ -11660,105 +12161,105 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     // 1-7 Glossary (24 Terms + Live Search + Category Filter + Mode-Responsive Rich Detail + Concept Tab Jump)
     const GLOSSARY = [
       // 개념·작전 (6)
-      { id: "mumt", term: "MUM-T", full: "Manned-Unmanned Teaming · 유·무인 복합체계", cat: "개념·작전", tag: "MUM-T 개념", sub: "c1", subLabel: "1-1 정의·원리", cites: ["#218", "#232"],
+      { id: "mumt", term: "MUM-T", full: "Manned-Unmanned Teaming · 유·무인 복합체계", cat: "개념·작전", tag: "MUM-T 개념", sub: "c1", subLabel: "정의·원리", cites: ["#218", "#232"],
         short: "유인 통제기와 다수 무인체계의 지능형 협업",
         easy: "사람이 탄 전투기·헬기·함정·지휘차량(유인)과 드론·무인차량·무인정(무인)이 하나의 팀을 이뤄, 위험한 임무는 무인체계가 맡고 최종 판단과 지휘는 사람이 수행하는 협력 전투 방식입니다.",
         expert: "유인 플랫폼(Manned)의 전술적 판단력과 다수 무인 플랫폼(Unmanned)의 지속성·위험 감수 능력을 전술데이터링크 및 AI 자율성으로 결합해 1:N 또는 M:N 교차영역 시너지를 창출하는 작전개념입니다(#218, #223)." },
-      { id: "killweb", term: "Kill Web · 모자익전", full: "Mosaic Warfare & Kill Web · 모자익전·킬웹", cat: "개념·작전", tag: "MUM-T 개념", sub: "c4", subLabel: "1-4 현대전장 패러다임 전환", cites: ["#221", "#251", "#259"],
+      { id: "killweb", term: "Kill Web · 모자익전", full: "Mosaic Warfare & Kill Web · 모자익전·킬웹", cat: "개념·작전", tag: "MUM-T 개념", sub: "c4", subLabel: "현대전장 패러다임 전환", cites: ["#221", "#251", "#259"],
         short: "단일장애점 없이 우회 재결합하는 그물망 전투",
         easy: "정찰기→지휘소→전투기처럼 한 줄로 이어지던 기존 방식(킬체인)을 벗어나, 레고 블록처럼 다양한 유·무인 자산을 거미줄(킬웹)로 엮어 일부가 공격받아도 다른 자산이 즉시 대체하는 작전입니다.",
         expert: "미 DARPA 모자익전(#221)·교차영역 적응형 킬웹(ACK, #259) 및 한국 국방혁신 4.0 킬웹(#251)으로 대표되는 결심중심전(Decision-Centric Warfare) 개념으로, 센서·C2·타격 기능을 분산 타일화해 통신 재밍과 손실 하에서도 임무 복원력을 유지합니다." },
-      { id: "cjadc2", term: "CJADC2 · MDO", full: "Combined Joint All-Domain C2 · 연합합동전영역지휘통제", cat: "개념·작전", tag: "전술통신·Link-K", sub: "c1", subLabel: "1-1 정의·원리", cites: ["#236", "#223"],
+      { id: "cjadc2", term: "CJADC2 · MDO", full: "Combined Joint All-Domain C2 · 연합합동전영역지휘통제", cat: "개념·작전", tag: "전술통신·Link-K", sub: "c1", subLabel: "정의·원리", cites: ["#236", "#223"],
         short: "육·해·공·우주·사이버 5대 영역 실시간 통합 지휘망",
         easy: "하늘의 드론이 본 적의 움직임을 위성을 통해 바다의 군함과 땅의 포병에 실시간으로 전달해, 육·해·공군이 경계 없이 한 팀처럼 움직이게 만드는 통합 신경망입니다.",
         expert: "육·해·공·우주·사이버 5대 작전영역의 센서와 타격 수단을 동맹국까지 포함해 실시간 연결하는 미 국방부/연합군 C2 프레임워크(#236)로, NATO 4영역 무인기 표준(#223)과 결합됩니다." },
-      { id: "isr", term: "ISR", full: "Intelligence, Surveillance, and Reconnaissance · 감시·정찰", cat: "개념·작전", tag: "MUM-T 개념", sub: "c5", subLabel: "1-5 6대 임무", cites: ["#269", "#238"],
+      { id: "isr", term: "ISR", full: "Intelligence, Surveillance, and Reconnaissance · 감시·정찰", cat: "개념·작전", tag: "MUM-T 개념", sub: "c5", subLabel: "6대 임무", cites: ["#269", "#238"],
         short: "적 방공망 선행 침투 및 표적 지속 감시정찰",
         easy: "유인기나 병사가 위험한 적진에 들어가기 전에 무인기를 먼저 보내 적의 위치와 움직임을 24시간 감시하고 영상을 전달하는 가장 기본적인 무인기 임무입니다.",
         expert: "EO/IR·SAR 레이더·신호정보(SIGINT) 센서를 탑재한 MUAV(#269)·MQ-9(#238)·VTOL 무인기가 고위협 구역에 선행 진입해 표적 좌표를 실시간 융합·전파하는 임무입니다." },
-      { id: "sead", term: "SEAD · DEAD", full: "Suppression / Destruction of Enemy Air Defenses · 방공망 제압", cat: "개념·작전", tag: "공중전·SEAD", sub: "c5", subLabel: "1-5 6대 임무", cites: ["#157", "#273"],
+      { id: "sead", term: "SEAD · DEAD", full: "Suppression / Destruction of Enemy Air Defenses · 방공망 제압", cat: "개념·작전", tag: "공중전·SEAD", sub: "c5", subLabel: "6대 임무", cites: ["#157", "#273"],
         short: "적 방공 레이더·미사일 기지 무력화 및 교란",
         easy: "아군 전투기가 안전하게 작전할 수 있도록 소모성 전자전·교란 무인기가 먼저 날아가 적의 방공 레이더를 눈멀게 하거나 파괴하는 임무입니다.",
         expert: "영국 스톰슈라우드(#157)나 한국 AAP-150/220(#273)처럼 저비용 전자전·기만 무인기를 선행 투입해 적 통합방공망(IADS) 레이더를 재밍·유인함으로써 유인 전투기 생존성을 확보합니다." },
-      { id: "highlow", term: "High-Low Mix", full: "고가 유인기 + 저가 소모성 무인기 혼합 전력", cat: "개념·작전", tag: "해외 CCA·동향", sub: "c4", subLabel: "1-4 현대전장 패러다임 전환", cites: ["#258", "#252"],
+      { id: "highlow", term: "High-Low Mix", full: "고가 유인기 + 저가 소모성 무인기 혼합 전력", cat: "개념·작전", tag: "해외 CCA·동향", sub: "c4", subLabel: "현대전장 패러다임 전환", cites: ["#258", "#252"],
         short: "비용 비대칭 대응을 위한 유인기·저가 무인기 조합",
         easy: "수천억 원대 전투기만으로 수십만 원~수천만 원대 드론과 싸우면 비용이 감당되지 않기 때문에, 비싼 유인기는 후방에서 지휘하고 저렴한 무인기를 대량 투입하는 전략입니다.",
         expert: "패트리엇 대 샤헤드 190:1 비용교환비 역전(#258)에 대응해 유인 전투기 단가의 1/3 수준 CCA와 대량 저비용 소모성 자율체계(Replicator, #252)를 결합하는 전력 구조입니다." },
 
       // 자율·통제·규범 (5)
-      { id: "loi", term: "LOI 1~5", full: "Level of Interoperability · NATO 상호운용성 5단계", cat: "자율·통제·규범", tag: "LOI·자율등급", sub: "c2", subLabel: "1-2 자율등급(LOI)", cites: ["#51", "#223"],
+      { id: "loi", term: "LOI 1~5", full: "Level of Interoperability · NATO 상호운용성 5단계", cat: "자율·통제·규범", tag: "LOI·자율등급", sub: "c2", subLabel: "자율등급(LOI)", cites: ["#51", "#223"],
         short: "유인 통제기의 무인기 통제권·자율성 5단계 척도",
         easy: "유인기가 무인기의 영상을 받아만 보는 1~2단계부터, 카메라·무장을 조종하는 3단계, 비행경로를 지휘하는 4단계, 이착륙까지 자율 수행하는 5단계까지 나눈 기준입니다.",
         expert: "NATO STANAG 4586(#223)에 정의된 상호운용성 등급으로 LOI 1(간접수신)·2(직접수신)·3(탑재체 제어)·4(비행경로 제어)·5(이착륙 포함 전권 자율협업)를 구분합니다(#51)." },
-      { id: "hitl", term: "HITL · HOTL · HOOTL", full: "Human-in/on/out-of-the-Loop · 인간 통제 모델", cat: "자율·통제·규범", tag: "인간-기계 협업(HMI)", sub: "c3", subLabel: "1-3 인간통제모델", cites: ["#154", "#222", "#245"],
+      { id: "hitl", term: "HITL · HOTL · HOOTL", full: "Human-in/on/out-of-the-Loop · 인간 통제 모델", cat: "자율·통제·규범", tag: "인간-기계 협업(HMI)", sub: "c3", subLabel: "인간통제모델", cites: ["#154", "#222", "#245"],
         short: "무력·임무 실행 과정에서 인간의 승인·감독·배제 구분",
         easy: "HITL은 인간이 최종 승인 버튼을 눌러야 실행, HOTL은 AI가 실행하되 인간이 지켜보다 비상 중단, HOOTL은 초단시간 방공 등 인간 개입 없이 사전 규칙대로 실행하는 모델입니다.",
         expert: "미 DoDD 3000.09(#154)와 CRS IN12669(#222)가 요구하는 '적절한 수준의 인간 판단' 구현 모델로, 치명적 무장 발사는 HITL, 1:N 편대 정찰은 HOTL이 표준으로 채택됩니다." },
-      { id: "hmi", term: "HMI · PVI", full: "Human-Machine Interface / Pilot-Vehicle Interface", cat: "자율·통제·규범", tag: "인간-기계 협업(HMI)", sub: "c3", subLabel: "1-3 인간통제모델", cites: ["#240", "#245"],
+      { id: "hmi", term: "HMI · PVI", full: "Human-Machine Interface / Pilot-Vehicle Interface", cat: "자율·통제·규범", tag: "인간-기계 협업(HMI)", sub: "c3", subLabel: "인간통제모델", cites: ["#240", "#245"],
         short: "조종사 인지부하를 줄이는 직관적 통제 화면·음성/MR 인터페이스",
         easy: "전투기 조종사가 혼자 비행하면서도 여러 무인기 상태를 한눈에 보고 음성이나 간단한 터치로 쉽게 지휘할 수 있게 도와주는 화면과 조종 장치입니다.",
         expert: "단일 조종사가 1:N 다수 무인체계를 동시 지휘할 때 발생하는 인지과부하를 저감하기 위한 멀티모달 HMI·신뢰보정(Trust Calibration)·혼합현실(MR) 통제 기술입니다." },
-      { id: "stanag", term: "STANAG 4586·4677·4817", full: "NATO 무인체계 3대 상호운용성 표준", cat: "자율·통제·규범", tag: "LOI·자율등급", sub: "c2", subLabel: "1-2 자율등급(LOI)", cites: ["#223", "#51"],
+      { id: "stanag", term: "STANAG 4586·4677·4817", full: "NATO 무인체계 3대 상호운용성 표준", cat: "자율·통제·규범", tag: "LOI·자율등급", sub: "c2", subLabel: "자율등급(LOI)", cites: ["#223", "#51"],
         short: "공중(4586)·지상(4677)·해양(4817) 다국적 통합 통신 표준",
         easy: "서로 다른 나라와 군대에서 만든 공중 드론, 지상 로봇, 해상 무인정이 같은 언어로 대화하고 함께 작전할 수 있게 정해둔 NATO 공통 규칙입니다.",
         expert: "공중 UAV(STANAG 4586), 지상 UGV(4677), 해양 USV/UUV(4817)의 C2 메시지·임무장비 인터페이스를 표준화해 4영역 합동·연합 MUM-T를 가능케 합니다(#223)." },
-      { id: "reaim", term: "REAIM · UN LAWS", full: "군사 AI 책임이용(REAIM) · UN 치명적 자율무기체계(LAWS)", cat: "자율·통제·규범", tag: "국방AI법·조직", sub: "c3", subLabel: "1-3 인간통제모델", cites: ["#243", "#244", "#249"],
+      { id: "reaim", term: "REAIM · UN LAWS", full: "군사 AI 책임이용(REAIM) · UN 치명적 자율무기체계(LAWS)", cat: "자율·통제·규범", tag: "국방AI법·조직", sub: "c3", subLabel: "인간통제모델", cites: ["#243", "#244", "#249"],
         short: "국방 AI의 국제인도법 준수와 책임 있는 인간 통제 규범",
         easy: "AI 무기가 국제법을 어기거나 통제 불능이 되지 않도록 한국 서울 등에서 90여 개국이 모여 만든 '책임 있는 군사 AI' 약속(REAIM)과 UN 규제 논의입니다.",
         expert: "2024 서울 REAIM 행동청사진(#243)과 UN CCW GGE LAWS(#244)·ICRC(#249) 논의로, 인간 판단 없이 IHL 준수가 불가한 완전자율무기 금지 및 규제를 핵심으로 합니다." },
 
       // 플랫폼·체계 (8)
-      { id: "lowus", fallback: "https://cdn.defensetoday.kr/news/photo/202610/11008_32776_655.jpg",  photo: "https://cdn.defensetoday.kr/news/photo/202502/8779_20668_939.jpg", term: "LOWUS", full: "Low Observable Unmanned Wingman System · 저피탐 무인편대기", cat: "플랫폼·체계", tag: "LOWUS·무인편대기", sub: "c1", subLabel: "1-1 정의·원리", cites: ["#237", "#32"],
+      { id: "lowus", fallback: "https://cdn.defensetoday.kr/news/photo/202610/11008_32776_655.jpg",  photo: "https://cdn.defensetoday.kr/news/photo/202502/8779_20668_939.jpg", term: "LOWUS", full: "Low Observable Unmanned Wingman System · 저피탐 무인편대기", cat: "플랫폼·체계", tag: "LOWUS·무인편대기", sub: "c1", subLabel: "정의·원리", cites: ["#237", "#32"],
         short: "대한항공·ADD 개발 KF-21 연동 한국형 스텔스 무인편대기",
         easy: "KF-21 전투기 옆에서 함께 날며 레이더에 잘 안 걸리는 스텔스 외형으로 적진 정찰·전자전·타격을 대신 수행하는 한국형 무인 날개(윙맨)입니다.",
         expert: "전장 10.4m·MTOW 5.7t급 스텔스 무인편대기로 2025년 2월 시제 1호기 출고(#237) 후 2027년 유·무인 복합 비행시험을 목표로 개발 중입니다(#32)." },
-      { id: "cca", term: "CCA · ACP", full: "Collaborative Combat Aircraft / Autonomous Collaborative Platform", cat: "플랫폼·체계", tag: "해외 CCA·동향", sub: "c5", subLabel: "1-5 6대 임무", cites: ["#261", "#262", "#157"],
+      { id: "cca", term: "CCA · ACP", full: "Collaborative Combat Aircraft / Autonomous Collaborative Platform", cat: "플랫폼·체계", tag: "해외 CCA·동향", sub: "c5", subLabel: "6대 임무", cites: ["#261", "#262", "#157"],
         short: "미 공군 협업전투기(CCA) · 영 공군 자율협업플랫폼(ACP)",
         easy: "미국(YFQ-42A/44A)·호주(MQ-28A)·영국(스톰슈라우드) 등에서 유인 전투기와 한 팀으로 공중전·전자전을 수행하도록 만든 차세대 무인전투기입니다.",
         expert: "유인기 단가의 약 1/3 수준으로 개발되어 미사일 트럭·SEAD·ISR 임무를 수행하며, 2025~2026년 AMRAAM 실사격 및 실전 배치가 개시되었습니다(#261, #262, #157)." },
-      { id: "aap", fallback: "https://cdn.defensetoday.kr/news/photo/202503/8874_20999_1154.jpeg",  photo: "https://cdn.defensetoday.kr/news/photo/202510/9619_22819_379.jpg", term: "AAP · ALE", full: "Adaptable Aerial Platform · Air-Launched Effects", cat: "플랫폼·체계", tag: "AAP·다목적무인기", sub: "c5", subLabel: "1-5 6대 임무", cites: ["#273", "#202", "#274"],
+      { id: "aap", fallback: "https://cdn.defensetoday.kr/news/photo/202503/8874_20999_1154.jpeg",  photo: "https://cdn.defensetoday.kr/news/photo/202510/9619_22819_379.jpg", term: "AAP · ALE", full: "Adaptable Aerial Platform · Air-Launched Effects", cat: "플랫폼·체계", tag: "AAP·다목적무인기", sub: "c5", subLabel: "6대 임무", cites: ["#273", "#202", "#274"],
         short: "KAI 소형 다목적 무인기(AAP) 및 헬기 공중발사무인기(ALE)",
         easy: "FA-50·KF-21이나 수리온·LAH 헬기가 공중에서 직접 발사해 정찰·기만·자폭 임무를 맡기는 작고 다재다능한 소모성 무인기입니다.",
         expert: "KAI 150~220kg급 SUCA(AAP-150/220, #273)와 LAH 미르온 탑재 15kg급 ALE(#202)로, 회전익·고정익 유인기의 생존성과 타격 반경을 확장합니다." },
-      { id: "armytiger", term: "Army TIGER+", full: "아미타이거 4.0+ · 한국 육군 AI 유·무인 복합전투체계", cat: "플랫폼·체계", tag: "아미타이거", sub: "c4", subLabel: "1-4 현대전장 패러다임 전환", cites: ["#194", "#196"],
+      { id: "armytiger", term: "Army TIGER+", full: "아미타이거 4.0+ · 한국 육군 AI 유·무인 복합전투체계", cat: "플랫폼·체계", tag: "아미타이거", sub: "c4", subLabel: "현대전장 패러다임 전환", cites: ["#194", "#196"],
         short: "한국 육군 기동화·지능화·네트워크화 유·무인 미래전력",
         easy: "차륜형 장갑차·드론·무인차량·로봇·AI 지휘소를 하나로 묶어 소수 병력으로 적을 제압하는 한국 육군의 미래 전투여단 체계입니다.",
         expert: "육군 25사단 시범여단(#194)을 시작으로 KCTC 전투실험과 대드론 통합(#196)을 거쳐 2040년 전 육군 전환을 추진하는 지상 MUM-T 핵심 구상입니다." },
-      { id: "seaghost", term: "Navy Sea GHOST", full: "네이비 씨 고스트 · 한국 해군 해양 유·무인 복합전투체계", cat: "플랫폼·체계", tag: "Navy Sea GHOST", sub: "c6", subLabel: "1-6 실전 운용 사례", cites: ["#185", "#264", "#234"],
+      { id: "seaghost", term: "Navy Sea GHOST", full: "네이비 씨 고스트 · 한국 해군 해양 유·무인 복합전투체계", cat: "플랫폼·체계", tag: "Navy Sea GHOST", sub: "c6", subLabel: "실전 운용 사례", cites: ["#185", "#264", "#234"],
         short: "3만t 유·무인 전력지휘함과 USV·UUV·함탑재 드론 통합 해양체계",
         easy: "유인 함정과 무인수상정·무인잠수정·해상 드론이 한 팀으로 기뢰 제거, 상륙작전, 대잠수함전을 수행하는 한국 해군의 미래 작전 체계입니다.",
         expert: "2030년대 후반 3만 톤급 유·무인 전력지휘함(#185), 옹진함 LLM AI 기뢰전(#264), 마라도함 드론 실험(#234), 10척 군집 USV(#230)를 포괄합니다." },
-      { id: "usvuuv", term: "USV · UUV · XLUUV", full: "무인수상정(USV) · 무인잠수정(UUV) · 초대형 XLUUV", cat: "플랫폼·체계", tag: "무인수상정(USV)", sub: "c6", subLabel: "1-6 실전 운용 사례", cites: ["#272", "#226", "#276"],
+      { id: "usvuuv", term: "USV · UUV · XLUUV", full: "무인수상정(USV) · 무인잠수정(UUV) · 초대형 XLUUV", cat: "플랫폼·체계", tag: "무인수상정(USV)", sub: "c6", subLabel: "실전 운용 사례", cites: ["#272", "#226", "#276"],
         short: "해상·수중에서 정찰·기뢰전·타격을 수행하는 무인 함정",
         easy: "물 위를 달리는 무인 보트(USV)와 바닷속을 잠항하는 무인 잠수함(UUV, 대형은 XLUUV)을 뜻합니다. 흑해에서 활약한 Magura나 해검-X, 50t급 MR-X가 대표적입니다.",
         expert: "한국 LIG 해검-X(#272)·ADD 50t급 MR-X(#189), 호주 고스트 샤크 XL-AUV(#226), 우크라이나 Magura V5/7(#276) 등 해양 비대칭 핵심 전력입니다." },
-      { id: "ugveod", term: "UGV · EOD (KR1)", full: "Unmanned Ground Vehicle · 폭발물탐지제거로봇", cat: "플랫폼·체계", tag: "UGV·무인차량", sub: "c5", subLabel: "1-5 6대 임무", cites: ["#270", "#271", "#225"],
+      { id: "ugveod", term: "UGV · EOD (KR1)", full: "Unmanned Ground Vehicle · 폭발물탐지제거로봇", cat: "플랫폼·체계", tag: "UGV·무인차량", sub: "c5", subLabel: "6대 임무", cites: ["#270", "#271", "#225"],
         short: "군수 수송·수색·폭발물 제거를 맡는 지상 무인차량 및 로봇",
         easy: "보병을 따라다니며 무거운 탄약·장비를 나르는 무인차량(아리온스멧)과 병사 대신 지뢰·폭발물을 제거하는 로봇(KR1)입니다.",
         expert: "2026년 양산계약에 돌입한 아리온스멧(국산화율 98%+, #270)과 2026년 3월 일선 배치된 국내 최초 로봇 무기체계 KR1(#271)이 대표적입니다." },
-      { id: "cuas", term: "C-UAS (천광)", full: "Counter-Unmanned Aircraft Systems · 대드론 및 레이저대공무기", cat: "플랫폼·체계", tag: "북한위협·대드론", sub: "c4", subLabel: "1-4 현대전장 패러다임 전환", cites: ["#234", "#258"],
+      { id: "cuas", term: "C-UAS (천광)", full: "Counter-Unmanned Aircraft Systems · 대드론 및 레이저대공무기", cat: "플랫폼·체계", tag: "북한위협·대드론", sub: "c4", subLabel: "현대전장 패러다임 전환", cites: ["#234", "#258"],
         short: "적 자폭·정찰 드론을 탐지하고 전자전·레이저로 무력화하는 방어체계",
         easy: "적의 값싼 드론 공격을 전파 방해(소프트킬)나 1회 발사 비용이 저렴한 레이저 무기 '천광'(하드킬)으로 1~2초 만에 격추하는 방어 체계입니다.",
         expert: "고비용 요격미사일 한계(#258)를 극복하기 위해 발진기 국산화로 국산화율 90%를 달성한 레이저대공무기 천광(격추 1~2초, #234)과 다층 대드론망을 구축 중입니다." },
 
       // 통신·획득·인증 (5)
-      { id: "linkk", term: "Link-K · LEO (PWSA)", full: "한국형 전술데이터링크(Link-K) 및 저궤도 위성통신", cat: "통신·획득·인증", tag: "전술통신·Link-K", sub: "c1", subLabel: "1-1 정의·원리", cites: ["#40", "#260"],
+      { id: "linkk", term: "Link-K · LEO (PWSA)", full: "한국형 전술데이터링크(Link-K) 및 저궤도 위성통신", cat: "통신·획득·인증", tag: "전술통신·Link-K", sub: "c1", subLabel: "정의·원리", cites: ["#40", "#260"],
         short: "육·해·공·우주를 잇는 실시간 디지털 전술 정보망",
         easy: "아군 전투기·함정·지상부대와 무인기가 암호화된 데이터와 위치를 실시간으로 주고받는 군용 초고속 무선망과 저궤도 우주 위성망입니다.",
         expert: "한국군 합동 전술데이터링크 Link-K(#40)와 미 우주군 PWSA 저궤도 광통신 위성 그물망(#260)을 결합해 가시선 외(BLOS) 다영역 연동을 구현합니다." },
-      { id: "blos", term: "BLOS · 항재밍", full: "Beyond Line-of-Sight · 적 전파방해(재밍) 대응 통신", cat: "통신·획득·인증", tag: "사이버보안·항재밍", sub: "c6", subLabel: "1-6 실전 운용 사례", cites: ["#179", "#238"],
+      { id: "blos", term: "BLOS · 항재밍", full: "Beyond Line-of-Sight · 적 전파방해(재밍) 대응 통신", cat: "통신·획득·인증", tag: "사이버보안·항재밍", sub: "c6", subLabel: "실전 운용 사례", cites: ["#179", "#238"],
         short: "지평선·산악 너머 원거리 통신 유지 및 전자전 방어 기술",
         easy: "산이나 지구 곡면에 가려 직선 전파가 닿지 않는 먼 거리에서도 위성·중계기로 연결을 유지하고, 적의 전파 방해 공격에도 끊기지 않게 지키는 기술입니다.",
         expert: "러 S-70 C2 상실 추정 격추(#179)처럼 전자전 재밍 하에서의 링크 단절을 방지하기 위해 FHSS·다중링크 자동 페일오버·지향성 안테나를 적용합니다." },
-      { id: "kmosa", term: "K-MOSA · A-GRA", full: "국방 개방형 모듈화 아키텍처 (K-MOSA / 미 A-GRA)", cat: "통신·획득·인증", tag: "AI·LLM 자율", sub: "c4", subLabel: "1-4 현대전장 패러다임 전환", cites: ["#221", "#237"],
+      { id: "kmosa", term: "K-MOSA · A-GRA", full: "국방 개방형 모듈화 아키텍처 (K-MOSA / 미 A-GRA)", cat: "통신·획득·인증", tag: "AI·LLM 자율", sub: "c4", subLabel: "현대전장 패러다임 전환", cites: ["#221", "#237"],
         short: "기체와 자율 SW·임무장비를 레고처럼 교체하는 개방형 표준",
         easy: "스마트폰 앱을 갈아 끼우듯, 무인기 몸체는 그대로 두고 정찰 카메라·전자전 장비·AI 소프트웨어를 빠르게 교체·업그레이드할 수 있는 표준 설계 방식입니다.",
         expert: "플랫폼 하드웨어와 자율 임무 SW를 분리해(미 공군 A-GRA · 한국 K-MOSA) 개발 주기를 1~2년으로 단축하고 다수 업체 기술 통합을 가속합니다." },
-      { id: "replicator", term: "Replicator (ADA2)", full: "미 국방부 전영역 저비용 소모성 자율체계 신속배치 구상", cat: "통신·획득·인증", tag: "국방예산·RFP", sub: "c4", subLabel: "1-4 현대전장 패러다임 전환", cites: ["#252", "#254", "#255"],
+      { id: "replicator", term: "Replicator (ADA2)", full: "미 국방부 전영역 저비용 소모성 자율체계 신속배치 구상", cat: "통신·획득·인증", tag: "국방예산·RFP", sub: "c4", subLabel: "현대전장 패러다임 전환", cites: ["#252", "#254", "#255"],
         short: "민간 기술 활용해 24개월 내 수천 대 드론을 신속 배치하는 전략",
         easy: "기존 10년씩 걸리던 무기 개발 방식 대신 민간 스타트업 기술을 적극 도입해 2년 안에 수천 대의 저비용 드론을 실전에 대량 배치하는 미국 전략입니다.",
         expert: "비전통 방산기업 75% 참여(#252)와 컨테이너형 범용 발사대(UCL, #255) 등을 통해 대량 소모전에 대응하는 미국 획득 패러다임 전환 사례입니다." },
-      { id: "airworth", term: "감항인증 · M&S (LVC)", full: "군용항공기 비행안전성 인증 및 디지털트윈(LVC) 검증", cat: "통신·획득·인증", tag: "감항인증·M&S", sub: "c2", subLabel: "1-2 자율등급(LOI)", cites: ["#51", "#239"],
+      { id: "airworth", term: "감항인증 · M&S (LVC)", full: "군용항공기 비행안전성 인증 및 디지털트윈(LVC) 검증", cat: "통신·획득·인증", tag: "감항인증·M&S", sub: "c2", subLabel: "자율등급(LOI)", cites: ["#51", "#239"],
         short: "AI·무인기가 실제 하늘에서 안전하게 날 수 있는지 검증하는 절차",
         easy: "AI가 조종하는 무인기가 추락하거나 오작동하지 않는지 가상 시뮬레이션(M&S)과 실제 비행시험으로 꼼꼼히 검증해 공식 비행 허가를 내주는 절차입니다.",
         expert: "방사청 한시적 감항인증 및 소형무인기 인증 간소화, AI 자율비행 소프트웨어 검증(RESSAC), 실기동-가상-구성(LVC) 디지털트윈 기반 안전 입증 체계입니다." }
@@ -11958,7 +12459,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
   const KR_SYSTEMS = {
     air: [
       {
-        id: "kf21", fallback: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",  photo: "https://cdn.defensetoday.kr/news/photo/202610/11008_32776_655.jpg", name: "KF-21 유인 통제기 (Block-III)", status: "체계개발 완료(Block-I/II)",
+        id: "kf21", fallback: "./assets/media/xq58_formation.webp",  photo: "https://cdn.defensetoday.kr/news/photo/202610/11008_32776_655.jpg", name: "KF-21 유인 통제기 (Block-III)", status: "체계개발 완료(Block-I/II)",
         specs: ["마하 1.8", "AESA 레이더", "유·무인 통제 허브"],
         easy: "한국형 초음속 전투기 KF-21이 향후 Block-III 단계에서 무인편대기를 지휘하는 공중 유인 통제기로 진화합니다.",
         expert: "Block-I/II 일반 양산과 별도로 공대지 추가무장(2027 상반기) 및 초수평선 LEO 데이터링크·개방형 임무컴퓨터 결합을 통해 1:N 편대 통제기로 확장됩니다.",
@@ -12008,7 +12509,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         peers: ["us_smet", "us_ugcrv"]
       },
       {
-        id: "sherpa", fallback: "https://breakingdefense.com/wp-content/uploads/sites/13/2024/07/rcv-3-scaled-e1721333341906-1024x577.jpg",  photo: "https://www.korea.kr/newsWeb/resources/attaches/2026.06/05/0605-9.jpg", name: "HR-셰르파 4세대 & EOD 로봇", status: "4세대 시제 / EOD 양산",
+        id: "sherpa", fallback: "./assets/media/ugv_rcv_ground.webp",  photo: "https://www.korea.kr/newsWeb/resources/attaches/2026.06/05/0605-9.jpg", name: "HR-셰르파 4세대 & EOD 로봇", status: "4세대 시제 / EOD 양산",
         specs: ["6×6 독립구동", "EOD 2,700억", "전군 전력화"],
         easy: "현대로템의 4세대 무인차량 HR-셰르파와 2,700억 원 규모 폭발물 탐지·제거 로봇이 위험 지대 작전을 대체합니다.",
         expert: "HR-셰르파 4세대 구매시험평가시제 공개(#197) 및 한화에어로스페이스 EOD 로봇 2027년 전군 전력화(#200), 다족보행로봇 시범배치(#201)가 병행됩니다.",
@@ -12046,7 +12547,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         peers: ["ua_magura", "au_shark"]
       },
       {
-        id: "mrx", fallback: "https://breakingdefense.com/wp-content/uploads/sites/13/2025/09/RAN_Ghost_Shark_XL-AUV_20250910ADF8654564_7428-e1757518856388.jpg",  photo: "https://s.bizhankook.com/attachments_webp_no_wm/2026/07/134953_no_wm_208abca3.webp", name: "초대형 무인잠수정 MR-X (XLUUV)", status: "실물 최초 공개 (2026.7)",
+        id: "mrx", fallback: "./assets/media/au_ghost_shark_auv.webp",  photo: "./assets/media/kr_mrx_uuv.webp", name: "초대형 무인잠수정 MR-X (XLUUV)", status: "실물 최초 공개 (2026.7)",
         specs: ["전장 20m·50톤급", "수소연료전지 45일", "모듈형 탑재창"],
         easy: "바닷속에서 45일간 은밀하게 작전하며 적 잠수함을 추적하고 기뢰를 부설하는 50톤급 초대형 무인잠수정입니다.",
         expert: "ADD·한화오션·한화시스템·LIG D&A 공동 개발(2022~2027.9), 능/수동 소나·AI 보조 잠망경·모듈형 전방 탑재창을 갖춘 한국 최초 XLUUV 기술실증기입니다.",
@@ -12058,7 +12559,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         peers: ["au_shark", "ua_magura"]
       },
       {
-        id: "carrier", fallback: "https://cdn.defensetoday.kr/news/photo/202608/10474_31995_3629.jpg",  photo: "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main", name: "3만 톤급 유·무인 전력지휘함", status: "국감 공식 보고 (2030s 후반)",
+        id: "carrier", fallback: "https://cdn.defensetoday.kr/news/photo/202608/10474_31995_3629.jpg",  photo: "./assets/media/kr_marado_drone.webp", name: "3만 톤급 유·무인 전력지휘함", status: "국감 공식 보고 (2030s 후반)",
         specs: ["3만 톤급", "무인기·헬기·USV", "3개 기동함대"],
         easy: "기존 경항모 대신 공중 드론, 해병대 헬기, 무인수상정을 한 배에서 통합 지휘하는 한국형 드론 지휘함입니다.",
         expert: "7조 원대 CVX 대신 추진되는 다목적 유·무인 전력지휘함(MuM-T Carrier)으로 독도·마라도함과 함께 3개 기동함대 해양 MUM-T 중추를 구성합니다.",
@@ -12309,7 +12810,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       id: "kr_kf21", domain: "공중", country: "한국", countryGroup: "한국", statusGroup: "개발·계획",
       name: "KF-21 보라매 유인 통제기 (Block-II/III)", status: "Block-I/II 완료 · MUM-T 확장",
       photo: "https://cdn.defensetoday.kr/news/photo/202610/11008_32776_655.jpg",
-      fallback: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
+      fallback: "./assets/media/xq58_formation.webp",
       specs: ["마하 1.8", "AESA 레이더", "Ku 지향성 링크"],
       missions: ["2. 유인호위·전자전", "4. 종심 정밀타격", "6. 통신중계·지휘"],
       controller: "본체 (단좌·복좌 유인 통제기)",
@@ -12492,7 +12993,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "kr_marado", domain: "해양", country: "한국", countryGroup: "한국", statusGroup: "시제·실증",
       name: "마라도함 드론·천광 레이저 & 군집 USV", status: "함상 드론·10척 군집 실증",
-      photo: "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
+      photo: "./assets/media/kr_marado_drone.webp",
       fallback: "https://cdn.defensetoday.kr/news/photo/202512/9801_23041_2155.jpg",
       specs: ["함상 이착함", "천광 국산화 90%", "10척 군집 USV"],
       missions: ["1. 선행 ISR", "2. 유인호위·전자전", "6. 통신중계·지휘"],
@@ -12510,7 +13011,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       id: "us_yfq42", domain: "공중", country: "미국", countryGroup: "미국", statusGroup: "시제·실증",
       name: "YFQ-42A Vengeance (GA-ASI) 미 공군 CCA", status: "내부무장창 AMRAAM 최초 실사격 (2026.12)",
       photo: "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
-      fallback: "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
+      fallback: "./assets/media/yfq44_fury_cca.webp",
       specs: ["미 공군 CCA 1기", "내부무장창 AMRAAM", "Emerald Flag LFE"],
       missions: ["2. 유인호위·전자전", "4. 종심 정밀타격"],
       controller: "F-22 (1차 지휘기) / F-35A / F-47",
@@ -12524,8 +13025,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "us_yfq44", domain: "공중", country: "미국", countryGroup: "미국", statusGroup: "시제·실증",
       name: "YFQ-44A Fury (Anduril) 미 공군 CCA", status: "에글린 기지 비행시험 (2026)",
-      photo: "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
-      fallback: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
+      photo: "./assets/media/yfq44_fury_cca.webp",
+      fallback: "./assets/media/xq58_formation.webp",
       specs: ["Lattice AI", "고아음속 기동", "모듈형 페이로드"],
       missions: ["1. 선행 ISR", "2. 유인호위·전자전", "4. 종심 정밀타격"],
       controller: "F-35A / F-22 / F-16",
@@ -12539,8 +13040,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "us_xq58", domain: "공중", country: "미국", countryGroup: "미국", statusGroup: "시제·실증",
       name: "XQ-58A 발키리 (AFRL Skyborg)", status: "F-22/F-35A 편대비행 실증",
-      photo: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
-      fallback: "https://media.defense.gov/2026/Jul/16/2003961977/1200/1200/0/260626-F-OC707-3003.JPG",
+      photo: "./assets/media/xq58_formation.webp",
+      fallback: "./assets/media/f16_venom_vista.webp",
       specs: ["활주로 불필요(RATO)", "항속 5,500km+", "GatewayONE"],
       missions: ["1. 선행 ISR", "3. 기만·방공제압", "6. 통신중계·지휘"],
       controller: "F-22 / F-35A / 미 해병대",
@@ -12554,8 +13055,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "us_venom", domain: "공중", country: "미국", countryGroup: "미국", statusGroup: "시제·실증",
       name: "VENOM F-16 AI 자율비행 테스트베드", status: "조종사 탑승 AI 자율시험 (2026)",
-      photo: "https://media.defense.gov/2026/Jul/16/2003961977/1200/1200/0/260626-F-OC707-3003.JPG",
-      fallback: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
+      photo: "./assets/media/f16_venom_vista.webp",
+      fallback: "./assets/media/xq58_formation.webp",
       specs: ["F-16 개조 6대", "비상시 인간 복귀", "CCA 두뇌 검증"],
       missions: ["2. 유인호위·전자전", "6. 통신중계·지휘"],
       controller: "비행시험 조종사 (안전 감시자)",
@@ -12584,8 +13085,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "us_mq25", domain: "해양", country: "미국", countryGroup: "미국", statusGroup: "시제·실증",
       name: "MQ-25A 스팅레이 함재 무인급유기", status: "초도비행·항모 통합 실증 (2026.4)",
-      photo: "https://media.defense.gov/2026/Apr/27/2003920184/1460/1280/0/260424-O-HP119-8397.JPG",
-      fallback: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
+      photo: "./assets/media/mq25_stingray.webp",
+      fallback: "./assets/media/xq58_formation.webp",
       specs: ["연료 6.8톤 공중급유", "항모 갑판 운용", "F-35C 작전반경 2배"],
       missions: ["1. 선행 ISR", "5. 군수·의무후송"],
       controller: "미 해군 항공모함 통제실 (UMCS)",
@@ -12615,7 +13116,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       id: "us_orca", domain: "해양", country: "미국", countryGroup: "미국", statusGroup: "시제·실증",
       name: "Boeing Orca XLUUV 초대형 무인잠수정", status: "태평양 1,000해리 자율항해",
       photo: "https://www.boeing.com/content/dam/boeing/v2/products/xluuv/xluuv-hero-mobile-expanded-1.jpg",
-      fallback: "https://breakingdefense.com/wp-content/uploads/sites/13/2025/09/RAN_Ghost_Shark_XL-AUV_20250910ADF8654564_7428-e1757518856388.jpg",
+      fallback: "./assets/media/au_ghost_shark_auv.webp",
       specs: ["전장 26m·50톤급", "항속 6,500해리", "수개월 장기 잠항"],
       missions: ["1. 선행 ISR", "3. 기만·방공제압", "4. 종심 정밀타격"],
       controller: "미 해군 함대 사령부 (간헐적 위성 교신)",
@@ -12631,7 +13132,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "au_mq28", domain: "공중", country: "호주", countryGroup: "호주", statusGroup: "시제·실증",
       name: "호주 MQ-28A 고스트 배트", status: "공대지 GBU-39 SDB 최초 투하 (2026.12)",
-      photo: "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
+      photo: "./assets/media/mq28_ghost_bat.webp",
       fallback: "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
       specs: ["모듈형 기수교체", "GBU-39 SDB 실투하", "Valiant Shield 2026"],
       missions: ["1. 선행 ISR", "2. 유인호위·전자전", "4. 종심 정밀타격"],
@@ -12646,7 +13147,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "au_ghostshark", domain: "해양", country: "호주", countryGroup: "호주", statusGroup: "실전·양산",
       name: "호주 Ghost Shark XL-AUV", status: "초도기 해군 인도 (2025~2026)",
-      photo: "https://breakingdefense.com/wp-content/uploads/sites/13/2025/09/RAN_Ghost_Shark_XL-AUV_20250910ADF8654564_7428-e1757518856388.jpg",
+      photo: "./assets/media/au_ghost_shark_auv.webp",
       fallback: "https://www.boeing.com/content/dam/boeing/v2/products/xluuv/xluuv-hero-mobile-expanded-1.jpg",
       specs: ["Anduril 공동개발", "은밀 해저 ISR", "타격 옵션 통합"],
       missions: ["1. 선행 ISR", "4. 종심 정밀타격"],
@@ -12677,7 +13178,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       id: "fr_rafale", domain: "공중", country: "프랑스", countryGroup: "프랑스", statusGroup: "개발·계획",
       name: "프랑스 라팔 F5 + nEUROn 계승 스텔스 UCAV", status: "개발 공식 출범 (2033 배치 목표)",
       photo: "https://www.twz.com/wp-content/uploads/2024/10/Rafale-and-nEUROn.jpg?quality=85&w=768",
-      fallback: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
+      fallback: "./assets/media/xq58_formation.webp",
       specs: ["nEUROn 기술 계승", "인간개입(HITL) 강조", "내부무장 스텔스"],
       missions: ["2. 유인호위·전자전", "4. 종심 정밀타격"],
       controller: "라팔 F5 유인 전투기",
@@ -12708,7 +13209,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "tr_kizilelma", domain: "공중", country: "튀르키예", countryGroup: "기타", statusGroup: "실전·양산",
       name: "튀르키예 바이락타르 크즐엘마 (키질레마) 무인전투기", status: "세계 최초 초도 3기 군 인도 (2026.11)",
-      photo: "https://www.airforce-technology.com/wp-content/uploads/sites/6/2024/03/Image-2-Bayraktar-Kizilelma-.jpg",
+      photo: "./assets/media/tr_kizilelma.webp",
       fallback: "https://www.twz.com/wp-content/uploads/2023/12/28/ANKA3-first-flight-drone.jpg?quality=85&w=768",
       specs: ["전장 14.5m·8.5톤", "MURAD AESA", "GÖKDOĞAN 공대공"],
       missions: ["2. 유인호위·전자전", "3. 기만·방공제압", "4. 종심 정밀타격"],
@@ -12753,7 +13254,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "cn_076", domain: "해양", country: "중국", countryGroup: "기타", statusGroup: "시제·실증",
       name: "중국 076형 쓰촨함 드론 강습상륙함 & GJ-11/21", status: "첫 해상 시운전 (2025~2026)",
-      photo: "https://www.naval-technology.com/wp-content/uploads/sites/15/2025/11/Sichuan-lead.jpg",
+      photo: "./assets/media/cn_type076_sichuan.webp",
       fallback: "https://www.twz.com/wp-content/uploads/2025/09/China-Jet-Fighter-Drone-parade.jpg",
       specs: ["전자기 사출기(EMALS)", "4만 톤급", "고정익 UCAV 탑재"],
       missions: ["1. 선행 ISR", "4. 종심 정밀타격", "6. 통신중계·지휘"],
@@ -12768,7 +13269,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     {
       id: "ru_s70", domain: "공중", country: "러시아", countryGroup: "기타", statusGroup: "시제·실증",
       name: "러시아 Su-70 (S-70) 오호트니크-B UCAV", status: "Su-57 편대 시험·우크라 전장 실전",
-      photo: "https://i.namu.wiki/i/KVKvDVLddoxfA7_4nUf8ktQz_MzFA8f_e689JDoLCVhMnHfu42wjmKyNI7QUZi_B82CbGvYG04PsilSqLU38dQ.webp",
+      photo: "./assets/media/ru_s70_okhotnik.webp",
       fallback: "https://www.twz.com/wp-content/uploads/2025/09/China-Jet-Fighter-Drone-parade.jpg",
       specs: ["20톤급 대형 전익", "Su-57 페어링", "내부무장창"],
       missions: ["1. 선행 ISR", "4. 종심 정밀타격"],
@@ -13640,7 +14141,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       ai: {
         num: "TECH 01", title: "AI 자율비행 & 피지컬 AI 통합 관제",
         photo: "https://cdn.defensetoday.kr/news/photo/202605/10210_31411_427.jpg",
-        fallback: "https://media.defense.gov/2026/Jul/16/2003961977/1200/1200/0/260626-F-OC707-3003.JPG",
+        fallback: "./assets/media/f16_venom_vista.webp",
         easy: "전투기나 지상 로봇이 사람처럼 주변 상황을 스스로 파악해 장애물을 피하고, 병사가 말이나 글(자연어)로 명령을 내리면 여러 대의 무인기가 알아서 역할을 나누어 움직이는 두뇌 기술입니다.",
         expert: "KAI K-AILOT·Shield AI Hivemind(우크라이나 GPS 재밍 실전 검증 V-BAT·X-BAT, #315·#316)·Anduril Lattice 등 항공 자율비행 소프트웨어와 현대로템·ADD의 자연어 기반 이종·다중 로봇 통합 관제(#292)가 결합됩니다. 중국 PLA의 AI 전영역 킬웹(#308)에 대응해 대전 ADD 국방AI센터(#284)가 민·군 합동으로 핵심 알고리즘을 총괄합니다.",
         kpis: [
@@ -13667,7 +14168,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       link: {
         num: "TECH 03", title: "전술 데이터링크(Link-K·Ku) & 저궤도 위성(LEO)",
-        photo: "https://media.defense.gov/2023/Jan/23/2003148314/1200/1200/0/230123-X-XX999-1001.JPG",
+        photo: "./assets/media/leo_sat_relay.webp",
         fallback: "https://www.darpa.mil/sites/default/files/styles/wide_816/public/ack619x316prog.jpg?itok=p3okhpoA",
         easy: "산이나 지평선 너머에 있는 무인기와도 끊기지 않고 대용량 영상·명령을 주고받기 위해, 지향성 전파(Ku 대역)와 우주 정찰·통신 위성을 하나로 묶는 신경망 기술입니다.",
         expert: "KF-21 Block-II에 2027년 조기 통합되는 Ku 대역 지향성 데이터링크(#283), 이기종 간 변환 게이트웨이(GatewayONE, #235), 425사업 및 2030년 소형·초소형 정찰위성 50~60기(30분 주기, #285)가 K-JADC2·KCCS 3단계(#286)로 통합됩니다.",
@@ -13915,7 +14416,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <strong style="font-size:14.2px; color:var(--ink);">🌐 연계 해외 동향 (${TECH_EXTRA[tState.activeTech].global.length}건)</strong>
-              <button type="button" class="pcat-pill" style="padding:3px 10px; font-size:11.8px;" data-jump-tab="global">5. 해외 동향 탭 →</button>
+              <button type="button" class="pcat-pill" style="padding:3px 10px; font-size:11.8px;" data-jump-tab="global">해외 동향 탭 →</button>
             </div>
             <div class="tech-mini-cards">
               ${TECH_EXTRA[tState.activeTech].global.map(g => `
@@ -13934,14 +14435,14 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <strong style="font-size:14.2px; color:var(--ink);">✈️ 적용·연계 주요 기종 (${TECH_EXTRA[tState.activeTech].platforms.length}종)</strong>
-              <button type="button" class="pcat-pill" style="padding:3px 10px; font-size:11.8px;" data-jump-tab="platforms">6. 주요기종 전체 →</button>
+              <button type="button" class="pcat-pill" style="padding:3px 10px; font-size:11.8px;" data-jump-tab="platforms">주요기종 전체 →</button>
             </div>
             <div class="tech-mini-cards">
               ${TECH_EXTRA[tState.activeTech].platforms.map(pid => {
                 const pl = ALL_PLATFORMS.find(x => x.id === pid);
                 if (!pl) return "";
                 return `
-                  <div class="tech-mini-plat" data-tech-plat="${pl.id}" title="클릭하면 6. 주요기종 상세로 이동">
+                  <div class="tech-mini-plat" data-tech-plat="${pl.id}" title="클릭하면 주요기종 상세로 이동">
                     <img src="${pl.photo}" referrerpolicy="no-referrer" alt="${escapeHtml(pl.name)}" onerror="if(this.src!=='${pl.fallback}')this.src='${pl.fallback}';" />
                     <div style="min-width:0;">
                       <div style="font-size:11px; font-weight:800; color:var(--indigo);">${escapeHtml(pl.country)} · ${escapeHtml(pl.domain)}</div>
@@ -14161,7 +14662,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       gov: {
         num: "POLICY 01 · 거버넌스",
         title: "국방부 직할 '국방드론본부(2026.11)' & 전군 AI·유무인 통합 지휘체계",
-        photo: "https://gonggam.korea.kr/gonggamFileDownload.es?fileName=20261127010838806.jpg&filePath1=main",
+        photo: "./assets/media/kr_marado_drone.webp",
         fallback: "https://www.korea.kr/newsWeb/resources/attaches/2026.06/05/0605-9.jpg",
         easy: "육·해·공군이 제각각 추진하던 드론·대드론 사업을 국방부 직할 '국방드론본부'로 통합하고, 총리실 전략추진단과 대전 국방AI센터가 연구·조달을 뒷받침하도록 2026년 11월 조직을 전면 개편했습니다.",
         expert: "기존 드론작전사령부를 해체·각 군 이관하는 대신 국방부 직할 국방드론본부(전투발전·전력혁신·통합소요 총괄, #211, #287)와 총리실 드론전략추진단(#234)을 출범시켰으며, 대전 ADD 국방AI센터(민간 100명·군 10명 합동, #284)가 국방혁신 4.0(#251)의 AI·MUM-T 기술 거버넌스를 담당합니다.",
@@ -14219,7 +14720,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         num: "POLICY 04 · 국제규범·윤리",
         title: "REAIM 2024 서울 행동청사진 & UN LAWS '인간 통제(HITL)' 원칙",
         photo: "https://upload.wikimedia.org/wikipedia/commons/a/a3/KAI_LAH-1_Miron_Armed_Helicopter_-_1.jpg",
-        fallback: "https://media.defense.gov/2021/Nov/16/2002893795/1200/1200/0/191217-F-UA265-0125.JPG",
+        fallback: "./assets/media/mq9_reaper.webp",
         easy: "AI가 스스로 사람을 공격하는 비윤리적 무기 사용을 막기 위해, 한국이 서울에서 주도한 국제 약속(REAIM)과 UN 규범에 맞춰 '최종 발사 결정은 반드시 인간이 내린다'는 원칙을 지킵니다.",
         expert: "2024년 9월 서울 REAIM 고위급회의에서 채택된 '행동청사진'(#243)은 군사 AI 전 수명주기에 걸친 인간 책임성과 국제인도법(IHL) 준수를 명시했으며, UN CCW GGE LAWS(#244)·ICRC(#249)·미 DoDD 3000.09(#154) 모두 치명적 무력 행사에서 '적절한 수준의 인간 판단(HITL)'을 요구합니다.",
         kpis: [
@@ -14521,8 +15022,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     const GLB_DATA = {
       us: {
         title: "미국 — 공군 CCA 복수 양산경쟁 · 해군 MQ-25A/Orca · Replicator",
-        photo: "https://media.defense.gov/2026/Jul/27/2003970666/-1/-1/0/260720-F-NV774-1023.JPG",
-        fallback: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
+        photo: "./assets/media/yfq44_fury_cca.webp",
+        fallback: "./assets/media/xq58_formation.webp",
         easy: "미국은 스텔스 전투기와 함께 싸우는 무인전투기(CCA) 2종을 동시에 시험 비행시키고 있으며, 항공모함 무인급유기(MQ-25A)와 초대형 무인잠수함(Orca)까지 육·해·공·우주를 전면 무인화하고 있습니다.",
         expert: "미 공군은 2026년 12월 YFQ-42A 내부무장창 AIM-120 AMRAAM 최초 실사격(#309)과 F-22·YFQ-44A의 Emerald Flag 대규모 실전통합·3:1~8:1 HMI 검증(#307)에 돌입했습니다. Shield AI는 우크라이나 GPS 재밍 환경에서 입증한 MQ-35 V-BAT(#315, 한국 LIG D&A 무장통합 #317)에 이어 활주로 불필요 VTOL 무인전투기 X-BAT 001 시제기를 공개(#316)했으며, 해군은 MQ-25A(#288)·Orca XLUUV 1,000해리 항해(#289)를 완수했습니다.",
         kpis: [{ label: "공군 CCA 실사격", val: "YFQ-42A AMRAAM · LFE" }, { label: "VTOL 자율", val: "MQ-35 V-BAT · X-BAT" }, { label: "해군·합동", val: "MQ-25A · Orca · Replicator" }],
@@ -14531,7 +15032,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       au: {
         title: "호주 — MQ-28A 고스트 배트 실사격 & Ghost Shark XL-AUV 3년 내 인도",
-        photo: "https://www.defence.gov.au/sites/default/files/styles/landscape_large/public/media-gallery/2025-03/20250326raaf8677648_0598%20%281%29.jpg?h=10d202d3&itok=RkJE0hdV",
+        photo: "./assets/media/mq28_ghost_bat.webp",
         fallback: "https://www.twz.com/wp-content/uploads/2026/12/MQ28-ghost-bat-release.jpg?quality=85",
         easy: "호주는 조기경보기(E-7A)와 짝을 이뤄 실제 폭탄과 미사일까지 쏘는 MQ-28A 고스트 배트를 선도 개발했고, 3년 만에 심해 스텔스 무인잠수정 고스트 샤크를 해군에 인도했습니다.",
         expert: "보잉 호주와 RAAF는 기수 모듈을 수 시간 내 교체하는 MQ-28A로 2026년 12월 최초의 공대지 GBU-39 SDB 정밀유도폭탄 투하와 Valiant Shield 2026 연합 실증을 완수(#240, #262, #310)하며 Block 2 양산에 진입했습니다. 해상에서는 안두릴과 Ghost Shark XL-AUV를 3년 만에 조기 인도했습니다(#226, #227).",
@@ -14552,7 +15053,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       fr: {
         title: "프랑스 — nEUROn 계승 라팔 F5 스텔스 UCAV & 인간개입(HITL) 명문화",
         photo: "https://www.twz.com/wp-content/uploads/2024/10/Rafale-and-nEUROn.jpg?quality=85&w=768",
-        fallback: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
+        fallback: "./assets/media/xq58_formation.webp",
         easy: "프랑스는 유럽 최초 스텔스 무인기 nEUROn의 170회 비행 경험을 이어받아, 차세대 라팔 F5 전투기와 함께 비행할 독자 스텔스 무인전투기 개발에 착수했습니다.",
         expert: "프랑스 국방조달청(DGA)과 다쏘는 2024년 10월 라팔 F5 짝꿍 UCAV 개발을 공식 출범(#160, #290)하며 조종사 '인간개입(HITL)' 원칙을 명시했습니다. 해양 분야에서는 Naval Group이 Euronaval 2026에서 Rampart 로켓·40기 드론군집(Swarm Box)·대드론(C-UAS) 모듈을 신속 교체하는 무장 USV 'Seaquest S'를 공개했습니다(#314).",
         kpis: [{ label: "유인 통제기", val: "라팔 F5 (2033 목표)" }, { label: "해양 무장 USV", val: "Seaquest S (40기 군집)" }, { label: "통제 원칙", val: "조종사 HITL 명문화" }],
@@ -14561,7 +15062,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       de: {
         title: "독일 — FCAS 대기 대신 Barracuda 기반 'U760 Ravenstorm' 조기 CCA 선회",
-        photo: "https://breakingdefense.com/wp-content/uploads/sites/13/2024/10/DSC04595-scaled.jpg",
+        photo: "./assets/media/ugv_smet_infantry.webp",
         fallback: "https://www.twz.com/wp-content/uploads/2024/10/Rafale-and-nEUROn.jpg?quality=85&w=768",
         easy: "독일은 2040년 차세대 전투기(FCAS)를 마냥 기다릴 수 없다는 공군 요구에 따라, 기존 고성능 Wingman 콘셉트를 접고 더 빠르게 배치할 수 있는 U760 Ravenstorm 무인편대기로 선회했습니다.",
         expert: "2024년 ILA 베를린에서 Airbus Wingman과 Helsing AI 협력을 추진했던 독일은(#162, #163), 2026년 11월 조기 도입 요구에 맞춰 Barracuda 기반 아음속 U760 Ravenstorm(내부무장 500kg)으로 선회했습니다(#301). 북유럽 스웨덴 Saab도 그리펜 E/F 연동용 로열 윙맨 A1(초음속 AI)·A2(내부무장)·A3 라인업을 공개하며 유럽 독자 CCA 경쟁이 본격화됐습니다(#313).",
@@ -14571,8 +15072,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       jp: {
         title: "일본 — 스바루 로열 윙맨 8기 납품 · 미일 AI/UAS 협약 · GCAP 2035",
-        photo: "https://media.defense.gov/2026/Jul/16/2003961977/1200/1200/0/260626-F-OC707-3003.JPG",
-        fallback: "https://media.defense.gov/2020/Dec/15/2002552179/1200/1200/0/201209-F-TH808-1008.JPG",
+        photo: "./assets/media/f16_venom_vista.webp",
+        fallback: "./assets/media/xq58_formation.webp",
         easy: "일본은 스바루가 방위성에 실험용 로열 윙맨 8기를 납품해 비행을 시험 중이며, 미국 국방부와 AI·무인기 공동개발 협약을 맺고 영국·이탈리아와 2035년 GCAP 전투기 개발을 병행하고 있습니다.",
         expert: "일본 방위성은 2023년 말 미 국방부와 로열 윙맨 AI·자율체계 공동연구 협약을 체결(#174)하고 스바루 실험용 윙맨 8기를 도입(#173)했으며, 영·일·이 3국 차세대 전투기 GCAP(2035 실전배치 목표, #158)과 연동되는 무인협업 전력을 구축 중입니다.",
         kpis: [{ label: "실험기 납품", val: "스바루 윙맨 8기" }, { label: "미일 협력", val: "AI·UAS 공동개발" }, { label: "차세대 전투기", val: "GCAP (2035 목표)" }],
@@ -14611,7 +15112,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       tr: {
         title: "튀르키예 — 크즐엘마(키질레마) 세계 최초 군 인도(2026.11) & ANKA-III · 국산 TF6000 엔진",
-        photo: "https://www.airforce-technology.com/wp-content/uploads/sites/6/2024/03/Image-2-Bayraktar-Kizilelma-.jpg",
+        photo: "./assets/media/tr_kizilelma.webp",
         fallback: "https://www.twz.com/wp-content/uploads/2023/12/28/ANKA3-first-flight-drone.jpg?quality=85&w=768",
         easy: "튀르키예는 2026년 11월 바이락타르 크즐엘마 초도 3기를 세계 최초로 군에 실전 인도하고 공대공 미사일 명중·유인기 협업까지 입증했으며, ANKA-III 50대+ 양산과 국산 TF6000 엔진 통합까지 빠르게 추진 중입니다.",
         expert: "바이카르 크즐엘마는 600회 시험비행 중 MURAD AESA+GÖKDOĞAN BVR 공대공 명중(2025.11), M-346 유·무인 편대비행(2026.5), JET-230·내부무장창 투하(2026.7)를 마치고 2026년 11월 초도 3기가 실전 인도됐습니다(#305, #306). 인도네시아 12+48기 수출 협약 및 2027년 국산 TF6000 엔진 통합(#302)으로 독자 생태계를 완성 중입니다.",
@@ -14621,7 +15122,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       cn: {
         title: "중국 — 076형 쓰촨함(취역 초읽기) · 16톤 드론모함 '구천' · J-20S/LDMF · 2035 지능화전",
-        photo: "https://www.naval-technology.com/wp-content/uploads/sites/15/2025/11/Sichuan-lead.jpg",
+        photo: "./assets/media/cn_type076_sichuan.webp",
         fallback: "https://theaviationist.com/wp-content/uploads/2025/12/China-Jiutian-Drone-1-860x484.jpg",
         easy: "중국은 전자기사출기로 스텔스 무인기(GJ-21)를 띄우는 4만 톤급 '076형 쓰촨함' 실전 취역을 앞두고 있으며, 소형 드론 100~200기를 공중 투하하는 16톤급 모함 '구천(Jiutian)', 복좌 스텔스 지휘기 J-20S, 유·무인 겸용 스텔스기(LDMF), 420톤 무인전투함 오르카까지 전 영역 무인화 로드맵을 초고속으로 전개 중입니다.",
         expert: "중국 해군은 2026년 10월 076형 쓰촨함에서 GJ-21 함재 스텔스 UCAV의 첫 EMALS 이착륙을 완수한 데 이어 전투서열 취역 초읽기에 돌입했고(#178, #291, #354), 420톤급 삼동선 무인전투함 JARI-USV-A 오르카(4면 레이더·VLS·헬기갑판)도 진수했습니다(#355). 공중에서는 2025년 12월 16톤급 군집 모함 '구천(Jiutian, 페이로드 6톤·100~200기 투하)' 초도비행(#352), J-20S 복좌 스텔스 지휘기(#176, #357) 및 2026 주하이 에어쇼 유·무인 겸용 경량 스텔스기(LDMF, #353)로 이어지며, 미 국방부 2025 CMPR은 PLA가 2027 '전략적 결승'·2035 '지능화전' AI 전영역 킬웹을 구축 중이라고 평가했습니다(#308, #356).",
@@ -14641,7 +15142,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       },
       ru: {
         title: "러시아 — ZALA-란셋 정찰·타격 페어링 · 루비콘 센터 · 광섬유/스타링크 FPV & S-70 교훈",
-        photo: "https://i.namu.wiki/i/KVKvDVLddoxfA7_4nUf8ktQz_MzFA8f_e689JDoLCVhMnHfu42wjmKyNI7QUZi_B82CbGvYG04PsilSqLU38dQ.webp",
+        photo: "./assets/media/ru_s70_okhotnik.webp",
         fallback: "https://www.twz.com/wp-content/uploads/2025/09/China-Jet-Fighter-Drone-parade.jpg",
         easy: "러시아는 대형 스텔스기 S-70이 통신 이상으로 아군에 격추되는 한계를 보였으나, 지상·전술 전선에서는 정찰드론(ZALA)과 자폭드론(란셋)을 실시간 짝짓고 재밍을 뚫는 광섬유 드론과 정예 루비콘 부대를 대량 투입하고 있습니다.",
         expert: "러시아는 ZALA 421-16E·Orlan 정찰기와 란셋(Lancet) 배회형 자폭탄의 실시간 정찰-타격 MUM-T 페어링을 전선에 상시 운용하며, 2025년 11월 무인체계군 창설·루비콘(Rubikon) 센터·스타링크 탑재 Molniya-2·광섬유 FPV 대규모 선도 투입(연 400만 대 규모, #304)을 전개 중입니다. 반면 S-70은 C2 상실 격추 교훈을 남겼습니다(#179, #293).",
@@ -14762,7 +15263,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         uaForce: "광섬유 FPV 드론 + Kropyva 정찰-포병 킬체인",
         ruForce: "Molniya-2 고정익 FPV(스타링크 탑재) + 포병 대드론망",
         impact: "우크라 광섬유 FPV가 전자전 재밍을 뚫고 러시아 벨고로드 포병 진지까지 킬존(Kill Zone)을 확장했고, Kropyva 앱 연동으로 표적 타격 시간을 10배 단축했습니다.",
-        jumpTab: "concept", jumpSub: "c6", jumpLabel: "1-6 실전사례 보기",
+        jumpTab: "concept", jumpSub: "c6", jumpLabel: "실전사례 보기",
         cites: ["#278", "#304"]
       },
       {
@@ -14771,7 +15272,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         uaForce: "고밀도 전술 방공·전자전(EW) 재밍 구역",
         ruForce: "Su-57 유인 스텔스기 + Su-70(S-70) 오호트니크-B UCAV",
         impact: "2024년 10월 러시아 20톤급 스텔스 무인전투기 S-70이 유인기 Su-57과의 C2 통제 링크 상실로 아군기에 의해 격추되며, 대형 MUM-T의 항재밍·자율복귀(Fail-safe) 필수성을 입증했습니다.",
-        jumpTab: "tech", jumpSub: "", jumpLabel: "3. 핵심기술(항재밍) 보기",
+        jumpTab: "tech", jumpSub: "", jumpLabel: "핵심기술(항재밍) 보기",
         cites: ["#179", "#293"]
       },
       {
@@ -14780,7 +15281,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         uaForce: "광섬유 FPV · 지상 보급/후송 UGV (부대 보급의 90%)",
         ruForce: "루비콘 첨단무인기술센터 · ZALA-란셋 페어링",
         impact: "2026년 3월 우크라 광섬유 FPV가 1,600만 달러 상당 러 Ka-52 공격헬기를 격추했고, 상시 드론 감시 하 유인 보급이 마비되자 지상 UGV가 전선 수송의 최대 90%(상반기 66,000회+)를 대체했습니다.",
-        jumpTab: "concept", jumpSub: "c4", jumpLabel: "1-4 비용비대칭 보기",
+        jumpTab: "concept", jumpSub: "c4", jumpLabel: "비용비대칭 보기",
         cites: ["#258", "#303", "#304"]
       },
       {
@@ -14789,7 +15290,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         uaForce: "고정익 모함드론(FPV 6기 투하·중계) + 무장 UGV",
         ruForce: "ZALA 421-16E/Orlan 정찰기 + 란셋 장거리 타격",
         impact: "우크라이나는 모함 드론이 FPV 6기를 싣고 적 후방에 투하·중계하는 공중 MUM-T와 킨부른 반도 무장 UGV를 실전 투입했고, 러시아는 ZALA-란셋 페어링으로 전선 후방 기갑·화력을 정밀 타격했습니다.",
-        jumpTab: "platforms", jumpSub: "", jumpLabel: "6. 주요기종 보기",
+        jumpTab: "platforms", jumpSub: "", jumpLabel: "주요기종 보기",
         cites: ["#303", "#304"]
       },
       {
@@ -14798,7 +15299,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         uaForce: "Magura V5 자폭 USV · Magura-7 (AIM-9 대공미사일)",
         ruForce: "러시아 흑해함대 함정 · 대드론 초계 헬기",
         impact: "저비용 스타링크 위성통제 무인수상정이 러시아 흑해함대 전력 약 1/3을 무력화해 세바스토폴 모항을 봉쇄했고, Magura-7은 해상에서 방공미사일로 적 헬기까지 격추하며 해전 판도를 바꿨습니다.",
-        jumpTab: "platforms", jumpSub: "", jumpLabel: "3. Magura 기종 보기",
+        jumpTab: "platforms", jumpSub: "", jumpLabel: "Magura 기종 보기",
         cites: ["#276", "#277", "#279"]
       }
     ];
@@ -14959,7 +15460,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             <div style="margin-top:12px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <strong style="font-size:13.5px; color:var(--ink);">관련 기종 상세 바로가기 (${d.platforms.length}종)</strong>
-                <button type="button" class="pcat-pill" style="padding:2px 9px; font-size:11.5px;" data-glb-jumptab="platforms">6. 주요기종 →</button>
+                <button type="button" class="pcat-pill" style="padding:2px 9px; font-size:11.5px;" data-glb-jumptab="platforms">주요기종 →</button>
               </div>
               <div class="tech-mini-cards">
                 ${d.platforms.map(pid => {
@@ -15175,7 +15676,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     let currentCite = "";
 
     const fbOverlay = document.getElementById("videoFallbackOverlay");
-    const fbThumb = document.getElementById("videoFallbackThumb");
+    const fbThumbWrap = document.getElementById("videoFallbackThumbWrap");
     const fbBtn = document.getElementById("videoFallbackPlayBtn");
 
     function hasValidHttpOrigin() {
@@ -15201,9 +15702,12 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         const originParam = encodeURIComponent(window.location.origin);
         frame.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&origin=${originParam}`;
       } else {
-        frame.src = "";
+        frame.src = "about:blank";
         frame.style.display = "none";
-        fbThumb.src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+        if (fbThumbWrap) {
+          const safeYt = encodeURIComponent(ytId);
+          fbThumbWrap.innerHTML = `<img referrerpolicy="no-referrer" id="videoFallbackThumb" src="https://i.ytimg.com/vi/${safeYt}/hqdefault.jpg" alt="YouTube 썸네일" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.32;" />`;
+        }
         fbBtn.href = watchUrl;
         fbOverlay.style.display = "flex";
       }
@@ -15212,7 +15716,8 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
     function closeVideo() {
       modal.classList.remove("open");
-      frame.src = "";
+      frame.src = "about:blank";
+      if (fbThumbWrap) fbThumbWrap.innerHTML = "";
       fbOverlay.style.display = "none";
     }
 
@@ -15300,7 +15805,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         <div class="nasa-footer-logo">K-MUM-T</div>
         <p class="nasa-footer-desc">한국형 유·무인 복합체계(MUM-T) 전략·기술 지식 포털. 공중·해상·지상 검증 아카이브, 로드맵, 핵심 기술, 해외 동향 및 기종 데이터를 단일 기준으로 추적합니다.</p>
         <div class="nasa-footer-meta mono">
-          <span>아카이브: <strong class="js-archive-count">453</strong>건</span>
+          <span>아카이브: <strong class="js-archive-count">468</strong>건</span>
           <span>갱신: <strong id="footerUpdatedAt">-</strong></span>
         </div>
       </div>
@@ -15309,19 +15814,20 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         <h3>포털 카테고리</h3>
         <ul>
           <li><button type="button" data-footer-nav="home:">홈</button></li>
-          <li><button type="button" data-footer-nav="concept:c1">1. MUM-T 개념</button></li>
-          <li><button type="button" data-footer-nav="domains:air">2. K-MUM-T 로드맵</button></li>
-          <li><button type="button" data-footer-nav="tech:ai">3. 핵심 기술</button></li>
+          <li><button type="button" data-footer-nav="concept:c1">MUM-T 개념</button></li>
+          <li><button type="button" data-footer-nav="domains:air">K-MUM-T 로드맵</button></li>
+          <li><button type="button" data-footer-nav="tech:ai">핵심 기술</button></li>
         </ul>
       </div>
 
       <div class="nasa-footer-col">
         <h3>분석 · 데이터</h3>
         <ul>
-          <li><button type="button" data-footer-nav="policy:gov">4. 정책·안보</button></li>
-          <li><button type="button" data-footer-nav="global:us">5. 해외 동향</button></li>
-          <li><button type="button" data-footer-nav="platforms:">6. MUM-T 주요기종</button></li>
-          <li><button type="button" data-footer-nav="archive:weekly">7. 아카이브 · 위클리</button></li>
+          <li><button type="button" data-footer-nav="policy:gov">정책·안보</button></li>
+          <li><button type="button" data-footer-nav="global:us">해외 동향</button></li>
+          <li><button type="button" data-footer-nav="platforms:">MUM-T 주요기종</button></li>
+          <li><button type="button" data-footer-nav="home:insight">전략 제언</button></li>
+          <li><button type="button" data-footer-nav="archive:weekly">아카이브 · 위클리</button></li>
         </ul>
       </div>
 
@@ -15337,7 +15843,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
     </div>
 
     <div class="nasa-footer-bottom">
-      <span class="mono">K-MUM-T KNOWLEDGE PORTAL · VERIFIED ARCHIVE (<span class="js-archive-count">453</span>)</span>
+      <span class="mono">K-MUM-T KNOWLEDGE PORTAL · VERIFIED ARCHIVE (<span class="js-archive-count">468</span>)</span>
       <button type="button" class="nasa-footer-top-btn" id="footerBackToTop">맨 위로 ↑</button>
     </div>
   </div>

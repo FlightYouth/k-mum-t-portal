@@ -20,23 +20,67 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 DEFAULT_PHOTOS = {
     "domestic": {
         "url": "https://image.newdaily.co.kr/site/data/img/2026/12/08/2026120850286_1.jpg",
-        "fallback": "https://i.ytimg.com/vi/QtYaD-GUjhw/hqdefault.jpg",
+        "fallback": "./assets/hero_mumt_tridomain.jpg",
         "alt": "K-MUM-T 국내 유·무인 복합체계 동향",
         "alt_en": "K-MUM-T Domestic Manned-Unmanned Teaming Systems",
     },
     "air": {
-        "url": "https://media.defense.gov/2026/Dec/11/2004044204/700/700/0/261210-F-BE826-1002.JPG",
-        "fallback": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
+        "url": "./assets/media/cca_flight_ops.webp",
+        "fallback": "./assets/media/multidomain_f35_cca.webp",
         "alt": "해외 공중 CCA 유·무인 협업 비행",
         "alt_en": "Global Air CCA Manned-Unmanned Flight",
     },
     "multidomain": {
-        "url": "https://media.defense.gov/2026/Dec/11/2004044205/1200/1200/0/201110-F-GA295-4924.JPG",
-        "fallback": "https://i.ytimg.com/vi/H6FAZspBjBQ/hqdefault.jpg",
+        "url": "./assets/media/multidomain_f35_cca.webp",
+        "fallback": "./assets/hero_mumt_tridomain.jpg",
         "alt": "다영역 유·무인 복합체계 작전",
         "alt_en": "Multi-Domain Manned-Unmanned Operations",
     },
 }
+
+OFFTOPIC_TERMS = (
+    "nasa administrator", "palpatine", "star wars", "sr-71", "blackbird",
+    "museum", "latest posts | page", "movie", "box office", "celebrity",
+)
+
+RELEVANCE_TERMS = (
+    "mum-t", "manned-unmanned", "cca", "drone", "drones", "uav", "uas", "usv", "uuv", "ugv",
+    "autonomous", "unmanned", "uncrewed", "mq-25", "mq-28", "x-bat", "v-bat", "yfq-",
+    "xq-58", "ghost bat", "ghost shark", "orca", "lowus", "kf-21", "teaming", "swarm",
+    "c-uas", "counter-uas", "loitering munition", "유무인", "유·무인", "무인편대기", "무인기", "드론",
+)
+
+
+def smart_truncate(text: str, limit: int) -> str:
+    """Truncate on whitespace boundaries so words are never cut mid-word."""
+    cleaned = " ".join((text or "").split())
+    if len(cleaned) <= limit:
+        return cleaned
+    cut = cleaned[:limit]
+    if " " in cut:
+        ws = cut.rsplit(" ", 1)[0].rstrip(".,;:·-—(")
+        if len(ws) >= int(limit * 0.5):
+            return ws + "…"
+    return cut.rstrip(".,;:·-—(") + "…"
+
+
+def is_offtopic_item(item: dict) -> bool:
+    title = (item.get("title") or "").lower()
+    return any(t in title for t in OFFTOPIC_TERMS)
+
+
+def mumt_relevance_score(item: dict) -> int:
+    title = (item.get("title") or "").lower()
+    tags = " ".join(item.get("tags") or []).lower()
+    if any(t in title for t in OFFTOPIC_TERMS):
+        return -10
+    score = 0
+    for term in RELEVANCE_TERMS:
+        if term in title:
+            score += 3
+        elif term in tags:
+            score += 1
+    return score
 
 TAG_EN = {
     "MUM-T 개념": "MUM-T Concept", "LOI·자율등급": "LOI / Autonomy", "인간-기계 협업(HMI)": "Human-Machine Teaming (HMI)",
@@ -142,24 +186,24 @@ def pick_links(items: list, lang: str = "ko") -> list:
             links.append({"label": label_en if lang == "en" else label_ko, "tab": tab, "sub": sub})
 
     if "국내동향" in topics or "KF-21" in tags:
-        add("2. K-MUM-T · 3군 로드맵 →", "2. K-MUM-T · Tri-Domain Roadmap →", "domains", "air")
+        add("K-MUM-T · 3군 로드맵 →", "K-MUM-T · Tri-Domain Roadmap →", "domains", "air")
     if "공군" in domains:
-        add("5. 해외 동향 · 미국 →", "5. Global Trends · United States →", "global", "us")
+        add("해외 동향 · 미국 →", "Global Trends · United States →", "global", "us")
     if "육군" in domains:
-        add("2. K-MUM-T · 육군 로드맵 →", "2. K-MUM-T · Army Roadmap →", "domains", "army")
+        add("K-MUM-T · 육군 로드맵 →", "K-MUM-T · Army Roadmap →", "domains", "army")
     if "해군" in domains:
-        add("2. K-MUM-T · 해군 로드맵 →", "2. K-MUM-T · Navy Roadmap →", "domains", "navy")
+        add("K-MUM-T · 해군 로드맵 →", "K-MUM-T · Navy Roadmap →", "domains", "navy")
     if "AI·LLM 자율" in tags:
-        add("3. 핵심 기술 · AI 자율 →", "3. Core Tech · AI Autonomy →", "tech", "ai")
+        add("핵심 기술 · AI 자율 →", "Core Tech · AI Autonomy →", "tech", "ai")
     if "북한위협·대드론" in tags:
-        add("4. 정책·안보 · 대드론(C-UAS) →", "4. Policy & Security · C-UAS →", "policy", "cuas")
+        add("정책·안보 · 대드론(C-UAS) →", "Policy & Security · C-UAS →", "policy", "cuas")
     if not links:
-        add("7. 아카이브 · 전체 검증 DB →", "7. Archive · Verified DB →", "archive", "db")
+        add("아카이브 · 전체 검증 DB →", "Archive · Verified DB →", "archive", "db")
     return links
 
 
 def build_theme_from_group(idx: int, label_ko: str, label_en: str, title_ko: str, title_en: str, items: list, photo_key: str):
-    items = sorted(items, key=lambda x: (x.get("date", ""), item_num(x)), reverse=True)
+    items = sorted(items, key=lambda x: (mumt_relevance_score(x), x.get("date", ""), item_num(x)), reverse=True)
     dates = sorted([x["date"] for x in items if x.get("date")])
     if dates and dates[0] == dates[-1]:
         d_ko = f"{dates[0].replace('-', '.')} · {len(items)}건"
@@ -193,7 +237,7 @@ def build_theme_from_group(idx: int, label_ko: str, label_en: str, title_ko: str
         "cites": cites,
         "photo": {
             "url": ph["url"], "fallback": ph["fallback"], "alt": ph["alt"],
-            "cap": f"{top.get('org', '')} · {top.get('title', '')[:60]} ({top.get('id', '')})",
+            "cap": f"{top.get('org', '')} · {smart_truncate(top.get('title', ''), 64)} ({top.get('id', '')})",
         },
     }
     theme_en = {
@@ -205,7 +249,7 @@ def build_theme_from_group(idx: int, label_ko: str, label_en: str, title_ko: str
         "cites": cites,
         "photo": {
             "url": ph["url"], "fallback": ph["fallback"], "alt": ph["alt_en"],
-            "cap": f"{top.get('org', '')} · {(top.get('title_en') or top.get('title', ''))[:65]} ({top.get('id', '')})",
+            "cap": f"{top.get('org', '')} · {smart_truncate(top.get('title_en') or top.get('title', ''), 68)} ({top.get('id', '')})",
         },
     }
     return theme_ko, theme_en
@@ -218,18 +262,18 @@ def generate_week_report(archive: list, year: int, week: int) -> dict:
     week_id = f"{year}-W{week:02d}"
     period_label = format_period_label(start_d, end_d)
 
-    week_items = [x for x in archive if x.get("date") and start_iso <= x["date"] <= end_iso]
+    week_items = [x for x in archive if x.get("date") and start_iso <= x["date"] <= end_iso and not is_offtopic_item(x)]
     if len(week_items) < 2:
         seen_ids = {x["id"] for x in week_items}
         added_items = [
             x for x in archive
-            if x.get("added_date") and start_iso <= x["added_date"] <= end_iso and x["id"] not in seen_ids
+            if x.get("added_date") and start_iso <= x["added_date"] <= end_iso and x["id"] not in seen_ids and not is_offtopic_item(x)
         ]
         week_items.extend(added_items)
     if not week_items:
-        week_items = sorted(archive, key=lambda x: (x.get("date", ""), item_num(x)), reverse=True)[:6]
+        week_items = sorted([x for x in archive if not is_offtopic_item(x)], key=lambda x: (x.get("date", ""), item_num(x)), reverse=True)[:6]
 
-    week_items = sorted(week_items, key=lambda x: (x.get("date", ""), item_num(x)), reverse=True)
+    week_items = sorted(week_items, key=lambda x: (mumt_relevance_score(x), x.get("date", ""), item_num(x)), reverse=True)
 
     domestic = [x for x in week_items if x.get("topic") == "국내동향" or x.get("category") in {"입찰·RFP", "정부 공식 문서", "국회·감사", "뉴스·전문매체"}]
     air_us = [x for x in week_items if x not in domestic and ("공군" in x.get("domains", []) or "해외 CCA·동향" in x.get("tags", []))]
@@ -253,12 +297,13 @@ def generate_week_report(archive: list, year: int, week: int) -> dict:
 
     themes_ko, themes_en, toc_ko, toc_en = [], [], [], []
     for idx, (lko, len_, tko, ten, grp_items, pkey) in enumerate(groups[:3], start=1):
-        th_ko, th_en = build_theme_from_group(idx, lko, len_, tko, ten, grp_items, pkey)
+        grp_sorted = sorted(grp_items, key=lambda x: (mumt_relevance_score(x), x.get("date", ""), item_num(x)), reverse=True)
+        th_ko, th_en = build_theme_from_group(idx, lko, len_, tko, ten, grp_sorted, pkey)
         themes_ko.append(th_ko)
         themes_en.append(th_en)
-        cite_str = ", ".join(x["id"] for x in grp_items[:3])
-        top_ko = " · ".join(x.get("title", "")[:42] for x in grp_items[:2])
-        top_en = " · ".join((x.get("title_en") or x.get("title", ""))[:46] for x in grp_items[:2])
+        cite_str = ", ".join(x["id"] for x in grp_sorted[:3])
+        top_ko = " · ".join(smart_truncate(x.get("title", ""), 48) for x in grp_sorted[:2])
+        top_en = " · ".join(smart_truncate(x.get("title_en") or x.get("title", ""), 52) for x in grp_sorted[:2])
         toc_ko.append({"num": f"Insight 0{idx}", "title": lko, "summary": f"{top_ko} ({cite_str})"})
         toc_en.append({"num": f"Insight 0{idx}", "title": len_, "summary": f"{top_en} ({cite_str})"})
 
