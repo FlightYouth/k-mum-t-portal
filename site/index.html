@@ -2721,6 +2721,10 @@ body.mode-expert .hub-expert-only { display: block; }
       border: 1px solid #CBD5E1;
       background: #EAF2FF;
     }
+    .glb-map-canvas {
+      position: relative;
+      width: 100%;
+    }
     .glb-map-bg {
       width: 100%;
       height: auto;
@@ -2803,6 +2807,7 @@ body.mode-expert .hub-expert-only { display: block; }
       vertical-align: middle;
     }
     .svg-flag.sm { width: 16px; height: 11px; }
+    .svg-flag svg { display: block; width: 100%; height: 100%; }
 
     .glb-map-box {
       background: linear-gradient(180deg, #F0F6FF 0%, #FFFFFF 100%);
@@ -6598,7 +6603,9 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
         width: 100% !important;
         max-width: 100% !important;
         max-height: none;
-        margin-top: 10px;
+        margin-top: 0;
+        border: none;
+        border-top: 2px solid var(--indigo);
         border-radius: 0 !important;
       }
 
@@ -6660,9 +6667,10 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       .insight-topic-grid.flip .insight-topic-media { order: 2; }
       .insight-q-grid { grid-template-columns: 1fr !important; }
       .pol-split { grid-template-columns: minmax(0, 1fr) !important; }
-      .glb-pin-btn { padding: 3px 5px; font-size: 10px; gap: 3px; min-height: 24px; }
-      .glb-pin-btn:not(.active) span { display: none; }
-      .glb-pin-btn .svg-flag.sm { width: 15px; height: 10px; }
+      .glb-pin-btn { padding: 3px 6px; font-size: 10.5px; gap: 4px; min-height: 24px; }
+      .glb-pin-btn.has-flag:not(.active) { padding: 3px 4px; gap: 0; }
+      .glb-pin-btn.has-flag:not(.active) .glb-pin-label { display: none; }
+      .glb-pin-btn .svg-flag.sm { width: 16px; height: 11px; }
     }
     @media (max-width: 767px) {
       .glb-country-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -16674,16 +16682,19 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
       worldMap.innerHTML = `
         <div class="glb-map-stage">
-          <img class="glb-map-bg" src="${WORLD_MAP_URI}" alt="글로벌 MUM-T 13개국 분포 세계지도" />
-          ${COUNTRIES.map(c => {
-            const on = c.id === gState.activeGlb;
-            return `
-              <button type="button" class="glb-pin-btn ${on ? "active" : ""}" data-glb-pin="${c.id}" style="left:${c.xp}%; top:${c.yp}%;">
-                ${flagIcon(c.id, true)}
-                <span>${c.name}</span>
-              </button>
-            `;
-          }).join("")}
+          <div class="glb-map-canvas">
+            <img class="glb-map-bg" src="${WORLD_MAP_URI}" alt="글로벌 MUM-T 13개국 분포 세계지도" />
+            ${COUNTRIES.map(c => {
+              const on = c.id === gState.activeGlb;
+              const hasFlag = !!FLAG_SVGS[c.id];
+              return `
+                <button type="button" class="glb-pin-btn ${on ? "active" : ""} ${hasFlag ? "has-flag" : ""}" data-glb-pin="${c.id}" style="left:${c.xp}%; top:${c.yp}%;">
+                  ${flagIcon(c.id, true)}
+                  <span class="glb-pin-label">${c.name}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
           ${(() => {
             if (!gState.showMapPop) return "";
             const c = sel;
