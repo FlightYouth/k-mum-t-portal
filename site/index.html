@@ -5391,6 +5391,82 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       color: #000000;
       border-color: #FFFFFF;
     }
+    .nasa-footer-credit {
+      padding: 16px 0;
+      border-bottom: 1px solid #26262c;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      word-break: keep-all;
+    }
+    .nasa-footer-credit-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #a1a1aa;
+    }
+    .nasa-footer-org-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .nasa-footer-org-logo {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+    .nasa-footer-org-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 18px;
+      padding: 0 5px;
+      border: 1px solid #3f3f46;
+      background: #111114;
+      color: #d4d4d8;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .nasa-footer-credit-op {
+      white-space: nowrap;
+    }
+    .nasa-footer-credit-strong {
+      color: #d4d4d8;
+      font-weight: 600;
+    }
+    .nasa-footer-credit-sep {
+      color: #52525b;
+      user-select: none;
+    }
+    .nasa-footer-credit-mail {
+      color: #d4d4d8;
+      text-decoration: none;
+      border-bottom: 1px solid #52525b;
+      padding-bottom: 1px;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nasa-footer-credit-mail:hover {
+      color: #FFFFFF;
+      border-bottom-color: #FFFFFF;
+      text-decoration: none;
+    }
+    .nasa-footer-disclaimer {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: #71717a;
+      max-width: 100ch;
+    }
 
     /* === Frameless NASA Open Styling for Tabs 1–7 === */
     .view-panel:not(#panel-home) .sec-head {
@@ -5481,8 +5557,6 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
 
     /* === Responsive Breakpoints (1280px+, 1180px, 900px, 720px, 390px) === */
     @media (max-width: 1180px) {
-      .nav-tabs.nasa-quick-nav { display: none !important; }
-      .nasa-search-form input { width: 170px; }
       .nasa-mega-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nasa-mega-col { border-bottom: 1px solid #26262c; }
       .nasa-mega-col:nth-child(2n) { border-right: none; }
@@ -6386,46 +6460,347 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
       border-top: 1px solid #243042;
     }
 
-    @media (max-width: 1340px) {
-      .topbar-inner.nasa-header-inner { padding: 0 22px !important; gap: 12px !important; }
+    /* === v8 Unified All-Form-Factor Responsive Architecture (4-Tier Width + Short-Height Axis) === */
+    :root { --hdr-h: 86px; }
+    .topbar.nasa-header { height: var(--hdr-h); }
+    .topbar-inner.nasa-header-inner {
+      width: 100% !important;
+      min-height: var(--hdr-h);
+      padding: 0 32px;
+      gap: 20px;
+    }
+    .nasa-mega-menu {
+      top: var(--hdr-h);
+      max-height: calc(100vh - var(--hdr-h));
+      max-height: calc(100dvh - var(--hdr-h));
+    }
+    .pcat-compare-table thead th { top: var(--hdr-h); }
+    .insight-topic-band { scroll-margin-top: var(--hdr-h); }
+    .band-slate { scroll-margin-top: calc(var(--hdr-h) + 10px); }
+
+    /* P0: prevent .pol-split & .ctx-vid-btn overflow clipping on narrow viewports (e.g. 360px) */
+    .pol-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+    .pol-split > * { min-width: 0; }
+    .ctx-vid-btn { max-width: 100%; white-space: normal; word-break: keep-all; }
+    .tech-mini-plat { min-width: 0; max-width: 100%; overflow: hidden; }
+    .tech-mini-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* Drawer & modal dynamic viewport height safety */
+    aside.drawer#evidenceDrawer {
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-height: 100vh !important;
+      max-height: 100dvh !important;
+    }
+    .drawer-close { min-width: 38px; min-height: 36px; padding: 6px 12px; }
+    .drawer-filter-pill { min-height: 36px; height: auto; padding: 6px 12px; }
+    .video-modal { padding: 16px; overflow-y: auto; }
+    .video-modal-dialog {
+      width: 100%;
+      max-width: min(960px, calc((100dvh - 140px) * 16 / 9));
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    .home-prev-dialog { max-height: 88dvh; overflow-y: auto; }
+    .glb-map-popover { max-height: calc(100% - 16px); overflow-y: auto; }
+
+    /* Tier 4: Small/Standard Desktop & Landscape Tablet (>= 1024px) */
+    @media (min-width: 1024px) {
+      .nav-tabs.nasa-quick-nav { display: flex !important; }
+      .insight-q-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .insight-roadmap-pills { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+      .nasa-footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1.2fr !important; }
+      .kmap-wrap { display: block !important; }
+      .kmap-mobile { display: none !important; }
+    }
+    @media (max-width: 1340px) and (min-width: 1024px) {
+      .topbar-inner.nasa-header-inner { padding: 0 22px; gap: 12px; }
       .nav-tabs.nasa-quick-nav .nav-tab { padding: 0 9px !important; font-size: 13.5px !important; }
     }
-    @media (max-width: 1100px) {
+    @media (max-width: 1180px) and (min-width: 1024px) {
+      .topbar-inner.nasa-header-inner { padding: 0 18px; gap: 8px; }
+      .brand-logo-img { width: 34px; height: 34px; }
+      .brand.nasa-brand .brand-title { font-size: 15.5px !important; }
+      .brand.nasa-brand .brand-sub { font-size: 10px !important; }
+      .nasa-explore-btn { padding: 0 11px !important; font-size: 13px; gap: 5px; }
+      .nav-tabs.nasa-quick-nav { gap: 1px !important; }
+      .nav-tabs.nasa-quick-nav .nav-tab { padding: 0 7px !important; font-size: 12.5px !important; }
+      .nasa-drawer-btn { padding: 0 10px; font-size: 12.5px; gap: 4px; }
+      .nasa-mega-col:nth-child(odd) { padding-left: 0; }
+      .nasa-mega-col:nth-child(even) { padding-right: 0; }
+      .nasa-footer-grid { grid-template-columns: 1.35fr 1fr 1fr 1.15fr !important; gap: 24px; }
+    }
+
+    /* Tier 3: Foldable & Tablet (600px ~ 1023px) */
+    @media (max-width: 1023px) {
+      :root { --hdr-h: 72px; }
+      .topbar-inner.nasa-header-inner { padding: 0 24px; gap: 12px; }
+      .nasa-container { padding: 0 24px; }
+      .nasa-panel-body { padding: 28px 24px 60px !important; }
       .nav-tabs.nasa-quick-nav { display: none !important; }
-      .insight-roadmap-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 960px) {
-      .insight-topic-grid,
-      .insight-teaser-grid { grid-template-columns: 1fr; gap: 24px; }
-      .insight-topic-grid.flip .insight-topic-copy { order: 1; }
-      .insight-topic-grid.flip .insight-topic-media { order: 2; }
-    }
-    @media (max-width: 860px) {
+      .brand-logo-img { width: 36px !important; height: 36px !important; }
+      .brand.nasa-brand .brand-title { font-size: 16.5px !important; }
+      .brand.nasa-brand .brand-sub { display: block !important; font-size: 10.5px !important; }
+      .nasa-explore-btn { height: 42px; padding: 0 14px !important; font-size: 13.5px; }
+      .nasa-drawer-btn { height: 42px; padding: 0 14px; font-size: 13px; gap: 6px; }
+      .nasa-drawer-btn-lbl { display: inline !important; }
+
+      .nasa-mega-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .nasa-mega-col {
+        padding: 18px 20px 10px !important;
+        border-right: 1px solid #26262c !important;
+        border-bottom: 1px solid #26262c !important;
+      }
+      .nasa-mega-col:nth-child(odd) { padding-left: 0 !important; }
+      .nasa-mega-col:nth-child(even) { padding-right: 0 !important; border-right: none !important; }
+
+      .home-hero.nasa-hero,
+      .nasa-hero-inner { min-height: clamp(410px, 50dvh, 520px); }
+      .nasa-hero-inner { padding-top: 40px; }
+      .home-hero.nasa-hero h1.nasa-display-h1 {
+        font-size: clamp(38px, 5.8vw, 52px) !important;
+        line-height: 1.1 !important;
+      }
+      .nasa-hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .nasa-hs-col { padding: 12px 14px !important; border-right: 1px solid rgba(255, 255, 255, 0.16); }
+      .nasa-hs-col:nth-child(2n) { border-right: none; }
+      .nasa-hs-col:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+
+      .wr-iso-meta-bar {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .wr-iso-cell { border-right: 1px solid #e2e2e7; border-bottom: none; }
+      .wr-iso-cell:nth-child(2n) { border-right: none; }
+      .wr-iso-cell:nth-child(-n+2) { border-bottom: 1px solid #e2e2e7; }
+
+      .nasa-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .nasa-dark-card {
+        padding: 22px 18px !important;
+        border-right: 1px solid #2d2d35 !important;
+        border-bottom: 1px solid #2d2d35 !important;
+      }
+      .nasa-dark-card:nth-child(odd) { padding-left: 0 !important; }
+      .nasa-dark-card:nth-child(even) { border-right: none !important; padding-right: 0 !important; }
+      .nasa-qnav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .pcat-grid,
+      .archive-grid,
+      .sys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .glb-country-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+      .insight-roadmap-pills {
+        display: flex !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-left: 1px solid #243042;
+        border-top: 1px solid #243042;
+      }
+      .insight-rm-pill { flex: 0 0 auto; min-width: 158px; white-space: nowrap; }
+
+      .glb-map-popover {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none;
+        margin-top: 10px;
+        border-radius: 0 !important;
+      }
+
+      .pcat-toolbar { padding: 12px 14px; gap: 8px; }
+      .pcat-filter-row {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+      .pcat-filter-row > * { flex-shrink: 0; }
+      .pcat-search { min-width: 0 !important; width: 100%; max-width: none !important; }
+
+      .pcat-compare-box { padding: 14px !important; }
+      .pcat-compare-box::after {
+        content: "← 비교표 좌우·상하 스크롤 가능 →";
+        display: block;
+        margin-top: 8px;
+        font-family: var(--ff-mono);
+        font-size: 12px;
+        color: #52525b;
+        text-align: right;
+      }
       .pcat-compare-scroll {
-        overflow: auto;
-        max-height: 74vh;
+        overflow: auto !important;
+        max-height: 70dvh;
         -webkit-overflow-scrolling: touch;
       }
-      .pcat-compare-table thead th {
-        top: 0 !important;
+      .pcat-compare-table { min-width: 560px; }
+      .pcat-compare-table thead th { top: 0 !important; min-width: 150px; }
+      .pcat-compare-table thead th:first-child { min-width: 96px; width: 96px; }
+      .pcat-compare-table tbody th { position: sticky; left: 0; z-index: 12; width: 96px; }
+
+      aside.drawer#evidenceDrawer { width: min(420px, 88vw) !important; max-width: 88vw !important; }
+
+      .nasa-footer { padding: 44px 0 28px; }
+      .nasa-footer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 28px 24px !important;
+        padding-bottom: 28px !important;
       }
-      .pcat-compare-table tbody th {
-        position: sticky;
-        left: 0;
-        z-index: 12;
+      .nasa-footer-brand {
+        grid-column: 1 / -1 !important;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #26262c;
+      }
+      .nasa-footer-desc { max-width: 68ch; }
+      .nasa-footer-top-btn { min-height: 42px; padding: 0 18px; }
+    }
+
+    /* Intermediate Foldable Sub-Breaks */
+    @media (max-width: 959px) {
+      .kmap-wrap { display: none !important; }
+      .kmap-mobile { display: block !important; }
+      .insight-topic-grid,
+      .insight-teaser-grid { grid-template-columns: 1fr !important; gap: 24px; }
+      .insight-topic-grid.flip .insight-topic-copy { order: 1; }
+      .insight-topic-grid.flip .insight-topic-media { order: 2; }
+      .insight-q-grid { grid-template-columns: 1fr !important; }
+      .pol-split { grid-template-columns: minmax(0, 1fr) !important; }
+      .glb-pin-btn { padding: 3px 5px; font-size: 10px; gap: 3px; min-height: 24px; }
+      .glb-pin-btn:not(.active) span { display: none; }
+      .glb-pin-btn .svg-flag.sm { width: 15px; height: 10px; }
+    }
+    @media (max-width: 767px) {
+      .glb-country-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .wr-src-table-wrap::before {
+        content: "← 표 좌우 스크롤 →";
+        display: block;
+        margin-bottom: 8px;
+        font-family: var(--ff-mono);
+        font-size: 12px;
+        color: #52525b;
       }
     }
-    @media (max-width: 680px) {
-      .nasa-panel-body { padding: 24px 18px 56px !important; }
+
+    /* Tier 2 & Tier 1: Wide/Standard & Compact Mobile (<= 599px / <= 399px) */
+    @media (max-width: 599px) {
+      :root { --hdr-h: 64px; }
+      .topbar-inner.nasa-header-inner { padding: 0 16px; gap: 8px; }
+      .nasa-container { padding: 0 16px; }
+      .nasa-panel-body { padding: 20px 16px 48px !important; }
       .brand-logo-img { width: 32px !important; height: 32px !important; }
       .brand.nasa-brand .brand-title { font-size: 15px !important; }
       .brand.nasa-brand .brand-sub { display: none !important; }
-      .nasa-drawer-btn { padding: 0 10px; height: 36px; gap: 4px; }
-      .nasa-drawer-btn-lbl { display: none; }
-      .insight-roadmap-pills { grid-template-columns: 1fr; }
-      .insight-topic-band { padding: 42px 0; }
-      .sec-hero-inner { padding-top: 32px; padding-bottom: 24px; }
+      .nasa-explore-btn { height: 42px; padding: 0 11px !important; font-size: 13px; gap: 5px; }
+      .nasa-drawer-btn { height: 42px; padding: 0 10px; gap: 4px; }
+      .nasa-drawer-btn-lbl { display: none !important; }
+
+      .nasa-mega-grid { grid-template-columns: 1fr !important; }
+      .nasa-mega-col { padding: 14px 0 !important; border-right: none !important; }
+
+      .home-hero.nasa-hero,
+      .nasa-hero-inner { min-height: clamp(380px, 52dvh, 450px); }
+      .nasa-hero-inner { padding-top: 26px; }
+      .nasa-hero-content { padding-bottom: 20px; }
+      .home-hero.nasa-hero h1.nasa-display-h1 {
+        font-size: clamp(30px, 8.2vw, 38px) !important;
+        line-height: 1.12 !important;
+      }
+
+      .nasa-grid-4,
+      .nasa-qnav-grid,
+      .pcat-grid,
+      .archive-grid,
+      .sys-grid { grid-template-columns: 1fr !important; }
+      .nasa-dark-card { padding: 18px 0 !important; border-right: none !important; }
+      .pol-tabs,
+      .tech-rm-grid,
+      .tech-kpi-row,
+      .tech-mini-cards { grid-template-columns: minmax(0, 1fr) !important; }
+
+      .arch-subtabs,
+      .subnav-bar {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+      }
+      .arch-subtab,
+      .subnav-btn { flex-shrink: 0; white-space: nowrap; min-height: 40px; }
+
+      .insight-topic-band { padding: 40px 0; }
       .insight-topic-drawer-btn { margin-left: 0; }
+      aside.drawer#evidenceDrawer { width: 92vw !important; max-width: 92vw !important; }
+
+      .nasa-footer { padding: 36px 0 24px; }
+      .nasa-footer-grid { grid-template-columns: 1fr !important; gap: 22px !important; }
+      .nasa-footer-brand { padding-bottom: 18px; }
+      .nasa-footer-credit { padding: 14px 0; gap: 8px; }
+      .nasa-footer-credit-main { font-size: 11.5px; gap: 4px 6px; }
+      .nasa-footer-disclaimer { font-size: 11px; line-height: 1.6; }
+      .nasa-footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 16px; }
+      .nasa-footer-top-btn { min-height: 42px; }
+    }
+    @media (max-width: 399px) {
+      .topbar-inner.nasa-header-inner { padding: 0 12px; gap: 6px; }
+      .nasa-container { padding: 0 14px; }
+      .nasa-panel-body { padding: 18px 14px 44px !important; }
+      .brand.nasa-brand .brand-title { font-size: 14.5px !important; }
+      .nasa-explore-btn { padding: 0 9px !important; font-size: 12.5px; }
+      .nasa-drawer-btn { padding: 0 8px; font-size: 12px; }
+    }
+
+    /* Short-Height Auxiliary Axis (Fold8 Wide Cover/Landscape, 360x740, 1280x720) */
+    @media (max-height: 740px) {
+      :root { --hdr-h: 62px; }
+      .home-hero.nasa-hero,
+      .nasa-hero-inner { min-height: clamp(320px, 50dvh, 430px) !important; }
+      .nasa-hero-inner { padding-top: 22px !important; }
+      .nasa-hero-content { padding-bottom: 16px !important; }
+      .home-hero.nasa-hero .nasa-kicker { margin-bottom: 10px; }
+      .home-hero.nasa-hero h1.nasa-display-h1 {
+        font-size: clamp(28px, 5.2vw, 48px) !important;
+        margin-bottom: 10px !important;
+      }
+      .home-hero.nasa-hero .nasa-hero-lead {
+        margin-bottom: 16px !important;
+        font-size: 14.5px !important;
+        line-height: 1.55 !important;
+      }
+      .nasa-cta-primary,
+      .nasa-cta-secondary { height: 42px; }
+      .nasa-hs-col { padding: 10px 14px !important; }
+      .nasa-sec-hero { min-height: clamp(160px, 23dvh, 210px) !important; }
+      .sec-hero-inner { padding-top: 20px !important; padding-bottom: 18px !important; gap: 12px; }
+      h1.sec-hero-h1 { font-size: clamp(26px, 3.6vw, 40px) !important; margin-bottom: 6px !important; }
+      .sec-hero-sub { font-size: 13.5px; line-height: 1.5; }
+      .insight-roadmap-strip { padding: 12px 0 !important; }
+      .insight-thesis-line { font-size: 13.5px !important; margin-bottom: 10px !important; line-height: 1.5 !important; }
+      .insight-rm-pill { padding: 8px 12px !important; font-size: 12.5px !important; }
+      aside.drawer#evidenceDrawer .drawer-head { padding: 10px 14px; }
+      aside.drawer#evidenceDrawer .drawer-tools { padding: 8px 14px; gap: 6px; }
+      aside.drawer#evidenceDrawer .drawer-search-input { height: 34px; }
+      aside.drawer#evidenceDrawer .drawer-filter-pill { min-height: 30px; padding: 4px 10px; }
+      aside.drawer#evidenceDrawer .drawer-foot { padding: 8px 14px; }
+      .pcat-compare-table thead th { padding: 8px 10px !important; }
+      .pcat-cmp-thumb { height: 56px !important; }
+      .pcat-cmp-head-card { gap: 4px; }
+      .pcat-cmp-name { font-size: 12.5px; }
+      .video-modal { padding: 10px; }
+      .video-modal-head { padding: 10px 14px; }
+      .video-modal-foot { padding: 8px 14px; }
+      .video-modal-dialog { max-width: min(920px, calc((100dvh - 108px) * 16 / 9)); }
+    }
+    @media (min-width: 1024px) and (max-height: 740px) {
+      :root { --hdr-h: 68px; }
+    }
+
+    /* Coarse Pointer Touch Targets */
+    @media (pointer: coarse) {
+      .insight-cite-btn { min-height: 30px; padding: 4px 8px; display: inline-flex; align-items: center; }
+      .wr-cite-chip { min-height: 28px; padding: 4px 9px; display: inline-flex; align-items: center; }
+      .insight-topic-drawer-btn { min-height: 36px; }
+      .pcat-pill { min-height: 36px; }
     }
   </style>
 </head>
@@ -16322,7 +16697,7 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
             const isExpert = state.depth === "expert";
             const summaryTxt = (isExpert ? d.expert : d.easy).slice(0, 92) + "…";
             const leftPos = c.xp > 62 ? (c.xp - 26) : (c.xp < 25 ? (c.xp + 4) : (c.xp + 2));
-            const topPos = c.yp > 58 ? Math.max(8, c.yp - 44) : Math.min(48, c.yp + 5);
+            const topPos = c.yp > 58 ? Math.max(6, c.yp - 46) : Math.min(38, c.yp + 4);
             return `
               <div class="glb-map-popover" style="left:${Math.max(2, Math.min(64, leftPos))}%; top:${topPos}%;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -16816,6 +17191,21 @@ body.dark-mode .pcat-vid-tag { color:#F87171; }
           <li><a href="https://github.com/FlightYouth/k-mum-t-portal" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a></li>
         </ul>
       </div>
+    </div>
+
+    <div class="nasa-footer-credit" aria-label="제작자 정보 및 아카이브 안내">
+      <div class="nasa-footer-credit-main">
+        <span class="nasa-footer-org-wrap">
+          <!-- 연세대 로고 파일(site/assets/logo-yonsei.png) 추가 시 아래 배지를 교체: <img class="nasa-footer-org-logo" src="./assets/logo-yonsei.png" alt="연세대학교 로고" width="18" height="18"> -->
+          <span class="nasa-footer-org-badge" title="연세대학교 로고 자리 표시자 (site/assets/logo-yonsei.png)">연세</span>
+          <span>연세대학교 공학대학원 방위산업혁신공학과 (2025학번)</span>
+        </span>
+        <span class="nasa-footer-credit-sep" aria-hidden="true">·</span>
+        <span class="nasa-footer-credit-op">제작·운영: <strong class="nasa-footer-credit-strong">FlightYouth</strong></span>
+        <span class="nasa-footer-credit-sep" aria-hidden="true">·</span>
+        <a class="nasa-footer-credit-mail" href="mailto:daniel.yoon@yonsei.ac.kr">daniel.yoon@yonsei.ac.kr</a>
+      </div>
+      <p class="nasa-footer-disclaimer">본 사이트는 공개된 자료(Open Source)를 기반으로 요약·연결한 비영리·학술 연구 목적의 아카이브입니다. 모든 원문 자료의 저작권 및 판권은 각 원출처에 있으며, 내용 수정이나 게시 중단을 원하실 경우 위 이메일로 연락해 주시면 즉시 조치하겠습니다.</p>
     </div>
 
     <div class="nasa-footer-bottom">
